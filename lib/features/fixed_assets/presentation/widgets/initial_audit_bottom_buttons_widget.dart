@@ -1,15 +1,46 @@
 import 'package:assab/core/constants/app_assets.dart';
+import 'package:assab/core/cubits/validation/validation_cubit.dart';
 import 'package:assab/core/extensions/build_context_extensions.dart';
 import 'package:assab/core/extensions/number_extensions.dart';
 import 'package:assab/core/widgets/app_button.dart';
 import 'package:assab/core/widgets/app_svg.dart';
+import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_register_branch_asset/fixed_assets_register_branch_asset_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class InitialAuditBottomButtonsWidget extends StatelessWidget {
   const InitialAuditBottomButtonsWidget({super.key});
 
+  void _submit(BuildContext context, {required bool closeAfterSuccess}) {
+    final values = context.read<ValidationCubit>().state.fieldsValue;
+    final name = (values['name'] ?? '').trim();
+    final assetImagePath = (values['assetImagePath'] ?? '').trim();
+    final invoiceImagePath = (values['invoiceImagePath'] ?? '').trim();
+
+    if (name.isEmpty || assetImagePath.isEmpty || invoiceImagePath.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('${context.tr.name} / ${context.tr.documentationPhotos}')),
+      );
+      return;
+    }
+
+    final category = (values['type'] ?? 'other').trim();
+    context.read<FixedAssetsRegisterBranchAssetCubit>().submit(
+      name: name,
+      category: category.isEmpty ? 'other' : category,
+      assetImagePath: assetImagePath,
+      invoiceImagePath: invoiceImagePath,
+      closeAfterSuccess: closeAfterSuccess,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isLoading = context.select<
+      FixedAssetsRegisterBranchAssetCubit,
+      bool
+    >((c) => c.state is FixedAssetsRegisterBranchAssetLoading);
+
     return Container(
       padding: EdgeInsets.only(
         top: 16.r,
@@ -33,8 +64,11 @@ class InitialAuditBottomButtonsWidget extends StatelessWidget {
           Expanded(
             flex: 2,
             child: AppButton(
-              onClick: () {},
+              onClick: () {
+                if (!isLoading) _submit(context, closeAfterSuccess: false);
+              },
               text: context.tr.saveAndAdd,
+              enabled: !isLoading,
               isTransparent: true,
               borderColor: context.customColor.border,
               icon: AppSvg(
@@ -52,9 +86,11 @@ class InitialAuditBottomButtonsWidget extends StatelessWidget {
           Expanded(
             flex: 3,
             child: AppButton(
-              onClick: () {},
+              onClick: () {
+                if (!isLoading) _submit(context, closeAfterSuccess: true);
+              },
               text: context.tr.completeAndSend,
-              enabled: true,
+              enabled: !isLoading,
               icon: AppSvg(
                 assetName: AppAssets.arrowNorthEastSvg,
                 width: 20.r,

@@ -13,6 +13,7 @@ import 'package:assab/core/widgets/custom_text_field.dart';
 import 'package:assab/core/widgets/label_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 
 class InitialAuditCountAssetsWidget extends StatelessWidget {
   const InitialAuditCountAssetsWidget({super.key});
@@ -269,6 +270,7 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
                 context,
                 icon: AppAssets.cameraConfig,
                 label: context.tr.newPhoto,
+                onTap: () => _pickEvidence(context, fieldName: 'assetImagePath'),
               ),
             ),
             16.horizontalSpace,
@@ -277,6 +279,7 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
                 context,
                 icon: AppAssets.galleryConfig,
                 label: context.tr.fromFiles,
+                onTap: () => _pickEvidence(context, fieldName: 'invoiceImagePath'),
               ),
             ),
           ],
@@ -285,13 +288,28 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
     );
   }
 
+  Future<void> _pickEvidence(
+    BuildContext context, {
+    required String fieldName,
+  }) async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked == null || !context.mounted) return;
+    context.read<ValidationCubit>().validateFieldAndStoreValue(
+      fieldName: fieldName,
+      value: picked.path,
+      isValid: true,
+    );
+  }
+
   Widget _buildPhotoUploadBtn(
     BuildContext context, {
     required String icon,
     required String label,
+    required VoidCallback onTap,
   }) {
     return AppGestureDetectorButton(
-      onTap: () {},
+      onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 17.r),
         decoration: BoxDecoration(
