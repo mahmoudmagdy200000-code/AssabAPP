@@ -10,7 +10,6 @@ class FixedAssetsTransferAndDisposeRequest {
 
   // Transfer specific fields
   final String? branchId;
-  final bool? autoApprove;
 
   // Dispose specific fields
   final String? disposalDate;
@@ -21,7 +20,6 @@ class FixedAssetsTransferAndDisposeRequest {
   FixedAssetsTransferAndDisposeRequest({
     required this.type,
     required this.branchId,
-    required this.autoApprove,
     required this.disposalDate,
     required this.disposalTime,
     required this.disposalMethod,
@@ -38,9 +36,6 @@ class FixedAssetsTransferAndDisposeRequest {
         formData.fields.add(MapEntry('branchId', branchId!));
       }
 
-      if (autoApprove != null) {
-        formData.fields.add(MapEntry('autoApprove', autoApprove!.toString()));
-      }
     } else if (type == FixedAssetsTransfersAndDisposalEnum.disposal) {
       if (disposalDate != null) {
         formData.fields.add(MapEntry('disposalDate', disposalDate!));
