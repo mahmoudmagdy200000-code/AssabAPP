@@ -536,6 +536,7 @@ class ApiEndpoint {
 
   // =================== Fixed Assets Endpoints ===================
   static const String fixedAssets = '${branchManager}fixed-assets';
+  static const String fixedAssetsRegister = '$fixedAssets/register';
   static const String fixedAssetsZones = '$fixedAssets/zones';
   static const String fixedAssetsTypes = '$fixedAssets/types';
   static const String fixedAssetsEmployees = '$fixedAssets/employees';

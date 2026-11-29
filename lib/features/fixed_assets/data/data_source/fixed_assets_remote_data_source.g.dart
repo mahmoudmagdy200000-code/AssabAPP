@@ -161,7 +161,7 @@ class _FixedAssetsRemoteDataSource implements FixedAssetsRemoteDataSource {
   }
 
   @override
-  Future<void> receiveAssets({
+  Future<dynamic> receiveAssets({
     required String requestId,
     required FormData formData,
   }) async {
@@ -169,7 +169,7 @@ class _FixedAssetsRemoteDataSource implements FixedAssetsRemoteDataSource {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = formData;
-    final _options = _setStreamType<void>(
+    final _options = _setStreamType<dynamic>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -179,7 +179,30 @@ class _FixedAssetsRemoteDataSource implements FixedAssetsRemoteDataSource {
           )
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
-    await _dio.fetch<void>(_options);
+    final _result = await _dio.fetch<dynamic>(_options);
+    return _result.data;
+  }
+
+  @override
+  Future<dynamic> registerBranchAsset({
+    required FormData formData,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = formData;
+    final _options = _setStreamType<dynamic>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'branch-manager/fixed-assets/register',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<dynamic>(_options);
+    return _result.data;
   }
 
   @override

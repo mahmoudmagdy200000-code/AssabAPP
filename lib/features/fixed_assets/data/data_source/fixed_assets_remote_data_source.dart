@@ -56,8 +56,13 @@ abstract class FixedAssetsRemoteDataSource {
   });
 
   @POST('${ApiEndpoint.fixedAssetsReceiveAssetsConfirm}/{requestId}')
-  Future<void> receiveAssets({
+  Future<dynamic> receiveAssets({
     @Path('requestId') required String requestId,
+    @Body() required FormData formData,
+  });
+
+  @POST(ApiEndpoint.fixedAssetsRegister)
+  Future<dynamic> registerBranchAsset({
     @Body() required FormData formData,
   });
 

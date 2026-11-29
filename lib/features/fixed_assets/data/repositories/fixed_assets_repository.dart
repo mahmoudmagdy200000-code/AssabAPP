@@ -5,6 +5,7 @@ import 'package:assab/core/services/realtime_service/realtime_service.dart';
 import 'package:assab/core/utils/api_result.dart';
 import 'package:assab/core/utils/future_api_result.dart';
 import 'package:assab/core/utils/stream_api_result.dart';
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../domain/constants/fixed_assets_handover_realtime_events.dart';
@@ -79,11 +80,31 @@ class FixedAssetsRepository with RepositoryMixin {
   FutureApiResult<void> receiveAssets({
     required ReceiveAssetsRequest request,
   }) async {
-    return execute(
-      () => _remoteDataSource.receiveAssets(
+    return execute(() async {
+      final res = await _remoteDataSource.receiveAssets(
         requestId: request.requestId,
         formData: request.toFormData(),
-      ),
+      );
+      if (res is Map<String, dynamic>) {
+        final data = res['data'] is Map<String, dynamic>
+            ? res['data'] as Map<String, dynamic>
+            : res;
+        final failed = data['failed'];
+        if (failed is List && failed.isNotEmpty) {
+          final firstMsg = failed.first is Map
+              ? (failed.first['message']?.toString() ?? 'Partial receive failure')
+              : 'Partial receive failure';
+          throw Exception(firstMsg);
+        }
+      }
+    });
+  }
+
+  FutureApiResult<dynamic> registerBranchAsset({
+    required FormData formData,
+  }) async {
+    return execute(
+      () => _remoteDataSource.registerBranchAsset(formData: formData),
     );
   }
 
