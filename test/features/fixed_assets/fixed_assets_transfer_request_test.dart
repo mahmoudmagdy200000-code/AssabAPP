@@ -1,13 +1,35 @@
-import 'package:assab/features/fixed_assets/dý…Ñ„½µ½‘•±Ì½™¥á•‘}…ÍÍ•ÑÍ}ÑÉ…¹Í™•É}…¹‘}‘¥ÍÁ½Í•ÿ÷&WVW7BæF'Bs°¦–×÷'Bw6¶vS¦76"öfVGW&ÿÿËÙš^YØ\ÜÙ]ËÙÛXZ[‹Ù[[\ËÙš^YØ\ÜÙ]×Ý˜ÿÿÿfers_and_disposal_enum.dart';
-import 'packageüé™±ÕÑÑ•É}Ñ•ÍÐ½™±ÕÑÑ•É}Ñ•ÍÐ¹‘…ÉÐœì()Ù½¥µ…¥¸ÿò’°¢FW7B‚vÆVv7’G&ç6fW"&WVW7BæWfW"6ÿÿÙÈÛY[XÛÛ›ÛY]]Ð\›Ý™IË
+import 'package:assab/features/fixed_assets/data/models/fixed_assets_transfer_and_dispose_request.dart';
+import 'package:assab/features/fixed_assets/domain/enums/fixed_assets_transfers_and_disposal_enum.dart';
+import 'package:flutter_test/flutter_test.dart';
 
-HÂˆÿÿÿinal request = FixedAssetsTransferAndDisposeRý•ÅÕ•ÍÐ (€€€€€ÑåÁ”è¥á•‘ÍÍ•ÑÍQÉ…¹Í™•ÉÍ¹‘ÿ÷7÷6ÄVçVÒçG&ç6fW%Fô'&æ6‚À¢'&æ6„–CÿÿÉÙ\Ý[˜][Û‹Xœ˜[˜Ú	Ëˆ\ÜÜØ[]Nˆÿÿÿl,
+void main() {
+  test('legacy transfer request never sends client-controlled autoApprove', () {
+    final request = FixedAssetsTransferAndDisposeRequest(
+      type: FixedAssetsTransfersAndDisposalEnum.transferToBranch,
+      branchId: 'destination-branch',
+      disposalDate: null,
       disposalTime: null,
-      disposalMeýÑ¡½è¹Õ±°°(€€€€€…ÍÍ•ÑÌèl(€€€€€€€¥á•‘ÍÍÿ÷G5G&ç6fW$æDF—7÷6T—FVÒ€¢76WD–CÿÿÉØ\ÜÙ]ZY	Ëˆ˜[œÙ™\”™X\ÛÛŽˆ	Ð]]ÿÿÿized relocation',
-          documentationPhotý½Ìè¹Õ±°°(€€€€€€€€€‘¥ÍÁ½Í…±I•…Í½¸è¹Õ±°°(€€ÿò6öæF—F–öäFW67&—F–öã¢çVÆÂÀ¢ÿÿÝš\ÝX[]šY[˜ÙNˆ[ˆ
-KˆKˆÿÿÿ );
+      disposalMethod: null,
+      assets: [
+        FixedAssetsTransferAndDisposeItem(
+          assetId: 'asset-id',
+          transferReason: 'Authorized relocation',
+          documentationPhotos: null,
+          disposalReason: null,
+          conditionDescription: null,
+          visualEvidence: null,
+        ),
+      ],
+    );
 
     final form = request.toFormData();
- ü€€•áÁ•Ð¡™½É´¹™¥•±‘Ì¹…¹ä ¡™¥•±¤€ôø™¥•±¹­ÿ÷’ÓÒvWFô&÷fRr’Â—4fÇ6R“°¢W‡V7B€¢ÿÿÈ›Ü›K™šY[Ë˜[žJˆ
-šY[
-HO‚ˆÿÿÿ       field.key == 'branchId' && field.valueü€ôô€‘•ÍÑ¥¹…Ñ¥½¸µ‰É…¹ œ°(€€€€€€¤°(€€€€€¥ÍQÿ÷VRÀ¢“°¢Ò“°§Ð ÿÿÿ
+    expect(form.fields.any((field) => field.key == 'autoApprove'), isFalse);
+    expect(
+      form.fields.any(
+        (field) =>
+            field.key == 'branchId' && field.value == 'destination-branch',
+      ),
+      isTrue,
+    );
+  });
+}

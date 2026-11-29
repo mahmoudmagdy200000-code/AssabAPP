@@ -1,55 +1,130 @@
 import 'dart:io';
 
-import 'package:dio/dio.ı‘…ÉĞœì4(4)¥µÁ½ÉĞ€œ¸¸¼¸¸½‘½µ…¥¸½•¹ÕµÌ½™¥á•‘}…ÿ÷6WG5öF—7÷6UöÖWF†öG5öVçVÒæF'Bs°Ğ¦–×÷'BrâÿÿË‹‹ÙÛXZ[‹Ù[[\ËÙš^YØ\ÜÙ]×İ˜[œÙ™\œ×Ø[™ÿÿÿsposal_enum.dart';
+import 'package:dio/dio.dart';
 
-class FixedAssetsTransfı•É¹‘¥ÍÁ½Í•I•ÅÕ•ÍĞì4(€™¥¹…°¥á•‘ÍÍ•ÑÍQÉÿöç6fW'4æDF—7÷6ÄVçVÒG—S°Ğ Ğ¢òòG&ç6fWÿÿÜÜXÚYšXÈšY[ÃBˆš[˜[İš[™ÏÈœ˜[˜ÚYÃÿÿÿ
+import '../../domain/enums/fixed_assets_dispose_methods_enum.dart';
+import '../../domain/enums/fixed_assets_transfers_and_disposal_enum.dart';
+
+class FixedAssetsTransferAndDisposeRequest {
+  final FixedAssetsTransfersAndDisposalEnum type;
+
+  // Transfer specific fields
+  final String? branchId;
+
   // Dispose specific fields
-  final Stringüü‘¥ÍÁ½Í…±…Ñ”ì4(€™¥¹…°MÑÉ¥¹œü‘¥ÍÁ½Í…±Q¥µÿó°Ğ¢f–æÂf—†VD76WG4F—7÷6TÖWF†öG4VçVÓòFÿÿÜÜØ[Y]ÙÈËÈÜ[Û˜[]™\H[YCBˆš[˜ÿÿÿList<FixedAssetsTransferAndDisposeItem> assetıÌì€¼¼I•ÅÕ¥É••Ù•ÉäÑ¥µ”4(4(€¥á•‘ÍÍ•ÑÍQÉÿöç6fW$æDF—7÷6U&WVW7B‡°Ğ¢&WV—&VBF†—2ÿÿŞ\KBˆ™\]Z\™Y\Ë˜œ˜[˜ÚYBˆ™\]ÿÿÿed this.disposalDate,
-    required this.dispı½Í…±Q¥µ”°4(€€€É•ÅÕ¥É•Ñ¡¥Ì¹‘¥ÍÁ½Í…±5•Ñ¡½°ÿğ¢&WV—&VBF†—2æ76WG2ÀĞ¢Ò“°Ğ Ğ¢f÷&ÔÿÿİHÑ›Ü›Q]J
-HÃBˆš[˜[›Ü›Q]HH›Üÿÿÿata();
+  final String? disposalDate;
+  final String? disposalTime;
+  final FixedAssetsDisposeMethodsEnum? disposalMethod; // Optional Every time
+  final List<FixedAssetsTransferAndDisposeItem> assets; // Required every time
 
-    formData.fields.add(MapEntry('tıåÁ”œ°ÑåÁ”¹Ù…±Õ”¤¤ì4(4(€€€¥˜€¡ÑåÁ”€ôô¥á•‘ÿ÷76WG5G&ç6fW'4æDF—7÷6ÄVçVÒçG&ç6fW%Fô'&ÿÿÚ
-HÃBˆYˆ
-œ˜[˜ÚYOH[
-HÃBˆÿÿÿformData.fields.add(MapEntry('branchId', branı¡%„¤¤ì4(€€€€€ô4(4(€€€ô•±Í”¥˜€¡ÑåÁ”€ôôÿö—†VD76WG5G&ç6fW'4æDF—7÷6ÄVçVÒæF—7÷6ÂÿÿŞÃBˆYˆ
-\ÜÜØ[]HOH[
-HÃBˆÿÿÿ formData.fields.add(MapEntry('disposalDate',ü‘¥ÍÁ½Í…±…Ñ”„¤¤ì4(€€€€€ô4(4(€€€€€¥˜€¡‘¥ÍÁÿ÷6ÅF–ÖRÒçVÆÂ’°Ğ¢f÷&ÔFFæf–VÆG2ÿÿÙ
-X\[J	Ù\ÜÜØ[[YIË\ÜÜØ[[YHJJÿÿÿ
+  FixedAssetsTransferAndDisposeRequest({
+    required this.type,
+    required this.branchId,
+    required this.disposalDate,
+    required this.disposalTime,
+    required this.disposalMethod,
+    required this.assets,
+  });
+
+  FormData toFormData() {
+    final formData = FormData();
+
+    formData.fields.add(MapEntry('type', type.value));
+
+    if (type == FixedAssetsTransfersAndDisposalEnum.transferToBranch) {
+      if (branchId != null) {
+        formData.fields.add(MapEntry('branchId', branchId!));
       }
 
-      if (disposalMethod != null)üì4(€€€€€€€™½Éµ…Ñ„¹™¥•±‘Ì¹…‘¡5…Á¹ÑÉä ‘¥ÿ÷÷6ÄÖWF†öBrÂF—7÷6ÄÖWF†öBçfÇVR’“°Ğ¢ÿÿÈCBˆCBƒBˆ›Üˆ
-˜\ˆHHÈH\ÜÙ]ÿÿÿength; i++) {
-      final asset = assets[i];ü4(4(€€€€€™½Éµ…Ñ„¹™¥•±‘Ì¹…‘¡5…Á¹ÑÉä …ÍÍ•ÿ÷5²F•Õ¶76WD–EÒrÂ76WBæ76WD–B’“°Ğ Ğ¢ÿÿÈ
-\HOHš^Y\ÜÙ]Õ˜[œÙ™\œĞ[™\ÜÜØ[[ÿÿÿ.transferToBranch) {
-        if (asset.transı™•ÉI•…Í½¸€„ô¹Õ±°¤ì4(€€€€€€€€€™½Éµ…Ñ„¹™¥•ÿöG2æFB€Ğ¢ÖVçG'’‚v76WG5²F•Õ·GÿÿÛœÙ™\”™X\ÛÛ—IË\ÜÙ]˜[œÙ™\”™X\ÛÛˆJKBˆÿÿÿ     );
+    } else if (type == FixedAssetsTransfersAndDisposalEnum.disposal) {
+      if (disposalDate != null) {
+        formData.fields.add(MapEntry('disposalDate', disposalDate!));
+      }
+
+      if (disposalTime != null) {
+        formData.fields.add(MapEntry('disposalTime', disposalTime!));
+      }
+
+      if (disposalMethod != null) {
+        formData.fields.add(MapEntry('disposalMethod', disposalMethod!.value));
+      }
+    }
+
+    for (var i = 0; i < assets.length; i++) {
+      final asset = assets[i];
+
+      formData.fields.add(MapEntry('assets[$i][assetId]', asset.assetId));
+
+      if (type == FixedAssetsTransfersAndDisposalEnum.transferToBranch) {
+        if (asset.transferReason != null) {
+          formData.fields.add(
+            MapEntry('assets[$i][transferReason]', asset.transferReason!),
+          );
         }
 
-        if (asset.documı•¹Ñ…Ñ¥½¹A¡½Ñ½Ì€„ô¹Õ±°¤ì4(€€€€€€€€€™½Éµ…Ñÿòæf–ÆW2æFB€Ğ¢ÖVçG'’€Ğ¢ÿÿÈ	Ø\ÜÙ]ÖÉWVÙØİ[Y[][Û”İÜ×IËBˆÿÿÿ          MultipartFile.fromFileSync(
-      ü€€€€€€€€€…ÍÍ•Ğ¹‘½Õµ•¹Ñ…Ñ¥½¹A¡½Ñ½Ì„¹Á…Ñ °4(ÿòf–ÆVæÖS¢76WBæFö7VÖVçFF–öÿÿÚİÜÈKœ]œÜ]
-	ËÉÊK›\İBˆÿÿÿ,
+        if (asset.documentationPhotos != null) {
+          formData.files.add(
+            MapEntry(
+              'assets[$i][documentationPhotos]',
+              MultipartFile.fromFileSync(
+                asset.documentationPhotos!.path,
+                filename: asset.documentationPhotos!.path.split('/').last,
+              ),
             ),
           );
         }
- ü€€€€ô•±Í”¥˜€¡ÑåÁ”€ôô¥á•‘ÍÍ•ÑÍQÉ…¹Í™•ÉÍÿöæDF—7÷6ÄVçVÒæF—7÷6Â’°Ğ¢–b†76ÿÿË™\ÜÜØ[™X\ÛÛˆOH[
-HÃBˆ›Ü›Qÿÿÿa.fields.add(
-            MapEntry('assets[$ı¥um‘¥ÍÁ½Í…±I•…Í½¹tœ°…ÍÍ•Ğ¹‘¥ÍÁ½Í…±I•…Í½¸„¤°ÿğ¢“°Ğ¢ĞĞ Ğ¢–b†76ÿÿË˜ÛÛ™][Û‘\ØÜš\[ÛˆOH[
-HÃBˆÿÿÿormData.fields.add(
+      } else if (type == FixedAssetsTransfersAndDisposalEnum.disposal) {
+        if (asset.disposalReason != null) {
+          formData.fields.add(
+            MapEntry('assets[$i][disposalReason]', asset.disposalReason!),
+          );
+        }
+
+        if (asset.conditionDescription != null) {
+          formData.fields.add(
             MapEntry(
- ü€€€€€€€€€€€€€…ÍÍ•ÑÍl‘¥um½¹‘¥Ñ¥½¹•ÍÉ¥ÁÑ¥½ÿõÒrÀĞ¢76WBæ6öæF—F–öäFW67&—F–ÿÿÈKBˆ
-KBˆ
-NÃBˆÿÿÿ
-        if (asset.visualEvidence != null) {ü4(€€€€€€€€€™½Éµ…Ñ„¹™¥±•Ì¹…‘ 4(€€€€€€€€€€€ÿôÖVçG'’€Ğ¢v76WG5²F•Õ·f—7VÄÿÿÚY[˜ÙWIËBˆ][\\š[K™œ›ÛÿÿÿleSync(
-                asset.visualEvidenceü„¹Á…Ñ °4(€€€€€€€€€€€€€€€™¥±•¹…µ”è…ÍÍ•Ğ¹Ù¥ÍÿöÄWf–FVæ6RçF‚ç7Æ—B‚ròr’æÆ7BÀĞ¢ÿÿÈ
-KBˆ
-KBˆ
-NÃBˆÿÿÿ }
+              'assets[$i][conditionDescription]',
+              asset.conditionDescription!,
+            ),
+          );
+        }
+
+        if (asset.visualEvidence != null) {
+          formData.files.add(
+            MapEntry(
+              'assets[$i][visualEvidence]',
+              MultipartFile.fromFileSync(
+                asset.visualEvidence!.path,
+                filename: asset.visualEvidence!.path.split('/').last,
+              ),
+            ),
+          );
+        }
       }
     }
 
     return formData;
- üô4)ô4(4)±…ÍÌ¥á•‘ÍÍ•ÑÍQÉ…¹Í™•É¹‘¥ÍÁ½Í•ÿ÷FVÒ°Ğ¢f–æÂ7G&–ær76WD–C°Ğ Ğ¢òòG&çÿÿÙ\ˆÜXÚYšXÈšY[ÃBˆš[˜[İš[™ÏÈ˜[œÙ™ÿÿÿeason;
+  }
+}
+
+class FixedAssetsTransferAndDisposeItem {
+  final String assetId;
+
+  // Transfer specific fields
+  final String? transferReason;
   final File? documentationPhotos;
-ü(€€¼¼¥ÍÁ½Í”ÍÁ•¥™¥Œ™¥•±‘Ì4(€™¥¹…°MÑÉ¥¹ÿóòF—7÷6Å&V6öã°Ğ¢f–æÂ7G&–æsò6öæF—F–öÿÿÙ\ØÜš\[ÛÃBˆš[˜[š[OÈš\İX[]šY[˜ÙNÃÿÿÿ
+
+  // Dispose specific fields
+  final String? disposalReason;
+  final String? conditionDescription;
+  final File? visualEvidence;
+
   FixedAssetsTransferAndDisposeItem({
-    rı•ÅÕ¥É•Ñ¡¥Ì¹…ÍÍ•Ñ%°4(€€€É•ÅÕ¥É•Ñ¡¥Ì¹ÑÉ…ÿ÷6fW%&V6öâÀĞ¢&WV—&VBF†—2æFö7VÖVçFF–öÿÿÚİÜËBˆ™\]Z\™Y\Ë™\ÜÜØ[™X\ÛÛ‹Bÿÿÿ  required this.conditionDescription,
-    reıÅÕ¥É•Ñ¡¥Ì¹Ù¥ÍÕ…±Ù¥‘•¹”°4(€ô¤ì4)ô4ÿÿÿ
+    required this.assetId,
+    required this.transferReason,
+    required this.documentationPhotos,
+    required this.disposalReason,
+    required this.conditionDescription,
+    required this.visualEvidence,
+  });
+}
