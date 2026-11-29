@@ -85,7 +85,11 @@ class _FixedAssetsPreviewHistoryAssetScreenState
 
     if (!result.success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.errorMessage ?? S.current.followupDownloadFailed)),
+        SnackBar(
+          content: Text(
+            result.errorMessage ?? S.current.followupDownloadFailed,
+          ),
+        ),
       );
       return;
     }
@@ -719,11 +723,47 @@ class _MovementRow extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 8.h),
       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
       decoration: _rowDecoration(context),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(transfer.date, style: AppStyles.s12W400),
-          Text(transfer.label, style: AppStyles.s12W400),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(transfer.date, style: AppStyles.s12W400),
+              Text(transfer.label, style: AppStyles.s12W400),
+            ],
+          ),
+          if (transfer.fromLocation.isNotEmpty ||
+              transfer.toLocation.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: 4.h),
+              child: Text(
+                '${transfer.fromLocation} → ${transfer.toLocation}',
+                style: AppStyles.s12W400,
+              ),
+            ),
+          if (transfer.fromEmployeeName.isNotEmpty ||
+              transfer.toEmployeeName.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: 4.h),
+              child: Text(
+                '${transfer.fromEmployeeName} (${transfer.fromEmployeeId ?? '—'}) → ${transfer.toEmployeeName} (${transfer.toEmployeeId ?? '—'})',
+                style: AppStyles.s12W400,
+              ),
+            ),
+          if (transfer.reason.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: 4.h),
+              child: Text(transfer.reason, style: AppStyles.s12W400),
+            ),
+          if (transfer.actorName.isNotEmpty)
+            Padding(
+              padding: EdgeInsets.only(top: 4.h),
+              child: Text(
+                '${transfer.actorName} (${transfer.actorId ?? '—'})',
+                style: AppStyles.s12W400,
+              ),
+            ),
         ],
       ),
     );
