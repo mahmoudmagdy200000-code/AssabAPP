@@ -30,6 +30,7 @@ class FixedAssetsRegisterBranchAssetCubit
     bool closeAfterSuccess = true,
   }) async {
     if (state is FixedAssetsRegisterBranchAssetLoading) return;
+    if (quantity != null && quantity <= 0) return;
 
     emit(FixedAssetsRegisterBranchAssetLoading());
 

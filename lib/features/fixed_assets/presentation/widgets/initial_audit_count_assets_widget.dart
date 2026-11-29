@@ -20,7 +20,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 class InitialAuditCountAssetsWidget extends StatefulWidget {
-  const InitialAuditCountAssetsWidget({super.key});
+  final Future<String?> Function(ImageSource source, String fieldName)?
+  onPickEvidence;
+
+  const InitialAuditCountAssetsWidget({super.key, this.onPickEvidence});
 
   @override
   State<InitialAuditCountAssetsWidget> createState() =>
@@ -157,12 +160,13 @@ class _InitialAuditCountAssetsWidgetState
                     hintText: '0',
                     keyboardType: TextInputType.number,
                     onChanged: (value) {
+                      final parsed = int.tryParse(value.trim());
                       context
                           .read<ValidationCubit>()
                           .validateFieldAndStoreValue(
                             fieldName: 'totalAssets',
                             value: value,
-                            isValid: value.isNotEmpty,
+                            isValid: parsed != null && parsed > 0,
                           );
                     },
                   ),
@@ -312,31 +316,102 @@ class _InitialAuditCountAssetsWidgetState
   }
 
   Widget _buildPhotoSection(BuildContext context) {
+    final fields = context.watch<ValidationCubit>().state.fieldsValue;
+    final assetPath = (fields['assetImagePath'] ?? '').trim();
+    final invoicePath = (fields['invoiceImagePath'] ?? '').trim();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LabelTextField(text: context.tr.documentationPhotos),
+        4.verticalSpace,
+        Text(
+          'Asset Photo',
+          style: AppStyles.s12W500.copyWith(color: context.customColor.text3),
+        ),
+        6.verticalSpace,
         Row(
           children: [
             Expanded(
               child: _buildPhotoUploadBtn(
                 context,
+                key: const Key('asset_camera_btn'),
                 icon: AppAssets.cameraConfig,
                 label: context.tr.newPhoto,
-                onTap: () => _pickEvidence(context, fieldName: 'assetImagePath'),
+                onTap: () => _pickEvidence(
+                  context,
+                  fieldName: 'assetImagePath',
+                  source: ImageSource.camera,
+                ),
               ),
             ),
             16.horizontalSpace,
             Expanded(
               child: _buildPhotoUploadBtn(
                 context,
+                key: const Key('asset_gallery_btn'),
                 icon: AppAssets.galleryConfig,
                 label: context.tr.fromFiles,
-                onTap: () => _pickEvidence(context, fieldName: 'invoiceImagePath'),
+                onTap: () => _pickEvidence(
+                  context,
+                  fieldName: 'assetImagePath',
+                  source: ImageSource.gallery,
+                ),
               ),
             ),
           ],
         ),
+        if (assetPath.isNotEmpty) ...[
+          6.verticalSpace,
+          Text(
+            assetPath.split('/').last.split('\\').last,
+            style: AppStyles.s12W400.copyWith(color: context.theme.primaryColor),
+          ),
+        ],
+        14.verticalSpace,
+        Text(
+          'Invoice Evidence',
+          style: AppStyles.s12W500.copyWith(color: context.customColor.text3),
+        ),
+        6.verticalSpace,
+        Row(
+          children: [
+            Expanded(
+              child: _buildPhotoUploadBtn(
+                context,
+                key: const Key('invoice_camera_btn'),
+                icon: AppAssets.cameraConfig,
+                label: context.tr.newPhoto,
+                onTap: () => _pickEvidence(
+                  context,
+                  fieldName: 'invoiceImagePath',
+                  source: ImageSource.camera,
+                ),
+              ),
+            ),
+            16.horizontalSpace,
+            Expanded(
+              child: _buildPhotoUploadBtn(
+                context,
+                key: const Key('invoice_gallery_btn'),
+                icon: AppAssets.galleryConfig,
+                label: context.tr.fromFiles,
+                onTap: () => _pickEvidence(
+                  context,
+                  fieldName: 'invoiceImagePath',
+                  source: ImageSource.gallery,
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (invoicePath.isNotEmpty) ...[
+          6.verticalSpace,
+          Text(
+            invoicePath.split('/').last.split('\\').last,
+            style: AppStyles.s12W400.copyWith(color: context.theme.primaryColor),
+          ),
+        ],
       ],
     );
   }
@@ -344,24 +419,33 @@ class _InitialAuditCountAssetsWidgetState
   Future<void> _pickEvidence(
     BuildContext context, {
     required String fieldName,
+    required ImageSource source,
   }) async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(source: ImageSource.gallery);
-    if (picked == null || !context.mounted) return;
+    String? path;
+    if (widget.onPickEvidence != null) {
+      path = await widget.onPickEvidence!(source, fieldName);
+    } else {
+      final picker = ImagePicker();
+      final picked = await picker.pickImage(source: source);
+      path = picked?.path;
+    }
+    if (path == null || path.trim().isEmpty || !context.mounted) return;
     context.read<ValidationCubit>().validateFieldAndStoreValue(
       fieldName: fieldName,
-      value: picked.path,
+      value: path,
       isValid: true,
     );
   }
 
   Widget _buildPhotoUploadBtn(
     BuildContext context, {
+    Key? key,
     required String icon,
     required String label,
     required VoidCallback onTap,
   }) {
     return AppGestureDetectorButton(
+      key: key,
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 17.r),
