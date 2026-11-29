@@ -7,6 +7,7 @@ import 'package:assab/core/styles/app_styles.dart';
 import 'package:assab/core/widgets/app_back_button.dart';
 import 'package:assab/core/widgets/app_padding_widget.dart';
 import 'package:assab/features/fixed_assets/data/repositories/fixed_assets_repository.dart';
+import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_get_zone_and_type/fixed_assets_get_zone_and_type_cubit.dart';
 import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_register_branch_asset/fixed_assets_register_branch_asset_cubit.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/initial_audit_bottom_buttons_widget.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/initial_audit_count_assets_widget.dart';
@@ -29,6 +30,11 @@ class FixedAssetsInitialAuditScreen extends StatelessWidget {
         ),
         BlocProvider(create: (_) => getIt<ChooseItemCubit>()),
         BlocProvider(
+          create: (_) => getIt<FixedAssetsGetZoneAndTypeCubit>()
+            ..getZones()
+            ..getTypes(),
+        ),
+        BlocProvider(
           create: (_) => FixedAssetsRegisterBranchAssetCubit(
             getIt<FixedAssetsRepository>(),
           ),
@@ -45,6 +51,20 @@ class FixedAssetsInitialAuditScreen extends StatelessWidget {
             );
             if (state.closeAfterSuccess && Navigator.of(context).canPop()) {
               Navigator.of(context).pop(true);
+            } else if (!state.closeAfterSuccess) {
+              final vc = context.read<ValidationCubit>();
+              for (final f in const [
+                'name',
+                'totalAssets',
+                'assetImagePath',
+                'invoiceImagePath',
+              ]) {
+                vc.validateFieldAndStoreValue(
+                  fieldName: f,
+                  value: '',
+                  isValid: false,
+                );
+              }
             }
           } else if (state is FixedAssetsRegisterBranchAssetFailure) {
             ScaffoldMessenger.of(context).showSnackBar(

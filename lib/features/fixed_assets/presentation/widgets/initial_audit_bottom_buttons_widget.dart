@@ -16,6 +16,15 @@ class InitialAuditBottomButtonsWidget extends StatelessWidget {
     final name = (values['name'] ?? '').trim();
     final assetImagePath = (values['assetImagePath'] ?? '').trim();
     final invoiceImagePath = (values['invoiceImagePath'] ?? '').trim();
+    final assignedZoneId = (values['assignedZoneId'] ?? '').trim();
+    final assetTypeId = (values['assetTypeId'] ?? '').trim();
+    final quantity = int.tryParse((values['totalAssets'] ?? '').trim());
+    final rawStatus = (values['status'] ?? '').trim().toLowerCase();
+    final condition = switch (rawStatus) {
+      'problem' => 'problem',
+      'maintenance' || 'need_attention' => 'maintenance',
+      _ => 'excellent',
+    };
 
     if (name.isEmpty || assetImagePath.isEmpty || invoiceImagePath.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -30,6 +39,10 @@ class InitialAuditBottomButtonsWidget extends StatelessWidget {
       category: category.isEmpty ? 'other' : category,
       assetImagePath: assetImagePath,
       invoiceImagePath: invoiceImagePath,
+      assignedZoneId: assignedZoneId.isEmpty ? null : assignedZoneId,
+      assetTypeId: assetTypeId.isEmpty ? null : assetTypeId,
+      quantity: quantity,
+      condition: condition,
       closeAfterSuccess: closeAfterSuccess,
     );
   }

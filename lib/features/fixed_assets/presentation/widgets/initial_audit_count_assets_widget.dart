@@ -11,20 +11,64 @@ import 'package:assab/core/widgets/container_custom_text_field.dart';
 import 'package:assab/core/widgets/custom_dropdown.dart';
 import 'package:assab/core/widgets/custom_text_field.dart';
 import 'package:assab/core/widgets/label_text_field.dart';
+import 'package:assab/features/fixed_assets/data/models/fixed_assets_types_response.dart';
+import 'package:assab/features/fixed_assets/data/models/fixed_assets_zones_response.dart';
+import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_get_zone_and_type/fixed_assets_get_zone_and_type_cubit.dart';
+import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_register_branch_asset/fixed_assets_register_branch_asset_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
-class InitialAuditCountAssetsWidget extends StatelessWidget {
+class InitialAuditCountAssetsWidget extends StatefulWidget {
   const InitialAuditCountAssetsWidget({super.key});
 
-  List<String> get _zones => ['Kitchen', 'Dining', 'Store'];
-  List<String> get _types => ['Electronics', 'Furniture', 'Equipment'];
+  @override
+  State<InitialAuditCountAssetsWidget> createState() =>
+      _InitialAuditCountAssetsWidgetState();
+}
+
+class _InitialAuditCountAssetsWidgetState
+    extends State<InitialAuditCountAssetsWidget> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _totalController = TextEditingController();
+  List<FixedAssetsZoneData> _zones = [];
+  List<FixedAssetsTypeData> _types = [];
   List<String> get _statuses => ['Excellent', 'Maintenance', 'Problem'];
 
   @override
+  void dispose() {
+    _nameController.dispose();
+    _totalController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<FixedAssetsGetZoneAndTypeCubit, FixedAssetsGetZoneAndTypeState>(
+          listener: (context, state) {
+            if (state is FixedAssetsGetZoneSuccess) {
+              setState(() => _zones = state.zones.zones);
+            } else if (state is FixedAssetsGetTypesSuccess) {
+              setState(() => _types = state.types.types);
+            }
+          },
+        ),
+        BlocListener<
+          FixedAssetsRegisterBranchAssetCubit,
+          FixedAssetsRegisterBranchAssetState
+        >(
+          listener: (context, state) {
+            if (state is FixedAssetsRegisterBranchAssetSuccess &&
+                !state.closeAfterSuccess) {
+              _nameController.clear();
+              _totalController.clear();
+            }
+          },
+        ),
+      ],
+      child: Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 13.r, vertical: 17.r),
       decoration: BoxDecoration(
@@ -86,6 +130,7 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
                     vertical: 14.r,
                   ),
                   child: CustomTextField(
+                    controller: _nameController,
                     hintText: 'e.g Coffee Machine',
                     onChanged: (value) {
                       context
@@ -108,6 +153,7 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
                     vertical: 14.r,
                   ),
                   child: CustomTextField(
+                    controller: _totalController,
                     hintText: '0',
                     keyboardType: TextInputType.number,
                     onChanged: (value) {
@@ -161,6 +207,7 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 
@@ -169,13 +216,13 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LabelTextField(text: context.tr.zone),
-        CustomDropdown<String>(
+        CustomDropdown<FixedAssetsZoneData>(
           items: _zones,
           hint: context.tr.choose,
           itemBuilder: (ctx, item, isSelected) => Padding(
             padding: EdgeInsets.symmetric(horizontal: 12.r, vertical: 10.r),
             child: Text(
-              item,
+              item.name,
               style: AppStyles.s14W400.copyWith(
                 color: isSelected
                     ? ctx.theme.primaryColor
@@ -185,8 +232,8 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
           ),
           onChanged: (val) {
             context.read<ValidationCubit>().validateFieldAndStoreValue(
-              fieldName: 'zone',
-              value: val,
+              fieldName: 'assignedZoneId',
+              value: val.id,
               isValid: true,
             );
           },
@@ -200,13 +247,13 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LabelTextField(text: context.tr.type),
-        CustomDropdown<String>(
+        CustomDropdown<FixedAssetsTypeData>(
           items: _types,
           hint: context.tr.choose,
           itemBuilder: (ctx, item, isSelected) => Padding(
             padding: EdgeInsets.symmetric(horizontal: 12.r, vertical: 10.r),
             child: Text(
-              item,
+              item.name,
               style: AppStyles.s14W400.copyWith(
                 color: isSelected
                     ? ctx.theme.primaryColor
@@ -215,9 +262,15 @@ class InitialAuditCountAssetsWidget extends StatelessWidget {
             ),
           ),
           onChanged: (val) {
-            context.read<ValidationCubit>().validateFieldAndStoreValue(
+            final vc = context.read<ValidationCubit>();
+            vc.validateFieldAndStoreValue(
+              fieldName: 'assetTypeId',
+              value: val.id,
+              isValid: true,
+            );
+            vc.validateFieldAndStoreValue(
               fieldName: 'type',
-              value: val,
+              value: val.name,
               isValid: true,
             );
           },

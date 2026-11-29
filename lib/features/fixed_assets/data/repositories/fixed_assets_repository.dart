@@ -40,6 +40,7 @@ import '../models/fixed_assets_transfer_details_response.dart';
 import '../models/fixed_assets_transfers_requests_response.dart';
 import '../models/fixed_assets_types_response.dart';
 import '../models/fixed_assets_zones_response.dart';
+import '../models/receive_assets_batch_result.dart';
 import '../models/receive_assets_request.dart';
 import '../models/receive_assets_respons.dart';
 
@@ -77,34 +78,36 @@ class FixedAssetsRepository with RepositoryMixin {
     );
   }
 
-  FutureApiResult<void> receiveAssets({
+  FutureApiResult<ReceiveAssetsBatchResult> receiveAssets({
     required ReceiveAssetsRequest request,
   }) async {
     return execute(() async {
-      final res = await _remoteDataSource.receiveAssets(
-        requestId: request.requestId,
-        formData: request.toFormData(),
-      );
-      if (res is Map<String, dynamic>) {
-        final data = res['data'] is Map<String, dynamic>
-            ? res['data'] as Map<String, dynamic>
-            : res;
-        final failed = data['failed'];
-        if (failed is List && failed.isNotEmpty) {
-          final firstMsg = failed.first is Map
-              ? (failed.first['message']?.toString() ?? 'Partial receive failure')
-              : 'Partial receive failure';
-          throw Exception(firstMsg);
+      try {
+        final res = await _remoteDataSource.receiveAssets(
+          requestId: request.requestId,
+          formData: request.toFormData(),
+        );
+        return ReceiveAssetsBatchResult.fromApiResponse(res);
+      } on DioException catch (e) {
+        final body = e.response?.data;
+        if (body is Map && (body['errors'] is List || body['failed'] is List)) {
+          final parsed = ReceiveAssetsBatchResult.fromApiResponse(body);
+          if (parsed.failed.isNotEmpty || parsed.received.isNotEmpty) {
+            return parsed;
+          }
         }
+        rethrow;
       }
     });
   }
 
   FutureApiResult<dynamic> registerBranchAsset({
-    required FormData formData,
+    required Future<FormData> Function() buildFormData,
   }) async {
     return execute(
-      () => _remoteDataSource.registerBranchAsset(formData: formData),
+      () async => _remoteDataSource.registerBranchAsset(
+        formData: await buildFormData(),
+      ),
     );
   }
 

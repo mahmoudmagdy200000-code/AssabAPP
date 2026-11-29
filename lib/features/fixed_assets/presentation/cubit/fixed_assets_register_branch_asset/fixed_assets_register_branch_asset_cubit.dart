@@ -19,27 +19,37 @@ class FixedAssetsRegisterBranchAssetCubit
     required String category,
     required String assetImagePath,
     required String invoiceImagePath,
+    String? assignedZoneId,
+    String? assetTypeId,
+    int? quantity,
+    String? condition,
     String? invNum,
     String? serial,
     int? costHalalas,
     String? notes,
     bool closeAfterSuccess = true,
   }) async {
+    if (state is FixedAssetsRegisterBranchAssetLoading) return;
+
     emit(FixedAssetsRegisterBranchAssetLoading());
 
-    final formMap = <String, dynamic>{
-      'name': name,
-      'category': category,
-      'assetImage': await MultipartFile.fromFile(assetImagePath),
-      'invoiceImage': await MultipartFile.fromFile(invoiceImagePath),
-      if (invNum != null && invNum.isNotEmpty) 'invNum': invNum,
-      if (serial != null && serial.isNotEmpty) 'serial': serial,
-      if (costHalalas != null) 'costHalalas': costHalalas,
-      if (notes != null && notes.isNotEmpty) 'notes': notes,
-    };
-
     final result = await _repository.registerBranchAsset(
-      formData: FormData.fromMap(formMap),
+      buildFormData: () async => FormData.fromMap(<String, dynamic>{
+        'name': name,
+        'category': category,
+        'assetImage': await MultipartFile.fromFile(assetImagePath),
+        'invoiceImage': await MultipartFile.fromFile(invoiceImagePath),
+        if (assignedZoneId != null && assignedZoneId.isNotEmpty)
+          'assignedZoneId': assignedZoneId,
+        if (assetTypeId != null && assetTypeId.isNotEmpty)
+          'assetTypeId': assetTypeId,
+        if (quantity != null && quantity > 0) 'quantity': quantity,
+        if (condition != null && condition.isNotEmpty) 'condition': condition,
+        if (invNum != null && invNum.isNotEmpty) 'invNum': invNum,
+        if (serial != null && serial.isNotEmpty) 'serial': serial,
+        if (costHalalas != null) 'costHalalas': costHalalas,
+        if (notes != null && notes.isNotEmpty) 'notes': notes,
+      }),
     );
 
     handle(

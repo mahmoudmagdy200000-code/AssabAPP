@@ -19,6 +19,7 @@ import '../../../../core/widgets/app_button_loading.dart';
 import '../../data/models/receive_assets_request.dart';
 import '../../data/models/receive_assets_respons.dart';
 import '../../domain/strategies/fixed_assets_transfer_types_strategy.dart';
+import '../cubit/fixed_assets_get_receive_assets/fixed_assets_get_receive_assets_cubit.dart';
 import '../cubit/fixed_assets_receive_assets/fixed_assets_receive_assets_cubit.dart';
 import '../screens/fixed_assets_success_screen.dart';
 import 'fixed_assets_receive_assets_list_item_widget.dart';
@@ -280,6 +281,32 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
                     title: context.tr.assetConfirmed,
                     message: context.tr.assetConfirmedDesc,
                   ),
+                );
+              } else if (state is FixedAssetsReceiveAssetsPartial) {
+                final validationCubit = context.read<ValidationCubit>();
+                for (final ok in state.result.received) {
+                  validationCubit.validateFieldAndStoreTypedValue<bool>(
+                    fieldName: 'asset_${ok.assetId}',
+                    value: false,
+                    isValid: false,
+                  );
+                }
+                final summary = [
+                  '${context.tr.save}: ${state.result.received.length}',
+                  ...state.result.failed.map((f) => '${f.assetId}: ${f.message}'),
+                ].join('\n');
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(summary)),
+                );
+                context.read<FixedAssetsGetReceiveAssetsCubit>().getReceiveAssets(
+                  requestId: widget.requestId,
+                );
+              } else if (state is FixedAssetsReceiveAssetsAllFailed) {
+                final summary = state.result.failed
+                    .map((f) => '${f.assetId}: ${f.message}')
+                    .join('\n');
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(summary)),
                 );
               } else if (state is FixedAssetsReceiveAssetsFailure) {
                 AppDialog.showErrorDialog(
