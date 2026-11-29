@@ -1,563 +1,198 @@
-import 'package:assab/core/constants/app_assets.dart';
-import 'package:assab/core/cubits/search/search_cubit.dart';
-import 'package:assab/core/extensions/build_context_extensions.dart';
-import 'package:assab/core/extensions/number_extensions.dart';
-import 'package:assab/core/extensions/widget_extensions.dart';
-import 'package:assab/core/models/media_file_model.dart';
-import 'package:assab/core/services/navigation/navigation_service.dart';
-import 'package:assab/core/styles/app_styles.dart';
-import 'package:assab/core/utils/app_bottom_sheet.dart';
-import 'package:assab/core/utils/app_dialog.dart';
-import 'package:assab/core/widgets/app_back_button.dart';
-import 'package:assab/core/widgets/app_button.dart';
-import 'package:assab/core/widgets/app_button_loading.dart';
-import 'package:assab/core/widgets/app_padding_widget.dart';
-import 'package:assab/core/widgets/app_svg_button.dart';
-import 'package:assab/core/widgets/button_text_icon.dart';
-import 'package:assab/core/widgets/custom_text_button.dart';
-import 'package:assab/core/widgets/label_text_field.dart';
-import 'package:assab/core/widgets/saudi_riyal_svg_widget.dart';
-import 'package:assab/features/fixed_assets/presentation/screens/fixed_assets_success_screen.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:assab/core/constants/app_asseıÑÌ¹‘…ÉĞœì4)¥µÁ½ÉĞ€Á…­…”é…ÍÍ…ˆ½½É”½Õ‰¥ÑÌÿ÷6V&6‚÷6V&6…ö7V&—BæF'Bs°Ğ¦–×÷'Bw6¶vSÿÿÜÜØX‹ØÛÜ™KÙ^[œÚ[ÛœËØZ[ØÛÛ^Ù^[œÚ[ÿÿÿ.dart';
+import 'package:assab/core/extensionıÌ½¹Õµ‰•É}•áÑ•¹Í¥½¹Ì¹‘…ÉĞœì4)¥µÁ½ÉĞ€Á…­…”éÿ÷76"ö6÷&RöW‡FVç6–öç2÷v–FvWEöW‡FVç6–öç2æF'BÿÿÃBš[\Ü	ÜXÚØYÙN˜\ÜØX‹ØÛÜ™KÛ[Ù[ËÛYYXWÙÿÿÿe_model.dart';
+import 'package:assab/core/seıÉÙ¥•Ì½¹…Ù¥…Ñ¥½¸½¹…Ù¥…Ñ¥½¹}Í•ÉÙ¥”¹‘…ÉĞœì4ÿö–×÷'Bw6¶vS¦76"ö6÷&R÷7G–ÆW2ö÷7G–ÆWÿÿÙ\	ÎÃBš[\Ü	ÜXÚØYÙN˜\ÜØX‹ØÛÜ™Kİ][ËØ\ÿÿÿbottom_sheet.dart';
+import 'package:assab/coıÉ”½ÕÑ¥±Ì½…ÁÁ}‘¥…±½œ¹‘…ÉĞœì4)¥µÁ½ÉĞ€Á…­…”éÿ÷76"ö6÷&R÷v–FvWG2öö&6µö'WGFöâæF'Bs°Ğ¦–ÿÿÛÜ	ÜXÚØYÙN˜\ÜØX‹ØÛÜ™KİÚYÙ]ËØ\Ø]Û‹ÿÿÿrt';
+import 'package:assab/core/widgets/app_ı‰ÕÑÑ½¹}±½…‘¥¹œ¹‘…ÉĞœì4)¥µÁ½ÉĞ€Á…­…”é…ÍÍ…ˆÿö6÷&R÷v–FvWG2ö÷FF–æu÷v–FvWBæF'Bs°Ğ¦–×ÿÿİ	ÜXÚØYÙN˜\ÜØX‹ØÛÜ™KİÚYÙ]ËØ\Üİ™×Ø]ÿÿÿdart';
+import 'package:assab/core/widgets/buıÑÑ½¹}Ñ•áÑ}¥½¸¹‘…ÉĞœì4)¥µÁ½ÉĞ€Á…­…”é…ÍÍ…ˆÿö6÷&R÷v–FvWG2ö7W7FöÕ÷FW‡Eö'WGFöâæF'Bs°Ğ¦–×ÿÿİ	ÜXÚØYÙN˜\ÜØX‹ØÛÜ™KİÚYÙ]ËÛX™[İ^Ùšÿÿÿd.dart';
+import 'package:assab/core/widgets/ıÍ…Õ‘¥}É¥å…±}ÍÙ}İ¥‘•Ğ¹‘…ÉĞœì4)¥µÁ½ÉĞ€Á…­…ÿöS¦76"öfVGW&W2öf—†VEö76WG2÷&W6VçFF–öâ÷ÿÿÜ™Y[œËÙš^YØ\ÜÙ]×ÜİXØÙ\Ü×ÜØÜ™Y[‹™\	ÎÃBšÿÿÿort 'package:flutter/material.dart';
+import üÁ…­…”é™±ÕÑÑ•É}‰±½Œ½™±ÕÑÑ•É}‰±½Œ¹‘…ÉĞœì4(4ÿö–×÷'Brââòââòââòââö6÷&Rö7V&—G2÷fÆ–FF–öâ÷ÿÿÛY][Û—ØİXš]™\	ÎÃBš[\Ü	Ë‹‹Ë‹‹Ë‹‹Ë‹‹ÿÿÿre/cubits/validation/validation_state.dart';ü)¥µÁ½ÉĞ€œ¸¸¼¸¸¼¸¸¼¸¸½½É”½İ¥‘•ÑÌ½…ÁÁ}¹•Ñİ½Éÿõö–ÖvRæF'Bs°Ğ¦–×÷'BrââòââöFFöÖöFVÇ2öf—ÿÿÙØ\ÜÙ]×Øœ˜[˜Ú\×Ü™\ÜÛœÙK™\	ÎÃBš[\Ü	ÿÿÿ/../data/models/fixed_assets_search_response.ı‘…ÉĞœì4)¥µÁ½ÉĞ€œ¸¸¼¸¸½‘…Ñ„½µ½‘•±Ì½™¥á•‘}…ÍÍ•ÿ÷5÷G&ç6fW%öæEöF—7÷6U÷&WVW7BæF'Bs°Ğ¦–×÷ÿÿÈ	Ë‹‹Ë‹‹ÙÛXZ[‹Ù[[\ËÙš^YØ\ÜÙ]×Ù\ÜÜÙWÛÿÿÿhods_enum.dart';
+import '../../domain/enums/ı™¥á•‘}…ÍÍ•ÑÍ}ÑÉ…¹Í™•ÉÍ}…¹‘}‘¥ÍÁ½Í…±}•¹Õ´¹‘…Éÿòs°Ğ¦–×÷'BrââòââöFöÖ–â÷7G&FVv–W2öf—†VEöÿÿÙ]×İ˜[œÙ™\œ×Ø[™Ù\ÜÜØ[Üİ˜]YŞK™\	ÎÃÿÿÿmport '../cubit/fixed_assets_get_zone_and_typı”½™¥á•‘}…ÍÍ•ÑÍ}•Ñ}é½¹•}…¹‘}ÑåÁ•}Õ‰¥Ğ¹‘…ÉĞœÿğĞ¦–×÷'Brââö7V&—B÷G&ç6fW%ö÷%öF—7÷6Uö76WÿÿËİ˜[œÙ™\—ÛÜ—Ù\ÜÜÙWØ\ÜÙ]×ØİXš]™\	ÎÃBšÿÿÿort '../cubit/transfer_or_dispose_assets/tranıÍ™•É}½É}‘¥ÍÁ½Í•}…ÍÍ•ÑÍ}ÍÑ…Ñ”¹‘…ÉĞœì4)¥µÁ½ÉĞ€ÿòââ÷v–FvWG2öf—†VEö76WG5ö76WG5öÆ—7Eö&÷GFöÕ÷ÿÿÙY]İÚYÙ]™\	ÎÃBš[\Ü	Ë‹‹İÚYÙ]ËÙš^Yÿÿÿssets_transfers_and_disposal_acknowledgments_ıÍ•Ñ¥½¸¹‘…ÉĞœì4)¥µÁ½ÉĞ€œ¸¸½İ¥‘•ÑÌ½™¥á•‘}…ÍÍÿ÷G5÷G&ç6fW'5öæEöF—7÷6Å÷&WVW7E÷G—U÷6V7FÿÿÛ‹™\	ÎÃBš[\Ü	Ë‹‹İÚYÙ]ËÙš^YØ\ÜÙ]×İÿÿÿnsfers_and_disposal_transfer_details_section.ı‘…ÉĞœì4(4)±…ÍÌ¥á•‘ÍÍ•ÑÍQÉ…¹Í™•ÉÍ¹‘¥ÍÁ½ÿöÅ67&VVâW‡FVæG27FFVÆW75v–FvWB°Ğ¢f–æÂÿÿÚ^Y\ÜÙ]Õ˜[œÙ™\œĞ[™\ÜÜØ[İ˜]YŞOÈİÿÿÿegy;
+  final List<FixedAssetsSearchItem> assı•ÑÌì4(4(€½¹ÍĞ¥á•‘ÍÍ•ÑÍQÉ…¹Í™•ÉÍ¹‘¥ÍÁ½ÿöÅ67&VVâ‡°Ğ¢7WW"æ¶W’ÀĞ¢F†—2ç7G&FVÿÿËBˆ™\]Z\™Y\Ë˜\ÜÙ]ËBˆJNÃBˆš^ÿÿÿssetsTransferAndDisposeRequest request(BuildCı½¹Ñ•áĞ½¹Ñ•áĞ¤ì4(€€€™¥¹…°Ù…±¥‘…Ñ¥½¹MÑ…Ñ”ÿóÒ6öçFW‡Bç&VCÅfÆ–FF–öä7V&—Câ‚’ç7FFS°Ğ ĞÿÿÈš[˜[\HH˜[Y][Û”İ]CBˆ™ÿÿÿTypedValue<FixedAssetsTransfersAndDisposalEnuı´ø É•ÅÕ•ÍÑQåÁ”œ¤ì4(4(€€€É•ÑÕÉ¸¥á•‘ÍÍ•ÑÍÿ÷&ç6fW$æDF—7÷6U&WVW7B€Ğ¢G—S¢G—RÿÿÃBˆœ˜[˜ÚYˆ˜[Y][Û”İ]CBˆÿÿÿ.getTypedValue<FixedAssetsBranchItem>('recipiı•¹Ñ	É…¹ œ¤4(€€€€€€€€€€ü¹¥°4(€€€€€‘¥ÍÁ½Í…±ÿöFS¢fÆ–FF–öå7FFRævWEG—VEfÇVSÅ7G&–æsâ€ÿÿÈ	Ü›ÜÜÙY\ÜÜØ[]IËBˆ
+KBÿÿÿ    disposalTime: validationState.getTypedValıÕ”ñMÑÉ¥¹œø 4(€€€€€€€€ÁÉ½Á½Í•‘¥ÍÁ½Í…±Q¥µ”œ°ÿğ¢’ÀĞ¢F—7÷6ÄÖWF†öC¢fÆ–FF–öåÿÿØ]CBˆ™Ù]\Y˜[YOš^Y\ÜÙ]ÑÿÿÿoseMethodsEnum>('disposalMethod'),
+      assı•ÑÌèÙ…±¥‘…Ñ¥½¹MÑ…Ñ”¹™¥•±‘ÍY…±Õ•QåÁ•¹•¹ÑÉ¥•ÿğĞ¢çv†W&R‚†VçG'’’ÓâVçG'’æ¶W’ç7FÿÿÜÕÚ]
+	Ø\ÜÙ]ÉÊJCBˆ›X\
 
-import '../../../../core/cubits/validation/validation_cubit.dart';
-import '../../../../core/cubits/validation/validation_state.dart';
-import '../../../../core/widgets/app_network_image.dart';
-import '../../data/models/fixed_assets_branches_response.dart';
-import '../../data/models/fixed_assets_search_response.dart';
-import '../../data/models/fixed_assets_transfer_and_dispose_request.dart';
-import '../../domain/enums/fixed_assets_dispose_methods_enum.dart';
-import '../../domain/enums/fixed_assets_transfers_and_disposal_enum.dart';
-import '../../domain/strategies/fixed_assets_transfers_and_disposal_strategy.dart';
-import '../cubit/fixed_assets_get_zone_and_type/fixed_assets_get_zone_and_type_cubit.dart';
-import '../cubit/transfer_or_dispose_assets/transfer_or_dispose_assets_cubit.dart';
-import '../cubit/transfer_or_dispose_assets/transfer_or_dispose_assets_state.dart';
-import '../widgets/fixed_assets_assets_list_bottom_sheet_widget.dart';
-import '../widgets/fixed_assets_transfers_and_disposal_acknowledgments_section.dart';
-import '../widgets/fixed_assets_transfers_and_disposal_request_type_section.dart';
-import '../widgets/fixed_assets_transfers_and_disposal_transfer_details_section.dart';
-
-class FixedAssetsTransfersAndDisposalScreen extends StatelessWidget {
-  final FixedAssetsTransfersAndDisposalStrategy? strategy;
-  final List<FixedAssetsSearchItem> assets;
-
-  const FixedAssetsTransfersAndDisposalScreen({
-    super.key,
-    this.strategy,
-    required this.assets,
-  });
-  FixedAssetsTransferAndDisposeRequest request(BuildContext context) {
-    final validationState = context.read<ValidationCubit>().state;
-
-    final type = validationState
-        .getTypedValue<FixedAssetsTransfersAndDisposalEnum>('requestType');
-
-    return FixedAssetsTransferAndDisposeRequest(
-      type: type!,
-      branchId: validationState
-          .getTypedValue<FixedAssetsBranchItem>('recipientBranch')
-          ?.id,
-      disposalDate: validationState.getTypedValue<String>(
-        'proposedDisposalDate',
-      ),
-      disposalTime: validationState.getTypedValue<String>(
-        'proposedDisposalTime',
-      ),
-      disposalMethod: validationState
-          .getTypedValue<FixedAssetsDisposeMethodsEnum>('disposalMethod'),
-      assets: validationState.fieldsValueTyped.entries
-          .where((entry) => entry.key.startsWith('asset_'))
-          .map((entry) => entry.value as FixedAssetsSearchItem)
-          .map(
-            (item) => FixedAssetsTransferAndDisposeItem(
-              assetId: item.id,
-              disposalReason: validationState.getTypedValue<String>(
-                'disposalReason_${item.id}',
+[JHOÿÿÿntry.value as FixedAssetsSearchItem)
+       ü€€€¹µ…À 4(€€€€€€€€€€€€¡¥Ñ•´¤€ôø¥á•‘ÍÍ•ÑÍQÿöç6fW$æDF—7÷6T—FVÒ€Ğ¢76WD–ÿÿÈ][KšYBˆ\ÜÜØ[™X\ÛÛˆ˜ÿÿÿdationState.getTypedValue<String>(
+         ü€€€€€€€‘¥ÍÁ½Í…±I•…Í½¹|‘í¥Ñ•´¹¥‘ôœ°4(€€€€€€€ÿò’ÀĞ¢G&ç6fW%&V6öã¢fÆÿÿØ][Û”İ]K™Ù]\Y˜[YOİš[™ÏŠBˆÿÿÿ      'transferReason_${item.id}',
+         ü€€€€€¤°4(€€€€€€€€€€€€€½¹‘¥Ñ¥½¹•ÍÉ¥ÁÑ¥½¸èÿ÷fÆ–FF–öå7FFRævWEG—VEfÇVSÅ7G&–æsâ€Ğ¢ÿÿÈ	ØÛÛ™][Û‘\ØÜš\[Û—ÉÚ][KšYÿÿÿ
               ),
-              transferReason: validationState.getTypedValue<String>(
-                'transferReason_${item.id}',
-              ),
-              conditionDescription: validationState.getTypedValue<String>(
-                'conditionDescription_${item.id}',
-              ),
-              documentationPhotos: validationState
-                  .getTypedValue<MediaFile>('documentationPhotos_${item.id}')
-                  ?.toFile,
-              visualEvidence: validationState
-                  .getTypedValue<MediaFile>('visualEvidence_${item.id}')
-                  ?.toFile,
-            ),
-          )
-          .toList(),
+              documentatiı½¹A¡½Ñ½ÌèÙ…±¥‘…Ñ¥½¹MÑ…Ñ”4(€€€€€€€€€€€€€€€€€ÿòævWEG—VEfÇVSÄÖVF–f–ÆSâ‚vFö7VÖVçFF–öå†÷ÿÿÜ×ÉÚ][KšYIÊCBˆËÑš[Kÿÿÿ              visualEvidence: validationStateü4(€€€€€€€€€€€€€€€€€€¹•ÑQåÁ•‘Y…±Õ”ñ5•‘¥…¥±”ÿò‚wf—7VÄWf–FVæ6UòG¶—FVÒæ–GÒrĞ¢ÿÿÈËÑš[KBˆ
+KBˆ
+Cÿÿÿ         .toList(),
     );
   }
 
-  void _transferOrDisposeAssets(BuildContext context) {
-    final request = this.request(context);
-
-    context.read<TransferOrDisposeAssetsCubit>().transferOrDisposeAssets(
-      request: request,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.customColor.dark,
+  void _tıÉ…¹Í™•É=É¥ÍÁ½Í•ÍÍ•ÑÌ¡	Õ¥±‘½¹Ñ•áĞ½¹Ñ•áĞ¤ÿ÷°Ğ¢f–æÂ&WVW7BÒF†—2ç&WVW7B†6öçFW‡BÿÿÃBƒBˆÛÛ^œ™XY˜[œÙ™\“Ü‘\ÜÜÙP\ÜÙ]ÿÿÿubit>().transferOrDisposeAssets(
+      requeıÍĞèÉ•ÅÕ•ÍĞ°4(€€€€¤ì4(€ô4(4(€½Ù•ÉÉ¥‘”4(€ÿö–FvWB'V–ÆB„'V–ÆD6öçFW‡B6öçFW‡B’°Ğ¢&WÿÿÜ›ˆØØY™›Û
+Bˆ˜XÚÙÜ›İ[™ÛÛÜˆÛÛ^ÿÿÿcustomColor.dark,
       body: Column(
-        children: [
-          AppPaddingWidget(
-            top: 30.r,
-            child: Row(
-              children: [
-                const AppBackButton(isTransparent: true),
-                12.horizontalSpace,
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.tr.transferDisposeAsset,
-                        style: AppStyles.s16W600.copyWith(
-                          color: context.customColor.reversedTextColor,
+     ü€€¡¥±‘É•¸èl4(€€€€€€€€€ÁÁA…‘‘¥¹]¥‘•Ğ 4ÿòF÷¢3ç"ÀĞ¢6†–ÆC¢ÿÿİÊBˆÚ[™[ˆÃBˆÿÿÿ  const AppBackButton(isTransparent: true),
+ü€€€€€€€€€€€€€€€€ÄÈ¹¡½É¥é½¹Ñ…±MÁ…”°4(€€€€€€€ÿòW‡æFVB€Ğ¢6†–ÆC¢ÿÿÛÛ[[ŠBˆÜ›ÜÜĞ^\Ğ[YÛ›ÿÿÿt: CrossAxisAlignment.start,
+               ü€€€€¡¥±‘É•¸èl4(€€€€€€€€€€€€€€€€€€€€€Q•áĞÿğĞ¢6öçFW‡BçG"çG&ç6fÿÿÑ\ÜÜÙP\ÜÙ]Bˆİ[ÿÿÿ AppStyles.s16W600.copyWith(
+               ü€€€€€€€€€€½±½Èè½¹Ñ•áĞ¹ÕÍÑ½µ½±½È¹É•Ù•ÉÍÿöEFW‡D6öÆ÷"ÀĞ¢’ÀĞ¢ÿÿÈ
+KBˆÿÿÿext(
+                        context.tr.tranıÍ™•ÉÍÍ•Ñ•ÍŒ°4(€€€€€€€€€€€€€€€€€€€€€€€ÍÑå±ÿó¢7G–ÆW2ç3%sCæ6÷•v—F‚€Ğ¢ÿÿÈÛÛÜˆÛÛ^˜İ\İÛPÛÛÜ‹^ÿÿÿ
                         ),
-                      ),
-                      Text(
-                        context.tr.transferAssetDesc,
-                        style: AppStyles.s12W400.copyWith(
-                          color: context.customColor.text3,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
+               ü€€€€€€€¤°4(€€€€€€€€€€€€€€€€€€€t°4(€€€€€€€€€ÿò’ÀĞ¢’ÀĞ¢ÿÿÈKBˆ
+KBˆ
+KBˆÿÿÿExpanded(
             child: Container(
-              decoration: BoxDecoration(
-                color: context.customColor.reversedTextColor,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(24.r),
-                  topRight: Radius.circular(24.r),
-                ),
-              ),
-              padding: EdgeInsets.all(16.r),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: CustomScrollView(
-                      slivers: [
-                        const FixedAssetsTransfersAndDisposalRequestTypeSection()
-                            .sliverBoxAdapter,
-                        12.verticalSpace.sliverBoxAdapter,
-                        LabelTextField(
-                          text: context.tr.chooseAssets,
-                        ).sliverBoxAdapter,
-                        Text(
-                          context
-                              .tr
-                              .clickButtonBelowToSearchForAssetsForThisRequest,
-                          style: AppStyles.s12W400.copyWith(
-                            color: context.customColor.text3,
-                          ),
-                        ).sliverBoxAdapter,
-                        10.verticalSpace.sliverBoxAdapter,
-                        ButtonTextIcon(
-                          onTap: () {
-                            final fixedAssetsGetZoneAndTypeCubit = context
-                                .read<FixedAssetsGetZoneAndTypeCubit>();
-                            final searchCubit = context
-                                .read<SearchCubit<FixedAssetsSearchItem>>();
-                            final validationCubit = context
-                                .read<ValidationCubit>();
+   ü€€€€€€€€€€‘•½É…Ñ¥½¸è	½á•½É…Ñ¥½¸ 4(€€€€€ÿò6öÆ÷#¢6öçFW‡Bæ7W7FöÔ6öÆ÷"ç&WfW'6ÿÿÕ^ÛÛÜ‹Bˆ›Ü™\”˜Y]\ÎˆÿÿÿderRadius.only(
+                  topLeft: Rı…‘¥ÕÌ¹¥ÉÕ±…È ÈĞ¹È¤°4(€€€€€€€€€€€€€€€€€Ñ½Áÿö–v‡C¢&F—W2æ6—&7VÆ"ƒ#Bç"’ÀĞ¢ÿÿÈ
+KBˆ
+KBˆY[ÿÿÿ EdgeInsets.all(16.r),
+              child: ı½±Õµ¸ 4(€€€€€€€€€€€€€€€¡¥±‘É•¸èl4(€€€€€€ÿòW‡æFVB€Ğ¢6ÿÿÛˆİ\İÛTØÜ›ÛšY]ÊBˆÿÿÿslivers: [
+                        const Fixı•‘ÍÍ•ÑÍQÉ…¹Í™•ÉÍ¹‘¥ÍÁ½Í…±I•ÅÕ•ÍÑQåÁ•M•Ñ¥ÿöâ‚Ğ¢ç6Æ—fW$&÷„ÿÿØ\\‹BˆL‹™\XØ[ÿÿÿace.sliverBoxAdapter,
+                      ü€1…‰•±Q•áÑ¥•± 4(€€€€€€€€€€€€€€€€€€€€€€€€€ÿ÷FW‡C¢6öçFW‡BçG"æ6†ö÷6T76WG2ÀĞ¢ÿÿÈ
+KœÛ]™\›ŞY\\‹Bˆÿÿÿ           Text(
+                          cı½¹Ñ•áĞ4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¹ÑÈ4(€ÿòæ6Æ–6´'WGFöä&VÆÿÿÕÔÙX\˜Ú›Ü\ÜÙ]Ñ›Ü•\Ô™\]Y\İBˆÿÿÿ               style: AppStyles.s12W400.copyWı¥Ñ  4(€€€€€€€€€€€€€€€€€€€€€€€€€€€½±½Èè½¹ÿöW‡Bæ7W7FöÔ6öÆ÷"çFW‡C2ÀĞ¢ÿÿÈ
+KBˆ
+KœÛ]™\›ÿÿÿdapter,
+                        10.verticalSıÁ…”¹Í±¥Ù•É	½á‘…ÁÑ•È°4(€€€€€€€€€€€€€€€€€€€€ÿò'WGFöåFW‡D–6öâ€Ğ¢ÿÿÈÛ•\ˆ
 
-                            AppBottomSheet.customPageRoute(
-                              context,
-                              (context) => MultiBlocProvider(
-                                providers: [
-                                  BlocProvider.value(
-                                    value: fixedAssetsGetZoneAndTypeCubit,
-                                  ),
-                                  BlocProvider.value(value: searchCubit),
-                                  BlocProvider.value(value: validationCubit),
+HÃBˆÿÿÿal fixedAssetsGetZoneAndTypeCubit = context
+ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¹É•…ñ¥á•‘ÿ÷6WG4vWE¦öæTæEG—T7V&—Câ‚“°Ğ¢ÿÿÈš[˜[ÙX\˜ÚİXš]HÛÛ^Bˆÿÿÿ                            .read<SearchCubitüñ¥á•‘ÍÍ•ÑÍM•…É¡%Ñ•´øø ¤ì4(€€€€€€€€€€€€€€€ÿòf–æÂfÆ–FF–öä7V&—BÒ6öçFW‡@ÿÿÈœ™XY˜[YÿÿÿionCubit>();
+
+                            AıÁÁ	½ÑÑ½µM¡••Ğ¹ÕÍÑ½µA…•I½ÕÑ” 4(€€€€€€€€€€€€ÿò6öçFW‡BÀĞ¢ÿÿÈ
+ÛÛ^
+HOˆ][P›ØÔ›İšY\Šÿÿÿ                                providers: [ü(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€	±½AÉ½Ù¥ÿöW"çfÇVR€Ğ¢ÿÿÈ˜[YNˆš^Y\ÜÙ]ÑÙ]›Û™P[™\PİXš]Bˆÿÿÿ                               ),
+          ü€€€€€€€€€€€€€€€€€€€€€€€	±½AÉ½Ù¥‘•È¹Ù…±Õ”¡ÙÿöÇVS¢6V&6„7V&—B’ÀĞ¢ÿÿÈ›ØÔ›İšY\‹˜[YJ˜[YNˆ˜[Y]ÿÿÿCubit),
                                 ],
-                                child:
-                                    const FixedAssetsAssetsListBottomSheetWidget(),
-                              ),
-                            );
-                          },
-                          label: context.tr.chooseAssets,
-                          icon: Icon(
+ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¡¥±è4(€€€€ÿò6öç7Bf—†VDÿÿÙ]Ğ\ÜÙ]Ó\İ›İÛTÚY]ÚYÙ]
+
+KBˆÿÿÿ                    ),
+                     ü€€€€€€€¤ì4(€€€€€€€€€€€€€€€€€€€€€€€€€ô°4(€€€ÿòÆ&VÃ¢6öçFW‡BçG"æ6†öÿÿÙP\ÜÙ]ËBˆXÛÛˆÿÿÿn(
                             Icons.add,
-                            color: context.theme.primaryColor,
-                          ),
-                          textStyle: AppStyles.s14W400.copyWith(
-                            color: context.theme.primaryColor,
-                          ),
-                        ).sliverBoxAdapter,
-                        12.verticalSpace.sliverBoxAdapter,
-                        BlocSelector<
-                          ValidationCubit,
-                          ValidationState,
-                          List<FixedAssetsSearchItem>
-                        >(
-                          selector: (state) {
-                            final items = <FixedAssetsSearchItem>[];
+ ü€€€€€€€€€€€€€€€€€€€€€€€€€€½±½Èè½¹Ñ•áĞ¹Ñ¡ÿöÖRç&–Ö'”6öÆ÷"ÀĞ¢ÿÿËBˆ^İ[Nˆ\ÿÿÿyles.s14W400.copyWith(
+                     ü€€€€€€½±½Èè½¹Ñ•áĞ¹Ñ¡•µ”¹ÁÉ¥µ…Éå½±½È°4(€ÿò’ÀĞ¢ÿÿÈ
+KœÛ]™\›ŞY\\‹Bˆÿÿÿ       12.verticalSpace.sliverBoxAdapter,
+  ü€€€€€€€€€€€€€€€€€€€€€	±½M•±•Ñ½Èğ4(€€€€€€€ÿòfÆ–FF–öä7V&—BÀĞ¢ÿÿÈ˜[Y][Û”İ]KBˆÿÿÿ                List<FixedAssetsSearchItem>
+ü€€€€€€€€€€€€€€€€€€€€€€€€ø 4(€€€€€€€€€€€€€€€€ÿò6VÆV7F÷#¢‡7FFR’°Ğ¢ÿÿÈš[˜[][\ÈHš^Y\ÜÙ]ÔÙX\ÿÿÿItem>[];
 
-                            state.fieldsValueTyped.forEach((key, value) {
-                              if (key.startsWith('asset_') &&
-                                  value is FixedAssetsSearchItem) {
-                                items.add(value);
-                              }
-                            });
+                            stateü¹™¥•±‘ÍY…±Õ•QåÁ•¹™½É…  ¡­•ä°Ù…±Õ”¤ì4(€€ÿò–b†¶W’ç7F'G5v—ÿÿÊ	Ø\ÜÙ]ÉÊH	‰ƒBˆÿÿÿ    value is FixedAssetsSearchItem) {
+      ü€€€€€€€€€€€€€€€€€€€€€€€€€¥Ñ•µÌ¹…‘¡Ù…±Õ”¤ì4ÿòĞĞ¢ÿÿÈJNÃBƒBˆÿÿÿ      return items;
+                        ü€ô°4(€€€€€€€€€€€€€€€€€€€€€€€€€‰Õ¥±‘•Èè€¡½ÿ÷FW‡BÂ7FFR’°Ğ¢ÿÿÙˆ
+İ]Kš\Ñ[\JHÃBˆÿÿÿ      return const SizedBox.shrink().sliverBoıá‘…ÁÑ•Èì4(€€€€€€€€€€€€€€€€€€€€€€€€€€€ô4(4(ÿò&WGW&âFV6÷&FVEÿÿÚ]™\ŠBˆXÛÜ˜ÿÿÿon: BoxDecoration(
+                         ü€€€€€€½±½Èè½¹Ñ•áĞ¹ÕÍÑ½µ½±½È¹Ñ•áĞÈ°4(€€ÿò&÷&FW%&F—W3¢ÿÿÜ™\”˜Y]\Ë˜Ú\˜İ[\ŠL‹œŠKBˆÿÿÿ             ),
+                            ü€Í±¥Ù•ÈèM±¥Ù•ÉA…‘‘¥¹œ 4(€€€€€€€€€€€€€€€€€€ÿòFF–æs¢VFvT–ç6WG2æÆÂƒ‚ç"’ÀĞÿÿÈÛ]™\ˆÛ]ÿÿÿList.builder(
+                              ü€€€¥Ñ•µ½Õ¹ĞèÍÑ…Ñ”¹±•¹Ñ °4(€€€€€€€€€€€€€€ÿò—FVÔ'V–ÆFW#¢†6öçFW‡BÂ–ÿÿÙ^
+HÃBˆÿÿÿnal asset = state[index];
 
-                            return items;
-                          },
-                          builder: (context, state) {
-                            if (state.isEmpty) {
-                              return const SizedBox.shrink().sliverBoxAdapter;
-                            }
+                ü€€€€€€€€€€€€€€€€€€€É•ÑÕÉ¸MÑ…¬ 4(€€€€€€€€€ÿò¶W“¢fÇVT¶W’†ÿÿÙ]šY
+KBˆÿÿÿ  children: [
+                              ü€€€€€€€€€½¹Ñ…¥¹•È 4(€€€€€€€€€€€€€€€€€€€€€€ÿòFV6÷&F–öã¢&÷„FV6÷&F–öÿÿÃBˆÿÿÿ color: context
+                            ü€€€€€€€€€€€€€€€€€€€€¹ÕÍÑ½µ½±½È4(€€€€€€€€€€ÿòç&WfW'ÿÿÙ^ÛÛÜ‹Bˆÿÿÿ            borderRadius: BorderRadius.circulı…È 4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò"ç"ÀĞ¢ÿÿÈ
+KBˆÿÿÿ               border: Border.all(
+         ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€½±½ÈèÿööçFW‡Bæ7W7FöÔ6öÆ÷"æ&÷&FW"ÀĞ¢ÿÿÈ
+KBˆÿÿÿ                            ),
+             ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€Á…‘‘¥¹œè‘•%¹ÿöWG2æÆÂƒ"ç"’ÀĞ¢ÿÿÈX\™Ú[ˆYÙR[œÙ]Ë›Û›JBˆÿÿÿ                                      bottom:ü¥¹‘•à€ôôÍÑ…Ñ”¹±•¹Ñ €´€Ä4(€€€€€€€€€€€€€€€€ÿòò Ğ¢ÿÿÈˆÿÿÿ
+                                          )ü°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿö6†–ÆC¢6öÇVÖâ€Ğ¢ÿÿÈÜXÚ[™ÎˆL‹œ‹Bˆÿÿÿ                              children: [
+  ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿö÷r€Ğ¢ÿÿÈÜ›ÜÜĞ^\Ğ[YÛ›Y[ƒBˆÿÿÿ                                    CrossAxisı±¥¹µ•¹Ğ¹ÍÑ…ÉĞ°4(€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò6†–ÆG&Vã¢°Ğ¢ÿÿÈ^ÿÿÿed(
+                                        ü€€€€€€€€€€€¡¥±èÁÁ9•Ñİ½É­%µ…” 4(€€€€€€€ÿòÿÿÈ[XYÙNˆ	ÉËBˆÿÿÿ                      borderRadius:
+        ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò&÷&FW%&F—W2æ6—&7VÆ"€Ğ¢ÿÿÈÿÿÿ2.r,
+                                       ü€€€€€€€€€€€€€€€€€€€¤°4(€€€€€€€€€€€€€€€€€€€€€ÿò†V–v‡C¢ÿÿËBˆÿÿÿ          ),
+                               ü€€€€€€€€€€€€€€€€€€€¤°4(€€€€€€€€€€€€€€€€€€€€€ÿòæ†÷&—¦öçFÅ7ÿÿÙKBˆÿÿÿ         Expanded(
+                         ü€€€€€€€€€€€€€€€€€€€€€€€€€€¡¥±è½±Õµ¸ 4(€ÿòÿÿÈÜ›ÜÜĞ^\Ğ[YÛ›Y[ƒBˆÿÿÿ                                         CrosıÍá¥Í±¥¹µ•¹Ğ4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòç7F'BÀĞ¢ÿÿÈÿÿÿ      children: [
+                          ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€Q•áĞ 4(€€€€€€€ÿòÿÿÈ	ÉØ\ÜÙ]›˜[Y_H	Ø\ÜÙ]˜ÛÙ_IËBˆÿÿÿ                                             ü€€€€ÍÑå±”èÁÁMÑå±•Ì4(€€€€€€€€€€€€€€€€€€€€€ÿòç3ÿÿÍLBˆÿÿÿ                      .copyWith(
+           ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò6öÆ÷#¢6öçFW‡@Ğ¢ÿÿÈÿÿÿ  .customColor
+                             ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¹Ñ•áĞÿòÀĞ¢ÿÿÈ
+KBˆÿÿÿ                                   ),
+      ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò‚çfW'F–6Å76RÀĞ¢ÿÿÈ^
+Bˆÿÿÿ                                             ü€€€€€€€€…ÍÍ•Ğ¹±½…Ñ¥½¸¹¹…µ”°4(€€€€€€€€€€€€€ÿòÿÿİ[Nˆ\İ[\ÃBˆÿÿÿ                                  .s12W400
+ ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòæ6÷•v—F‚€Ğ¢ÿÿÈÿÿÿ  color: context
+                           ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¹Õÿ÷FöÔ6öÆ÷ Ğ¢ÿÿÈ^ËBˆÿÿÿ                                             ü€€€€€€€€€€€€€€¤°4(€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò’ÀĞ¢ÿÿÈÿÿÿsset.status
+                                ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€¹Ñ½MÑÉ…Ñ•ä ¤4(€ÿòÿÿÈ˜Z[ÛÛ™][Û•ÚYÙ]
+Bˆÿÿÿ                                             ü€€€€€€€€½¹Ñ•áĞ°4(€€€€€€€€€€€€€€€€€€€€€€€€€ÿò’ÀĞ¢ÿÿÈÿÿÿ  ],
+                                       ü€€€€€€€€€€€€€¤°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò’ÀĞ¢ÿÿÈKBˆÿÿÿ                                  ),
+       ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€}‰Õ¥±ÿõFW‡E&÷r€Ğ¢ÿÿÈÛÛ^ˆÛÛ^Bˆÿÿÿ                                   title: conıÑ•áĞ¹ÑÈ¹é½¹”°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòfÇVS¢76WBæÆö6F–öâææÖÿÿÃBˆÿÿÿ   ),
+                                      ü€€€€€€€€¼¼}‰Õ¥±‘Q•áÑI½Ü 4(€€€€€€€€€€€€€€€€€ÿòòò6öçFW‡C¢6ÿÿİ^Bˆÿÿÿ        //   title: context.tr.type,
+       ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¼¼€€ÿöÇVS¢76WBâææÖRÀĞ¢ÿÿÈËÈ
+KBˆÿÿÿ                             _buildTextRow(
+ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò6öçFW‡C¢6öçFW‡BÀĞ¢ÿÿÈ]NˆÛÛ^‹ÿÿÿatus,
+                                      ü€€€€€€€€€ÕÍÑ½µY…±Õ•]¥‘•Ğè…ÍÍ•Ğ¹ÍÑ…ÑÕÌ4(€ÿòÿÿÈÔİ˜]YŞJ
+CBˆÿÿÿ                           .buildConditionWidı•Ğ 4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò6öçFW‡BÀĞ¢ÿÿÈ
+KBˆÿÿÿ                                     ),
+    ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€}‰ÿö–ÆEFW‡E&÷r€Ğ¢ÿÿÈÛÛ^ˆÛÛ^Bˆÿÿÿ                                      title: ı½¹Ñ•áĞ¹ÑÈ¹Ù…±Õ”°4(€€€€€€€€€€€€€€€€€€€€€€€€€ÿòfÇVS¢76WBçfÇVRÀĞ¢ÿÿÈÿÿÿ showCurrency: true,
+                       ü€€€€€€€€€€€€€€€€€€€€€€€¤°4(€€€€€€€€€€€€€€€€€ÿòö'V–ÆEFW‡E&÷r€ĞÿÿÈÿÿÿ  context: context,
+                        ü€€€€€€€€€€€€€€€€€€€€€€€Ñ¥Ñ±”è½¹Ñ•áĞ¹ÑÈ¹Õÿ÷FöG’ÀĞ¢ÿÿÈ˜[YNˆ\ÜÙ]˜İ\İÙKBˆÿÿÿ                                  ),
+       ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€	±½MÿöÆV7F÷#ÀĞ¢ÿÿÈ˜[Y][ÛİXš]Bˆÿÿÿ                                 ValidationStı…Ñ”°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòf—†VD76WG5G&ç6fW'4æDF—7÷6ÄVçVÿÿÃBˆÿÿÿ   >(
+                                      ü€€€€€€€€€Í•±•Ñ½Èè€¡ÍÑ…Ñ”¤ì4(€€€€€€€€€€€€€ÿò&WGW&âÿÿØ]K™Ù]\Y˜[YOBˆÿÿÿ                           FixedAssetsTransfeıÉÍ¹‘¥ÍÁ½Í…±¹Õ´ü4(€€€€€€€€€€€€€€€€€€€€€€€€ÿòâ‚w&WVW7EG—Rr“°ĞÿÿÈÿÿÿ  },
+                                       ü€€€€€€€€‰Õ¥±‘•Èè€¡½¹Ñ•áĞ°É•ÅÕ•ÍÑQåÁ”¤ì4(ÿòÿÿÈYˆ
+™\]Y\İ\HOH[
+HÃBˆÿÿÿ                                       returnü½¹ÍĞM¥é•‘	½à¹Í¡É¥¹¬ ¤ì4(€€€€€€€€€€€€€€€€€ÿòĞĞ Ğ¢ÿÿÈÿÿÿurn KeyedSubtree(
+                          ü€€€€€€€€€€€€€€€€€€€€€€€€€­•äèY…±Õ•-•ä¡É•ÅÕÿ÷7EG—R’ÀĞ¢ÿÿÈÚ[ˆ™\]Y\İ\Kœİ˜]Yÿÿÿ
+                                            ü€€€€€€€€€€€€¹‰Õ¥±‘%Ñ•µ]¥‘•Ğ 4(€€€€€€€€€€€€€ÿòÿÿÛÛ^Bˆÿÿÿ                      assetId: asset.id,
+   ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò’ÀĞ¢ÿÿÈ
+NÃBˆÿÿÿ                        },
+                 ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¤°4(€€€€€€€€€€€ÿòÒÀĞ¢ÿÿÈ
+KBˆÿÿÿ                                ),
+         ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€A½Í¥Ñ¥½¹• 4(ÿòF÷ÿÿÈœ‹Bˆÿÿÿ    right: 8.r,
+                            ü€€€€€€€€€€€€€¡¥±èÁÁMÙ	ÕÑÑ½¸ 4(€€€€€€€€ÿò76WDæÖÿÿÈ\\ÜÙ]Ë˜\Úİ™ËBˆÿÿÿ                     iconColor:
+            ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹Ñ•áĞ¹ÿ÷W7FöÔ6öÆ÷"æW'&÷"ÀĞ¢ÿÿÈÛ•\ˆ
 
-                            return DecoratedSliver(
-                              decoration: BoxDecoration(
-                                color: context.customColor.text2,
-                                borderRadius: BorderRadius.circular(12.r),
-                              ),
-                              sliver: SliverPadding(
-                                padding: EdgeInsets.all(8.r),
-                                sliver: SliverList.builder(
-                                  itemCount: state.length,
-                                  itemBuilder: (context, index) {
-                                    final asset = state[index];
-
-                                    return Stack(
-                                      key: ValueKey(asset.id),
-                                      children: [
-                                        Container(
-                                          decoration: BoxDecoration(
-                                            color: context
-                                                .customColor
-                                                .reversedTextColor,
-                                            borderRadius: BorderRadius.circular(
-                                              12.r,
-                                            ),
-                                            border: Border.all(
-                                              color: context.customColor.border,
-                                            ),
-                                          ),
-                                          padding: EdgeInsets.all(12.r),
-                                          margin: EdgeInsets.only(
-                                            bottom: index == state.length - 1
-                                                ? 0
-                                                : 8.r,
-                                          ),
-                                          child: Column(
-                                            spacing: 12.r,
-                                            children: [
-                                              Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Expanded(
-                                                    child: AppNetworkImage(
-                                                      image: '',
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            12.r,
-                                                          ),
-                                                      height: 110.h,
-                                                    ),
-                                                  ),
-                                                  10.horizontalSpace,
-                                                  Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          '${asset.name} ${asset.code}',
-                                                          style: AppStyles
-                                                              .s16W500
-                                                              .copyWith(
-                                                                color: context
-                                                                    .customColor
-                                                                    .text1,
-                                                              ),
-                                                        ),
-                                                        8.verticalSpace,
-                                                        Text(
-                                                          asset.location.name,
-                                                          style: AppStyles
-                                                              .s12W400
-                                                              .copyWith(
-                                                                color: context
-                                                                    .customColor
-                                                                    .text3,
-                                                              ),
-                                                        ),
-                                                        asset.status
-                                                            .toStrategy()
-                                                            .buildConditionWidget(
-                                                              context,
-                                                            ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              _buildTextRow(
-                                                context: context,
-                                                title: context.tr.zone,
-                                                value: asset.location.name,
-                                              ),
-                                              // _buildTextRow(
-                                              //   context: context,
-                                              //   title: context.tr.type,
-                                              //   value: asset..name,
-                                              // ),
-                                              _buildTextRow(
-                                                context: context,
-                                                title: context.tr.status,
-                                                customValueWidget: asset.status
-                                                    .toStrategy()
-                                                    .buildConditionWidget(
-                                                      context,
-                                                    ),
-                                              ),
-                                              _buildTextRow(
-                                                context: context,
-                                                title: context.tr.value,
-                                                value: asset.value,
-                                                showCurrency: true,
-                                              ),
-                                              _buildTextRow(
-                                                context: context,
-                                                title: context.tr.custody,
-                                                value: asset.custody,
-                                              ),
-                                              BlocSelector<
-                                                ValidationCubit,
-                                                ValidationState,
-                                                FixedAssetsTransfersAndDisposalEnum?
-                                              >(
-                                                selector: (state) {
-                                                  return state.getTypedValue<
-                                                    FixedAssetsTransfersAndDisposalEnum?
-                                                  >('requestType');
-                                                },
-                                                builder: (context, requestType) {
-                                                  if (requestType == null) {
-                                                    return const SizedBox.shrink();
-                                                  }
-
-                                                  return KeyedSubtree(
-                                                    key: ValueKey(requestType),
-                                                    child: requestType.strategy
-                                                        .buildItemWidget(
-                                                          context,
-                                                          assetId: asset.id,
-                                                        ),
-                                                  );
-                                                },
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        Positioned(
-                                          top: 8.r,
-                                          right: 8.r,
-                                          child: AppSvgButton(
-                                            assetName: AppAssets.trashSvg,
-                                            iconColor:
-                                                context.customColor.error,
-                                            onTap: () {
-                                              final validationCubit = context
-                                                  .read<ValidationCubit>();
-
-                                              validationCubit
-                                                  .removeDynamicFields({
-                                                    'asset_${asset.id}',
-                                                  });
-                                              validationCubit.removeTypedField(
-                                                'asset_${asset.id}',
-                                              );
-
-                                              validationCubit.removeDynamicFields({
-                                                'transferReason_${asset.id}',
-                                                'documentationPhotos_${asset.id}',
-                                                'disposalReason_${asset.id}',
-                                                'conditionDescription_${asset.id}',
-                                                'visualEvidence_${asset.id}',
-                                              });
-
-                                              validationCubit.removeTypedField(
-                                                'transferReason_${asset.id}',
-                                              );
-                                              validationCubit.removeTypedField(
-                                                'documentationPhotos_${asset.id}',
-                                              );
-                                              validationCubit.removeTypedField(
-                                                'disposalReason_${asset.id}',
-                                              );
-                                              validationCubit.removeTypedField(
-                                                'conditionDescription_${asset.id}',
-                                              );
-                                              validationCubit.removeTypedField(
-                                                'visualEvidence_${asset.id}',
-                                              );
-                                            },
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                        12.verticalSpace.sliverBoxAdapter,
-                        const FixedAssetsTransfersAndDisposalAcknowledgmentsSection()
-                            .sliverBoxAdapter,
-                        12.verticalSpace.sliverBoxAdapter,
-                        const FixedAssetsTransfersAndDisposalTransferDetailsSection()
-                            .sliverBoxAdapter,
-                      ],
-                    ),
+HÃBˆÿÿÿ                                final validatı¥½¹Õ‰¥Ğ€ô½¹Ñ•áĞ4(€€€€€€€€€€€€€€€€€€€€€€€€ÿòç&VCÅfÆ–FF–öä7VÿÿİŠ
+NÃBƒBˆÿÿÿ          validationCubit
+                  ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¹É•µ½Ù•å¹…µÿö4f–VÆG2‡°Ğ¢ÿÿÈ	Ø\ÜÙ]ÉØ\ÜÙ]šYIËBˆÿÿÿ                                             ıô¤ì4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòfÆ–FF–öä7V&—Bç&VÖ÷fUG—VDf–VÆB€Ğ¢ÿÿÈÿÿÿasset_${asset.id}',
+                        ü€€€€€€€€€€€€€€€€€€€€€€¤ì4(4(€€€€€€€€€€€€€€€€ÿòfÆ–FF–öä7V&—ÿÿÜ™[[İ™Q[˜[ZXÑšY[ÊÃBˆÿÿÿ                          'transferReason_${aıÍÍ•Ğ¹¥‘ôœ°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòvFö7VÖVçFF–öå†÷F÷5òG¶76WBÿÿÙIËBˆÿÿÿ         'disposalReason_${asset.id}',
+     ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿööæF—F–öäFW67&—F–öåòG¶76WBæ–GÒrÀĞ¢ÿÿÈ	İš\İÿÿÿEvidence_${asset.id}',
+                     ü€€€€€€€€€€€€€€€€€€€€€€€€ô¤ì4(4(€€€€€€€€€€€€ÿòfÆ–FF–öäÿÿØš]œ™[[İ™U\YšY[
+Bˆÿÿÿ                          'transferReason_${aıÍÍ•Ğ¹¥‘ôœ°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò“°Ğ¢ÿÿÈ˜[Y][ÛİXš]œ™[[İ™U\ÿÿÿField(
+                                     ü€€€€€€€€€€€‘½Õµ•¹Ñ…Ñ¥½¹A¡½Ñ½Í|‘í…ÍÍ•Ğ¹¥‘ôœÿğĞ¢ÿÿÈ
+NÃBˆÿÿÿ        validationCubit.removeTypedField(
+  ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòvF—7÷6Å&V6öåòG¶76WBæ–GÒrÀĞ¢ÿÿÈ
+NÃBˆÿÿÿ                                      validatı¥½¹Õ‰¥Ğ¹É•µ½Ù•QåÁ•‘¥•± 4(€€€€€€€€€€€€€€€€ÿòv6öæF—F–öäFWÿÿÜš\[Û—ÉØ\ÜÙ]šYIËBˆÿÿÿ                        );
+                 ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€Ù…±¥‘…Ñ¥½¹Õ‰¥Ğÿ÷&VÖ÷fUG—VDf–VÆB€Ğ¢ÿÿÈ	İš\İX[]šY[˜ÙWÉØ\Üÿÿÿ.id}',
+                                     ü€€€€€€€€€¤ì4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòÒÀĞ¢ÿÿÈ
+KBˆÿÿÿ            ),
+                             ü€€€€€€€€t°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò“°Ğ¢ÒÿÿÂˆ
+KBˆÿÿÿ                      ),
+                   ü€€€€€€€€€¤ì4(€€€€€€€€€€€€€€€€€€€€€€€€€ô°4(€ÿò’ÀĞ¢ÿÿÈL‹™\XØ[ÜXÙKœÛ]™\›ŞY\\‹Bˆÿÿÿ                    const FixedAssetsTransferıÍ¹‘¥ÍÁ½Í…±­¹½İ±•‘µ•¹ÑÍM•Ñ¥½¸ ¤4(€€€€€€ÿòç6Æ—fW$&÷„FFW"ÀĞ¢ÿÿÈL‹™\XØ[ÜXÙKœÛ]™\ÿÿÿxAdapter,
+                        const Fixeı‘ÍÍ•ÑÍQÉ…¹Í™•ÉÍ¹‘¥ÍÁ½Í…±QÉ…¹Í™•É•Ñ…¥±ÍM•ÿ÷F–öâ‚Ğ¢ç6Æ—fW$ÿÿŞY\\‹BˆKBˆÿÿÿ            ),
                   ),
-                  20.verticalSpace,
-                  Row(
-                    children: [
-                      Expanded(
-                        child: CustomTextButton(
-                          text: context.tr.cancel,
-                          onTap: () {
-                            NavigationService.I.pop();
+       ü€€€€€€€€€€€ÈÀ¹Ù•ÉÑ¥…±MÁ…”°4(€€€€€€€€€€€€€€ÿò&÷r€Ğ¢6†–ÆG&Vã¢°Ğ¢ÿÿÈ^[™Y
+Bˆÿÿÿ         child: CustomTextButton(
+          ü€€€€€€€€€€€€€€€Ñ•áĞè½¹Ñ•áĞ¹ÑÈ¹…¹•°°4(€€ÿòöåF¢‚’°Ğ¢ÿÿÈ˜]šYØ][Û”Ù\šXÙK’KœÜ
+ÿÿÿ
                           },
-                          borderRadius: 16.r,
-                          padding: EdgeInsets.symmetric(vertical: 16.r),
-                          textColor: context.customColor.text1,
-                        ),
-                      ),
-                      12.horizontalSpace,
-                      Expanded(
-                        child:
-                            BlocListener<
-                              TransferOrDisposeAssetsCubit,
-                              TransferOrDisposeAssetsState
+             ü€€€€€€€€€€€€‰½É‘•ÉI…‘¥ÕÌè€ÄØ¹È°4(€€€€€€€€€€ÿòFF–æs¢VFvT–ç6WG2ç7–ÖÖWG&–ÿÿİ™\XØ[ˆM‹œŠKBˆÿÿÿextColor: context.customColor.text1,
+       ü€€€€€€€€€€€€€€€€€¤°4(€€€€€€€€€€€€€€€€€€€€€€¤ÿğĞ¢"æ†÷&—¦öçFÅ76RÀÿÿÈ^[™Y
+Bˆÿÿÿ            child:
+                         ü€€	±½1¥ÍÑ•¹•Èğ4(€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòG&ç6fW$÷$F—7÷6T76WG47V&—BÀĞ¢ÿÿÈ˜[œÙ™\“Ü‘\ÜÜÙP\ÜÙ]Ôÿÿÿte
                             >(
-                              listener: (context, state) {
-                                if (state is TransferOrDisposeAssetsSuccess) {
-                                  NavigationService.I.pop();
-                                  AppBottomSheet.customPageRoute(
-                                    context,
-                                    (context) => FixedAssetsSuccessScreen(
-                                      title: context.tr.requestSubmitted,
-                                    ),
+         ü€€€€€€€€€€€€€€€€€€€€±¥ÍÑ•¹•Èè€¡½¹Ñ•áĞ°ÍÑ…ÿöR’°Ğ¢–b‡7ÿÿİH\È˜[œÙ™\“Ü‘\ÜÜÙP\ÜÙ]ÔİXØÙ\ÜÊHÃBˆÿÿÿ                              NavigationServiı”¹$¹Á½À ¤ì4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò&÷GFöÕ6†VWBæ7W7FöÕvU&÷WFR€Ğ¢ÿÿÈÛÛ^Bˆÿÿÿ                           (context) => FixedıÍÍ•ÑÍMÕ•ÍÍMÉ••¸ 4(€€€€€€€€€€€€€€€€€€€€€€ÿòF—FÆS¢6öçFW‡BçG"ç&WVW7E7V&ÿÿİYBˆÿÿÿ
                                   );
-                                } else if (state
-                                    is TransferOrDisposeAssetsFailure) {
-                                  AppDialog.showErrorDialog(
-                                    context: context,
-                                    failure: state.failure,
-                                  );
-                                }
-                              },
-                              child:
-                                  BlocBuilder<
-                                    TransferOrDisposeAssetsCubit,
-                                    TransferOrDisposeAssetsState
-                                  >(
-                                    builder: (context, state) {
-                                      if (state
-                                          is TransferOrDisposeAssetsLoading) {
-                                        return const AppButtonLoading();
-                                      }
-
-                                      return BlocSelector<
-                                        ValidationCubit,
-                                        ValidationState,
-                                        bool
-                                      >(
-                                        selector: (state) =>
-                                            state.enableButton &&
-                                            state.fieldsValueTyped.keys.any(
-                                              (key) => key.startsWith('asset_'),
-                                            ),
-                                        builder: (context, state) {
-                                          return AppButton(
-                                            text: context.tr.submitNow,
-                                            onClick: () =>
-                                                _transferOrDisposeAssets(
-                                                  context,
-                                                ),
-                                            borderRadius: BorderRadius.circular(
-                                              16.r,
-                                            ),
-                                            padding: EdgeInsets.symmetric(
-                                              vertical: 16.r,
-                                            ),
-                                            enabled: state,
-                                          );
-                                        },
-                                      );
-                                    },
-                                  ),
+     ü€€€€€€€€€€€€€€€€€€€€€€€€€€ô•±Í”¥˜€¡ÍÑ…Ñ”4ÿò—2G&çÿÿÙ\“Ü‘\ÜÜÙP\ÜÙ]Ñ˜Z[\™JHÃBˆÿÿÿ                  AppDialog.showErrorDialog(ü(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€½¹Ñ•áĞÿò6öçFW‡BÀĞ¢ÿÿÈ˜Z[\™Nˆİ]K™˜Z[\™KBˆÿÿÿ                );
+                         ü€€€€€€ô4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ô°4(ÿò6†–ÆC Ğ¢ÿÿÈ›ØĞZ[\Bˆÿÿÿ                               TransferOrDispı½Í•ÍÍ•ÑÍÕ‰¥Ğ°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòG&ç6fW$÷$F—7÷6T76WG57FFPĞ¢ÿÿÈŠBˆÿÿÿ                      builder: (context, statı”¤ì4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿöb‡7FFPĞ¢ÿÿÈ\È˜[œÙ™\“Ü‘\ÜÜÙP\ÜÙ]ÓØY[™ÊHÿÿÿ                                        returı¸½¹ÍĞÁÁ	ÕÑÑ½¹1½…‘¥¹œ ¤ì4(€€€€€€€€€€€€€€€ÿòĞĞ Ğ¢ÿÿÈ™]\›ˆ›ØÔÙ[XİÜBˆÿÿÿ                                     Validatiı½¹Õ‰¥Ğ°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿòfÆ–FF–öå7FFRÀĞ¢ÿÿÈ›ÛÛBˆÿÿÿ                 >(
+                        ü€€€€€€€€€€€€€€€Í•±•Ñ½Èè€¡ÍÑ…Ñ”¤€ôø4(€€€€€€ÿò7FFRæÿÿØX›P]Ûˆ	‰ƒBˆÿÿÿ              state.fieldsValueTyped.keys.anyü 4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò†¶W’’Óâ¶W’ç7F'G5v—F‚‚v76WEòr’ÀĞ¢ÿÿÈ
+KBÿÿÿ                                      builderüè€¡½¹Ñ•áĞ°ÍÑ…Ñ”¤ì4(€€€€€€€€€€€€€€€€€€€€€€ÿò&WGW&â'WGFöâ€Ğ¢ÿÿÈ^ˆÿÿÿntext.tr.submitNow,
+                        ü€€€€€€€€€€€€€€€€€€€½¹±¥¬è€ ¤€ôø4(€€€€€€€€ÿò÷G&ÿÿÙ™\“Ü‘\ÜÜÙP\ÜÙ]ÊBˆÿÿÿ                          context,
+         ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¤°4(€ÿò&ÿÿÙ\”˜Y]\Îˆ›Ü™\”˜Y]\Ë˜Ú\˜İ[\ŠBˆÿÿÿ                                    16.r,
+  ü€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€¤°ÿğ¢ÿÿÜY[™ÎˆYÙR[œÙ]ËœŞ[[Y]šXÊBˆÿÿÿ                                 vertical: 16ü¹È°4(€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€€ÿò’ÀĞ¢ÿÿÈ[˜X›Yˆİ]KBˆÿÿÿ                     );
+                    ü€€€€€€€€€€€€€€€€€€€ô°4(€€€€€€€€€€€€€€€€€€€€ÿò“°Ğ¢ÿÿÈKBˆÿÿÿ     ),
                             ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
+    ü€€€€€€€€€€€€€€€€€€¤°4(€€€€€€€€€€€€€€€€€€€t°ÿğ¢’ÀĞ¢ÒÀĞ¢ÿÿÈ
+KBˆ
+KBˆ
+ÿÿÿ
         ],
       ),
     );
   }
 
-  Widget _buildTextRow({
-    required BuildContext context,
-    required String title,
-    String? value,
-    Widget? customValueWidget,
-    bool showCurrency = false,
+  WidgeıĞ}‰Õ¥±‘Q•áÑI½Ü¡ì4(€€€É•ÅÕ¥É•	Õ¥±‘½¹Ñ•áĞÿö6öçFW‡BÀĞ¢&WV—&VB7G&–ærF—FÆRÀĞ¢7ÿÿÚ[™ÏÈ˜[YKBˆÚYÙ]Èİ\İÛU˜[YUÚYÙ]ÿÿÿ    bool showCurrency = false,
   }) {
-    return Row(
-      spacing: 8.r,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(
-          child: Text(
+    rı•ÑÕÉ¸I½Ü 4(€€€€€ÍÁ…¥¹œè€à¹È°4(€€€€€µ…¥¹ÿö—4Æ–væÖVçC¢Ö–ä†—4Æ–væÖVçBç76T&WGvVVâÿÿÂˆÚ[™[ˆÃBˆ›^X›JBˆÿÿÿ    child: Text(
             title,
-            style: AppStyles.s13W400.copyWith(color: context.customColor.text3),
-          ),
-        ),
-        if (customValueWidget != null)
+       ü€€€€ÍÑå±”èÁÁMÑå±•Ì¹ÌÄÍ\ĞÀÀ¹½Áå]¥Ñ ¡½±½Èÿò6öçFW‡Bæ7W7FöÔ6öÆ÷"çFW‡C2’ÀĞ¢’ÀĞÿÿÈ
+KBˆYˆ
+İ\İÛU˜[YUÚYÙ]Oÿÿÿull)
           customValueWidget
-        else
-          Flexible(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              spacing: 4.r,
-              children: [
-                if (showCurrency) const SaudiRiyalSvgWidget(),
-                Flexible(
-                  child: Text(
-                    value ?? '',
-                    style: AppStyles.s13W500.copyWith(
-                      color: context.customColor.text1,
-                    ),
-                  ),
-                ),
-              ],
+        elıÍ”4(€€€€€€€€€±•á¥‰±” 4(€€€€€€€€€€€¡¥±èÿö÷r€Ğ¢Ö–ä†—56—¦S¢Ö–ä†—56—ÿÿË›Z[‹BˆÜXÚ[™Îˆœ‹Bˆÿÿÿ     children: [
+                if (showCurıÉ•¹ä¤½¹ÍĞM…Õ‘¥I¥å…±MÙ]¥‘•Ğ ¤°4(€€€€€€€ÿòfÆW†–&ÆR€Ğ¢6†–ÆC¢ÿÿÙ^
+Bˆ˜[YHÏÈ	ÉËBˆÿÿÿ               style: AppStyles.s13W500.copyWı¥Ñ  4(€€€€€€€€€€€€€€€€€€€€€½±½Èè½¹Ñ•áĞ¹ÿ÷7FöÔ6öÆ÷"çFW‡CÀĞ¢’ÀĞ¢ÿÿÈ
+KBˆ
+KBˆÿÿÿ        ],
             ),
           ),
-      ],
-    );
-  }
-}
+   ü€€t°4(€€€€¤ì4(€ô4)ô4(ÿÿÿ

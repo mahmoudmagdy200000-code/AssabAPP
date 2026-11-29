@@ -1,35 +1,13 @@
-import 'package:assab/features/fixed_assets/data/models/fixed_assets_transfer_and_dispose_request.dart';
-import 'package:assab/features/fixed_assets/domain/enums/fixed_assets_transfers_and_disposal_enum.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:assab/features/fixed_assets/dı…Ñ„½µ½‘•±Ì½™¥á•‘}…ÍÍ•ÑÍ}ÑÉ…¹Í™•É}…¹‘}‘¥ÍÁ½Í•ÿ÷&WVW7BæF'Bs°¦–×÷'Bw6¶vS¦76"öfVGW&ÿÿËÙš^YØ\ÜÙ]ËÙÛXZ[‹Ù[[\ËÙš^YØ\ÜÙ]×İ˜ÿÿÿfers_and_disposal_enum.dart';
+import 'packageüé™±ÕÑÑ•É}Ñ•ÍĞ½™±ÕÑÑ•É}Ñ•ÍĞ¹‘…ÉĞœì()Ù½¥µ…¥¸ÿò’°¢FW7B‚vÆVv7’G&ç6fW"&WVW7BæWfW"6ÿÿÙÈÛY[XÛÛ›ÛY]]Ğ\›İ™IË
 
-void main() {
-  test('legacy transfer request never sends client-controlled autoApprove', () {
-    final request = FixedAssetsTransferAndDisposeRequest(
-      type: FixedAssetsTransfersAndDisposalEnum.transferToBranch,
-      branchId: 'destination-branch',
-      disposalDate: null,
+HÂˆÿÿÿinal request = FixedAssetsTransferAndDisposeRı•ÅÕ•ÍĞ (€€€€€ÑåÁ”è¥á•‘ÍÍ•ÑÍQÉ…¹Í™•ÉÍ¹‘ÿ÷7÷6ÄVçVÒçG&ç6fW%Fô'&æ6‚À¢'&æ6„–CÿÿÉÙ\İ[˜][Û‹Xœ˜[˜Ú	Ëˆ\ÜÜØ[]Nˆÿÿÿl,
       disposalTime: null,
-      disposalMethod: null,
-      assets: [
-        FixedAssetsTransferAndDisposeItem(
-          assetId: 'asset-id',
-          transferReason: 'Authorized relocation',
-          documentationPhotos: null,
-          disposalReason: null,
-          conditionDescription: null,
-          visualEvidence: null,
-        ),
-      ],
-    );
+      disposalMeıÑ¡½è¹Õ±°°(€€€€€…ÍÍ•ÑÌèl(€€€€€€€¥á•‘ÍÍÿ÷G5G&ç6fW$æDF—7÷6T—FVÒ€¢76WD–CÿÿÉØ\ÜÙ]ZY	Ëˆ˜[œÙ™\”™X\ÛÛˆ	Ğ]]ÿÿÿized relocation',
+          documentationPhotı½Ìè¹Õ±°°(€€€€€€€€€‘¥ÍÁ½Í…±I•…Í½¸è¹Õ±°°(€€ÿò6öæF—F–öäFW67&—F–öã¢çVÆÂÀ¢ÿÿİš\İX[]šY[˜ÙNˆ[ˆ
+KˆKˆÿÿÿ );
 
     final form = request.toFormData();
-    expect(form.fields.any((field) => field.key == 'autoApprove'), isFalse);
-    expect(
-      form.fields.any(
-        (field) =>
-            field.key == 'branchId' && field.value == 'destination-branch',
-      ),
-      isTrue,
-    );
-  });
-}
+ ü€€•áÁ•Ğ¡™½É´¹™¥•±‘Ì¹…¹ä ¡™¥•±¤€ôø™¥•±¹­ÿ÷’ÓÒvWFô&÷fRr’Â—4fÇ6R“°¢W‡V7B€¢ÿÿÈ›Ü›K™šY[Ë˜[Jˆ
+šY[
+HO‚ˆÿÿÿ       field.key == 'branchId' && field.valueü€ôô€‘•ÍÑ¥¹…Ñ¥½¸µ‰É…¹ œ°(€€€€€€¤°(€€€€€¥ÍQÿ÷VRÀ¢“°¢Ò“°§Ğ ÿÿÿ
