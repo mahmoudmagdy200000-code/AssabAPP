@@ -16,7 +16,6 @@ Future<void> showHandoverDiscrepancyEvidenceSheet(
   required FixedAssetsActiveHandoverSessionSummaryRecordedDiscrepancies
   discrepancy,
 }) {
-  final isAr = Localizations.localeOf(context).languageCode == 'ar';
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -24,7 +23,45 @@ Future<void> showHandoverDiscrepancyEvidenceSheet(
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
     ),
-    builder: (ctx) => Padding(
+    builder: (ctx) => _HandoverDiscrepancyEvidenceSheetBody(discrepancy: discrepancy),
+  );
+}
+
+class _HandoverDiscrepancyEvidenceSheetBody extends StatefulWidget {
+  final FixedAssetsActiveHandoverSessionSummaryRecordedDiscrepancies discrepancy;
+
+  const _HandoverDiscrepancyEvidenceSheetBody({required this.discrepancy});
+
+  @override
+  State<_HandoverDiscrepancyEvidenceSheetBody> createState() =>
+      _HandoverDiscrepancyEvidenceSheetBodyState();
+}
+
+class _HandoverDiscrepancyEvidenceSheetBodyState
+    extends State<_HandoverDiscrepancyEvidenceSheetBody> {
+  Future<Response<List<int>>>? _evidenceFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    final url = widget.discrepancy.evidenceUrl.trim();
+    if (url.isNotEmpty) {
+      _evidenceFuture = getIt<Dio>().get<List<int>>(
+        url,
+        options: Options(
+          responseType: ResponseType.bytes,
+          headers: const {'Accept': '*/*'},
+          receiveTimeout: const Duration(seconds: 15),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    final discrepancy = widget.discrepancy;
+    return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -49,7 +86,7 @@ Future<void> showHandoverDiscrepancyEvidenceSheet(
             ),
           ],
           14.verticalSpace,
-          if (discrepancy.evidenceUrl.trim().isEmpty)
+          if (_evidenceFuture == null)
             Text(
               isAr
                   ? 'لا توجد صورة مرفقة لهذا الاختلاف'
@@ -60,10 +97,7 @@ Future<void> showHandoverDiscrepancyEvidenceSheet(
             )
           else
             FutureBuilder<Response<List<int>>>(
-              future: getIt<Dio>().get<List<int>>(
-                discrepancy.evidenceUrl,
-                options: Options(responseType: ResponseType.bytes),
-              ),
+              future: _evidenceFuture,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return SizedBox(
@@ -95,6 +129,6 @@ Future<void> showHandoverDiscrepancyEvidenceSheet(
             ),
         ],
       ),
-    ),
-  );
+    );
+  }
 }
