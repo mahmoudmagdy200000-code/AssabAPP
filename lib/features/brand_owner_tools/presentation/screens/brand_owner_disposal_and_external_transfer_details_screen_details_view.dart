@@ -14,6 +14,7 @@ import '../../../../core/widgets/app_button_loading.dart';
 import '../../../../core/widgets/profile_image_widget.dart';
 import '../../../../core/widgets/saudi_riyal_svg_widget.dart';
 import '../../../../shared/models/cancel_reason/cancel_reason_response.dart';
+import '../../../fixed_assets/presentation/widgets/fixed_asset_evidence.dart';
 import '../../../fixed_assets/domain/enums/fixed_assets_condition_enum.dart';
 import '../../../fixed_assets/domain/enums/fixed_assets_transfer_types_enum.dart';
 import '../../../fixed_assets/domain/enums/fixed_assets_transfers_and_disposal_enum.dart';
@@ -168,11 +169,11 @@ class BrandOwnerDisposalAndExternalTransferDetailsScreenDetailsView
                           color: context.customColor.text3,
                         ),
                       ),
-                      AppNetworkImage(
-                        image: details.asset.evidenceImageUrl,
-                        height: 200.r,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
+                      if (details.asset.evidenceImageUrl.isNotEmpty)
+                        FixedAssetEvidence(
+                          apiPath: details.asset.evidenceImageUrl,
+                          height: 200.r,
+                        ),
                     ],
                   ),
                 ),
