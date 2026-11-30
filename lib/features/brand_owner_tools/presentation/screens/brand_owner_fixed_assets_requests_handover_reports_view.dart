@@ -123,7 +123,12 @@ class _BrandOwnerFixedAssetsRequestsHandoverReportsViewState
                       ),
                       5.verticalSpace,
                       Text(
-                        request.assetName,
+                        request.itemsCount > 1
+                            ? (Localizations.localeOf(context).languageCode ==
+                                      'ar'
+                                  ? '${request.itemsCount} أصول'
+                                  : '${request.itemsCount} assets')
+                            : request.assetName,
                         style: AppStyles.s12W500.copyWith(
                           color: context.customColor.text3,
                         ),

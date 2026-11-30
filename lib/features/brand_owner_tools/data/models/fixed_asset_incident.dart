@@ -19,6 +19,15 @@ class FixedAssetIncident {
   final String? decision;
   final String? decisionReason;
 
+  static String decisionLabel(String value, {required bool arabic}) =>
+      switch (value) {
+        'charge' => arabic ? 'تحميل مديونية' : 'Charge employee debt',
+        'close_without_charge' =>
+          arabic ? 'إقفال بدون تحميل' : 'Close without charge',
+        'reject' => arabic ? 'رفض البلاغ' : 'Reject incident',
+        _ => arabic ? 'بانتظار القرار' : 'Decision pending',
+      };
+
   static FixedAssetIncident? fromJson(Object? value) {
     if (value is! Map<String, dynamic>) return null;
     return FixedAssetIncident(

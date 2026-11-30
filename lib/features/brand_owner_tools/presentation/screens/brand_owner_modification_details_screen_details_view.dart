@@ -34,11 +34,13 @@ class BrandOwnerModificationDetailsScreenDetailsView extends StatelessWidget {
   });
 
   bool get _canTakeAction =>
-      details.incident == null &&
-      details.status is FixedAssetsRequestsPendingStatusStrategy;
+      details.status is FixedAssetsRequestsPendingStatusStrategy &&
+      (details.incident == null || details.incident?.decision != null);
 
   @override
   Widget build(BuildContext context) {
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+
     return Column(
       children: [
         Expanded(
@@ -236,7 +238,11 @@ class BrandOwnerModificationDetailsScreenDetailsView extends StatelessWidget {
                   children: [
                     Expanded(
                       child: CustomTextButton(
-                        text: context.tr.reject,
+                        text: details.incident == null
+                            ? context.tr.reject
+                            : (arabic
+                                  ? 'رفض تغيير الحالة'
+                                  : 'Reject condition change'),
                         onTap: () {
                           AppBottomSheet.customPageRoute(
                             context,
@@ -253,7 +259,11 @@ class BrandOwnerModificationDetailsScreenDetailsView extends StatelessWidget {
                     ),
                     Expanded(
                       child: CustomTextButton(
-                        text: context.tr.approve,
+                        text: details.incident == null
+                            ? context.tr.approve
+                            : (arabic
+                                  ? 'اعتماد تغيير الحالة'
+                                  : 'Approve condition change'),
                         onTap: onApprove,
                         backgroundColor: context.theme.primaryColor,
                         borderRadius: 15.r,

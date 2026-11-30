@@ -38,7 +38,7 @@ class BrandOwnerFixedAssetsModificationDetailsResponse {
     return BrandOwnerFixedAssetsModificationDetailsResponse(
       id: data['id'] as String,
       status: FixedAssetsRequestsStatusStrategy.fromStatus(
-        data['status'] as String,
+        (data['condition_status'] ?? data['status']) as String,
       ),
       branchName: data['branch_name'] as String,
       approvedOn: data['approved_on'] as String?,

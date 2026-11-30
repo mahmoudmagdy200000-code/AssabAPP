@@ -194,14 +194,15 @@ class BrandOwnerHandoverReportsDetailsScreen extends StatelessWidget {
                                   isActionLoading:
                                       state
                                           is BrandOwnerHandoverReportsDetailsActionLoading,
-                                  onWrittenWarning: (warningNote) => context
-                                      .read<
-                                        BrandOwnerHandoverReportsDetailsCubit
-                                      >()
-                                      .approve(
-                                        requestId: requestId,
-                                        warningNote: warningNote,
-                                      ),
+                                  onWrittenWarning: (itemId, warningNote) =>
+                                      context
+                                          .read<
+                                            BrandOwnerHandoverReportsDetailsCubit
+                                          >()
+                                          .approve(
+                                            requestId: itemId,
+                                            warningNote: warningNote,
+                                          ),
                                 ),
                                 TimeLinesView(
                                   timelines: details.timelines.timelines,

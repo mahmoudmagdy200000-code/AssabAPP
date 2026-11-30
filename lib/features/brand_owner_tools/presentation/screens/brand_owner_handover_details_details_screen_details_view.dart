@@ -20,7 +20,7 @@ class BrandOwnerHandoverDetailsDetailsScreenDetailsView
     extends StatelessWidget {
   final BrandOwnerFixedAssetsHandoverReportDetailsResponse details;
   final bool isActionLoading;
-  final void Function(String warningNote) onWrittenWarning;
+  final void Function(String requestId, String warningNote) onWrittenWarning;
   final VoidCallback onIncidentDecision;
 
   const BrandOwnerHandoverDetailsDetailsScreenDetailsView({
@@ -31,11 +31,6 @@ class BrandOwnerHandoverDetailsDetailsScreenDetailsView
     required this.onIncidentDecision,
   });
 
-  bool get _canTakeAction =>
-      details.incident == null &&
-      details.status
-          is BrandOwnerFixedAssetsHandoverReportsPendingApprovalStatusStrategy;
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -45,17 +40,20 @@ class BrandOwnerHandoverDetailsDetailsScreenDetailsView
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                details.status.buildBrandOwnerHandoverDetailsWidget(
-                  context,
-                  branchName: details.routeDetails.fromBranchName,
-                  branchNameTo: details.routeDetails.toBranchName,
-                  employeeResponsible: details.employeeResponsible,
-                  warningNote: details.warningNote,
-                  salaryDeductionAmount: details.salaryDeductionAmount,
-                  salaryDeductionReason: details.salaryDeductionReason,
-                  approvedOn: details.approvedOn,
-                  cancelReasonResponse: details.cancelReasonResponse,
-                ),
+                if (details.assets.length > 1 || details.incident != null)
+                  details.status.buildStatusWidget(context)
+                else
+                  details.status.buildBrandOwnerHandoverDetailsWidget(
+                    context,
+                    branchName: details.routeDetails.fromBranchName,
+                    branchNameTo: details.routeDetails.toBranchName,
+                    employeeResponsible: details.employeeResponsible,
+                    warningNote: details.warningNote,
+                    salaryDeductionAmount: details.salaryDeductionAmount,
+                    salaryDeductionReason: details.salaryDeductionReason,
+                    approvedOn: details.approvedOn,
+                    cancelReasonResponse: details.cancelReasonResponse,
+                  ),
                 10.verticalSpace,
                 Text(
                   S.current.followupRequestDetails,
@@ -170,6 +168,18 @@ class BrandOwnerHandoverDetailsDetailsScreenDetailsView
                             ],
                           ),
                           Divider(color: context.customColor.text2, height: 1),
+                          if (asset.incident == null) ...[
+                            if (asset.status case final status?)
+                              BrandOwnerFixedAssetsHandoverReportsStatusStrategy.fromStatus(
+                                status,
+                              ).buildStatusWidget(context),
+                            if (asset.decisionReason case final reason?)
+                              _buildRow(
+                                context,
+                                title: context.tr.reason,
+                                value: reason,
+                              ),
+                          ],
                           if (asset.incident == null)
                             _buildRow(
                               context,
@@ -196,6 +206,33 @@ class BrandOwnerHandoverDetailsDetailsScreenDetailsView
                               reportId: asset.requestId!,
                               onDecision: onIncidentDecision,
                             ),
+                          if (asset.legacyWarningRequestId
+                              case final requestId?)
+                            isActionLoading
+                                ? const AppButtonLoading()
+                                : CustomTextButton(
+                                    text: S.current.followupWrittenWarning,
+                                    onTap: () => AppBottomSheet.customPageRoute(
+                                      context,
+                                      (context) =>
+                                          BrandOwnerFixedAssetsWrittenWarningBottomSheet(
+                                            onWarning: (reason) =>
+                                                onWrittenWarning(
+                                                  requestId,
+                                                  reason,
+                                                ),
+                                            senderName:
+                                                asset.employeeResponsible ??
+                                                '-',
+                                          ),
+                                    ),
+                                    backgroundColor: Colors.transparent,
+                                    borderRadius: 15.r,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 14.r,
+                                    ),
+                                    textColor: context.customColor.text1,
+                                  ),
                         ],
                       ),
                     );
@@ -276,36 +313,6 @@ class BrandOwnerHandoverDetailsDetailsScreenDetailsView
             ),
           ),
         ),
-        if (_canTakeAction) ...[
-          20.verticalSpace,
-          isActionLoading
-              ? const AppButtonLoading()
-              : Row(
-                  spacing: 10.w,
-                  children: [
-                    Expanded(
-                      child: CustomTextButton(
-                        text: S.current.followupWrittenWarning,
-                        onTap: () {
-                          AppBottomSheet.customPageRoute(
-                            context,
-                            (context) =>
-                                BrandOwnerFixedAssetsWrittenWarningBottomSheet(
-                                  onWarning: onWrittenWarning,
-                                  senderName:
-                                      details.employeeResponsible ?? '-',
-                                ),
-                          );
-                        },
-                        backgroundColor: Colors.transparent,
-                        borderRadius: 15.r,
-                        padding: EdgeInsets.symmetric(vertical: 14.r),
-                        textColor: context.customColor.text1,
-                      ),
-                    ),
-                  ],
-                ),
-        ],
       ],
     );
   }

@@ -51,14 +51,21 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
       routeDetails: BrandOwnerFixedAssetsHandoverReportRouteDetails.fromJson(
         data['route_details'] as Map<String, dynamic>,
       ),
-      assets: (data['assets'] as List)
-          .map(
-            (assetJson) =>
-                BrandOwnerFixedAssetsHandoverReportAssetDetails.fromJson(
-                  assetJson,
-                ),
-          )
-          .toList(),
+      assets: (data['assets'] as List).indexed.map((entry) {
+        final (index, asset) = entry;
+        final isRepresentative =
+            asset['id'] == data['id'] || (asset['id'] == null && index == 0);
+        return BrandOwnerFixedAssetsHandoverReportAssetDetails.fromJson(
+          asset as Map<String, dynamic>,
+          representativeId: isRepresentative ? data['id'] as String : null,
+          representativeStatus: isRepresentative
+              ? data['status'] as String
+              : null,
+          representativeEmployee: isRepresentative
+              ? data['employee_responsible'] as String?
+              : null,
+        );
+      }).toList(),
       signatureDetails:
           BrandOwnerFixedAssetsHandoverReportSignatureDetails.fromJson(
             data['signature_details'] as Map<String, dynamic>,
@@ -165,6 +172,9 @@ class BrandOwnerFixedAssetsHandoverReportRouteDetails {
 
 class BrandOwnerFixedAssetsHandoverReportAssetDetails {
   final String? requestId;
+  final String? status;
+  final String? decisionReason;
+  final String? employeeResponsible;
   final FixedAssetIncident? incident;
   final String imageUrl;
   final String name;
@@ -175,6 +185,9 @@ class BrandOwnerFixedAssetsHandoverReportAssetDetails {
 
   const BrandOwnerFixedAssetsHandoverReportAssetDetails({
     this.requestId,
+    this.status,
+    this.decisionReason,
+    this.employeeResponsible,
     this.incident,
     required this.imageUrl,
     required this.name,
@@ -184,11 +197,24 @@ class BrandOwnerFixedAssetsHandoverReportAssetDetails {
     required this.evidenceImageUrl,
   });
 
+  String? get legacyWarningRequestId =>
+      incident == null &&
+          (status == 'pending' || status == 'pending_final_approval')
+      ? requestId
+      : null;
+
   factory BrandOwnerFixedAssetsHandoverReportAssetDetails.fromJson(
-    Map<String, dynamic> json,
-  ) {
+    Map<String, dynamic> json, {
+    String? representativeId,
+    String? representativeStatus,
+    String? representativeEmployee,
+  }) {
     return BrandOwnerFixedAssetsHandoverReportAssetDetails(
-      requestId: json['id'] as String?,
+      requestId: json['id'] as String? ?? representativeId,
+      status: json['status'] as String? ?? representativeStatus,
+      decisionReason: json['decision_reason'] as String?,
+      employeeResponsible:
+          json['employee_responsible'] as String? ?? representativeEmployee,
       incident: FixedAssetIncident.fromJson(json['incident']),
       imageUrl: json['image_url'] as String? ?? '',
       name: json['name'] as String,

@@ -34,11 +34,8 @@ class _FixedAssetIncidentPanelState extends State<FixedAssetIncidentPanel> {
   bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
   String _text(String ar, String en) => _ar ? ar : en;
 
-  String _decision(String value) => switch (value) {
-    'charge' => _text('تحميل مديونية', 'Charge employee debt'),
-    'close_without_charge' => _text('إقفال بدون تحميل', 'Close without charge'),
-    _ => _text('رفض البلاغ', 'Reject incident'),
-  };
+  String _decision(String value) =>
+      FixedAssetIncident.decisionLabel(value, arabic: _ar);
 
   Future<void> _submit(String value) async {
     final reason = _reason.text.trim();
@@ -52,7 +49,11 @@ class _FixedAssetIncidentPanelState extends State<FixedAssetIncidentPanel> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(_decision(value)),
-        content: Text(reason),
+        content: Text(
+          widget.source == 'modification'
+              ? '${value == 'reject' ? _text('سيُرفض تغيير حالة الأصل المقترح.', 'The proposed asset condition change will be rejected.') : _text('سيُعتمد تغيير حالة الأصل المقترح.', 'The proposed asset condition change will be approved.')}\n\n$reason'
+              : reason,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),

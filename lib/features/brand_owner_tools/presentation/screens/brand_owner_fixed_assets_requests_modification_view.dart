@@ -7,6 +7,8 @@ import 'package:assab/core/widgets/app_failure_widget.dart';
 import 'package:assab/core/widgets/app_loading_widget.dart';
 import 'package:assab/core/widgets/custom_divider.dart';
 import 'package:flutter/material.dart';
+
+import '../../data/models/fixed_asset_incident.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/cubits/paging_cubit/paging_cubit.dart';
@@ -121,6 +123,17 @@ class _BrandOwnerFixedAssetsRequestsModificationViewState
                           request.status.buildStatusWidget(context),
                         ],
                       ),
+                      if (request.incidentDecision case final decision?) ...[
+                        5.verticalSpace,
+                        Text(
+                          FixedAssetIncident.decisionLabel(
+                            decision,
+                            arabic:
+                                Localizations.localeOf(context).languageCode ==
+                                'ar',
+                          ),
+                        ),
+                      ],
                       5.verticalSpace,
                       Text(
                         request.assetName,

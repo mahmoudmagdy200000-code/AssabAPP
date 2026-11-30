@@ -7,6 +7,7 @@ import 'package:assab/core/widgets/saudi_riyal_svg_widget.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/styles/app_colors.dart';
+import '../../data/models/fixed_asset_incident.dart';
 import '../../../../shared/models/cancel_reason/cancel_reason_response.dart';
 import '../../../branch_manager_requests/presentation/widgets/branch_requests_status_widget.dart';
 
@@ -18,12 +19,14 @@ abstract class BrandOwnerFixedAssetsHandoverReportsStatusStrategy {
       case 'pending':
         return BrandOwnerFixedAssetsHandoverReportsPendingApprovalStatusStrategy();
       case 'approved':
+        return BrandOwnerFixedAssetsHandoverReportsApprovedStatusStrategy();
       case 'charge':
       case 'close_without_charge':
-        return BrandOwnerFixedAssetsHandoverReportsApprovedStatusStrategy();
+      case 'reject':
+      case 'mixed':
+        return _HandoverDecisionStatusStrategy(status);
       case 'salary_deduction':
         return BrandOwnerFixedAssetsHandoverReportsSalaryDeductedStatusStrategy();
-      case 'reject':
       case 'rejected':
         return BrandOwnerFixedAssetsHandoverReportsRejectedStatusStrategy();
       default:
@@ -47,6 +50,27 @@ abstract class BrandOwnerFixedAssetsHandoverReportsStatusStrategy {
 
   Widget buildStatusWidget(BuildContext context) {
     return const SizedBox.shrink();
+  }
+}
+
+class _HandoverDecisionStatusStrategy
+    extends BrandOwnerFixedAssetsHandoverReportsStatusStrategy {
+  _HandoverDecisionStatusStrategy(this.decision);
+
+  final String decision;
+
+  @override
+  Widget buildStatusWidget(BuildContext context) {
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final color = context.theme.primaryColor;
+    return BranchRequestsStatusWidget(
+      status: decision == 'mixed'
+          ? (arabic ? 'تم البت في جميع الأصول' : 'All assets decided')
+          : FixedAssetIncident.decisionLabel(decision, arabic: arabic),
+      textColor: color,
+      borderColor: Colors.transparent,
+      backgroundColor: color.withValues(alpha: 0.1),
+    );
   }
 }
 
