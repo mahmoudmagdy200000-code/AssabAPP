@@ -9,6 +9,7 @@ import 'package:assab/core/widgets/app_padding_widget.dart';
 import 'package:assab/features/fixed_assets/data/repositories/fixed_assets_repository.dart';
 import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_get_zone_and_type/fixed_assets_get_zone_and_type_cubit.dart';
 import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_register_branch_asset/fixed_assets_register_branch_asset_cubit.dart';
+import 'package:assab/features/fixed_assets/presentation/cubit/initial_audit_zones_cubit.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/initial_audit_bottom_buttons_widget.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/initial_audit_count_assets_widget.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/initial_audit_count_progress_widget.dart';
@@ -30,9 +31,10 @@ class FixedAssetsInitialAuditScreen extends StatelessWidget {
         ),
         BlocProvider(create: (_) => getIt<ChooseItemCubit>()),
         BlocProvider(
-          create: (_) => getIt<FixedAssetsGetZoneAndTypeCubit>()
-            ..getZones()
-            ..getTypes(),
+          create: (_) => getIt<FixedAssetsGetZoneAndTypeCubit>()..getTypes(),
+        ),
+        BlocProvider(
+          create: (_) => InitialAuditZonesCubit(getIt<FixedAssetsRepository>())..refresh(),
         ),
         BlocProvider(
           create: (_) => FixedAssetsRegisterBranchAssetCubit(
@@ -52,6 +54,7 @@ class FixedAssetsInitialAuditScreen extends StatelessWidget {
             if (state.closeAfterSuccess && Navigator.of(context).canPop()) {
               Navigator.of(context).pop(true);
             } else if (!state.closeAfterSuccess) {
+              context.read<InitialAuditZonesCubit>().refresh();
               final vc = context.read<ValidationCubit>();
               for (final f in const [
                 'name',

@@ -19,6 +19,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../cubit/initial_audit_zones_cubit.dart';
+
 class InitialAuditCountAssetsWidget extends StatefulWidget {
   final Future<String?> Function(ImageSource source, String fieldName)?
   onPickEvidence;
@@ -34,9 +36,7 @@ class _InitialAuditCountAssetsWidgetState
     extends State<InitialAuditCountAssetsWidget> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _totalController = TextEditingController();
-  List<FixedAssetsZoneData> _zones = [];
   List<FixedAssetsTypeData> _types = [];
-  List<String> get _statuses => ['Excellent', 'Maintenance', 'Problem'];
 
   @override
   void dispose() {
@@ -51,10 +51,20 @@ class _InitialAuditCountAssetsWidgetState
       listeners: [
         BlocListener<FixedAssetsGetZoneAndTypeCubit, FixedAssetsGetZoneAndTypeState>(
           listener: (context, state) {
-            if (state is FixedAssetsGetZoneSuccess) {
-              setState(() => _zones = state.zones.zones);
-            } else if (state is FixedAssetsGetTypesSuccess) {
+            if (state is FixedAssetsGetTypesSuccess) {
               setState(() => _types = state.types.types);
+            }
+          },
+        ),
+        BlocListener<InitialAuditZonesCubit, InitialAuditZonesState>(
+          listenWhen: (previous, current) => previous.inventory != current.inventory,
+          listener: (context, state) {
+            final validation = context.read<ValidationCubit>();
+            final selected = validation.state.fieldsValue['assignedZoneId'];
+            final zones = state.inventory?.zones;
+            if (selected != null && selected.isNotEmpty && zones != null &&
+                !zones.any((zone) => zone.id == selected)) {
+              validation.validateFieldAndStoreValue(fieldName: 'assignedZoneId', value: '', isValid: false);
             }
           },
         ),
@@ -216,13 +226,18 @@ class _InitialAuditCountAssetsWidgetState
   }
 
   Widget _buildZoneDropdown(BuildContext context) {
+    final zones = context.select((InitialAuditZonesCubit cubit) => cubit.state.inventory?.zones) ?? [];
+    final id = context.select((ValidationCubit cubit) => cubit.state.fieldsValue['assignedZoneId']);
+    final selected = zones.where((zone) => zone.id == id).firstOrNull;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LabelTextField(text: context.tr.zone),
         CustomDropdown<FixedAssetsZoneData>(
-          items: _zones,
+          items: zones,
+          initialValue: selected,
           hint: context.tr.choose,
+          displayTextBuilder: (val) => val?.name ?? context.tr.choose,
           itemBuilder: (ctx, item, isSelected) => Padding(
             padding: EdgeInsets.symmetric(horizontal: 12.r, vertical: 10.r),
             child: Text(
@@ -284,17 +299,23 @@ class _InitialAuditCountAssetsWidgetState
   }
 
   Widget _buildStatusDropdown(BuildContext context) {
+    final labels = {
+      'excellent': context.tr.excellent,
+      'maintenance': context.tr.maintenance,
+      'problem': context.tr.problem,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         LabelTextField(text: context.tr.status),
         CustomDropdown<String>(
-          items: _statuses,
+          items: labels.keys.toList(),
           hint: context.tr.choose,
+          displayTextBuilder: (value) => labels[value] ?? context.tr.choose,
           itemBuilder: (ctx, item, isSelected) => Padding(
             padding: EdgeInsets.symmetric(horizontal: 12.r, vertical: 10.r),
             child: Text(
-              item,
+              labels[item]!,
               style: AppStyles.s14W400.copyWith(
                 color: isSelected
                     ? ctx.theme.primaryColor
@@ -303,7 +324,7 @@ class _InitialAuditCountAssetsWidgetState
             ),
           ),
           onChanged: (val) {
-            context.read<ChooseItemCubit>().selectItem(_statuses.indexOf(val));
+            context.read<ChooseItemCubit>().selectItem(labels.keys.toList().indexOf(val));
             context.read<ValidationCubit>().validateFieldAndStoreValue(
               fieldName: 'status',
               value: val,

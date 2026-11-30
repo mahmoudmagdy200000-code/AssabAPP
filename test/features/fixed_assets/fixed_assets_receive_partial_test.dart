@@ -20,6 +20,7 @@ import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_get_
 import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_get_zone_and_type/fixed_assets_get_zone_and_type_cubit.dart';
 import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_receive_assets/fixed_assets_receive_assets_cubit.dart';
 import 'package:assab/features/fixed_assets/presentation/cubit/fixed_assets_register_branch_asset/fixed_assets_register_branch_asset_cubit.dart';
+import 'package:assab/features/fixed_assets/presentation/cubit/initial_audit_zones_cubit.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/fixed_assets_receive_assets_list_view_widget.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/initial_audit_bottom_buttons_widget.dart';
 import 'package:assab/features/fixed_assets/presentation/widgets/initial_audit_count_assets_widget.dart';
@@ -315,6 +316,7 @@ void main() {
                 BlocProvider.value(value: validationCubit),
                 BlocProvider(create: (_) => ChooseItemCubit()),
                 BlocProvider.value(value: zoneCubit),
+                BlocProvider(create: (_) => InitialAuditZonesCubit(repo)),
                 BlocProvider.value(value: regCubit),
               ],
               child: BlocListener<FixedAssetsRegisterBranchAssetCubit, FixedAssetsRegisterBranchAssetState>(

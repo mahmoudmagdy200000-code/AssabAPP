@@ -39,6 +39,18 @@ abstract class FixedAssetsRemoteDataSource {
   @GET(ApiEndpoint.fixedAssetsZones)
   Future<FixedAssetsZonesResponse> getZonesAssets();
 
+  @POST(ApiEndpoint.fixedAssetsZones)
+  Future<void> createZone(@Body() Map<String, dynamic> body);
+
+  @PATCH('${ApiEndpoint.fixedAssetsZones}/{zoneId}')
+  Future<void> renameZone(
+    @Path('zoneId') String zoneId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE('${ApiEndpoint.fixedAssetsZones}/{zoneId}')
+  Future<void> deleteZone(@Path('zoneId') String zoneId);
+
   @GET(ApiEndpoint.fixedAssetsTypes)
   Future<FixedAssetsTypesResponse> getTypesAssets();
 

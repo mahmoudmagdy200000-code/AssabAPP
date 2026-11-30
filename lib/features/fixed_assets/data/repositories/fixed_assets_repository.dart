@@ -55,6 +55,15 @@ class FixedAssetsRepository with RepositoryMixin {
     return execute(_remoteDataSource.getZonesAssets);
   }
 
+  FutureApiResult<void> createZone(String name) =>
+      execute(() => _remoteDataSource.createZone({'name': name}));
+
+  FutureApiResult<void> renameZone(String zoneId, String name) =>
+      execute(() => _remoteDataSource.renameZone(zoneId, {'name': name}));
+
+  FutureApiResult<void> deleteZone(String zoneId) =>
+      execute(() => _remoteDataSource.deleteZone(zoneId));
+
   FutureApiResult<FixedAssetsTypesResponse> getTypesAssets() async {
     return execute(_remoteDataSource.getTypesAssets);
   }

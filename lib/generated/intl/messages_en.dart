@@ -823,6 +823,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "attachment": MessageLookupByLibrary.simpleMessage("Attachment"),
     "attachmentCount": m13,
     "attachments": MessageLookupByLibrary.simpleMessage("Attachments"),
+    "auditZoneChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not save the zone change.",
+    ),
+    "auditZoneDeleted": MessageLookupByLibrary.simpleMessage("Zone deleted."),
+    "auditZoneDuplicateName": MessageLookupByLibrary.simpleMessage(
+      "This branch already has a zone with this name.",
+    ),
+    "auditZoneInUse": MessageLookupByLibrary.simpleMessage(
+      "This zone is referenced by assets and cannot be deleted.",
+    ),
+    "auditZoneNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Enter a zone name.",
+    ),
+    "auditZoneSaved": MessageLookupByLibrary.simpleMessage("Zone saved."),
+    "auditZonesLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not load branch zones.",
+    ),
     "autoAdjustQuantitiesBasedOnConsumption":
         MessageLookupByLibrary.simpleMessage(
           "Auto-adjust quantities based on consumption",
@@ -1282,6 +1299,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Code Send Successfully",
     ),
     "coffeeStation": MessageLookupByLibrary.simpleMessage("Coffee Station"),
+    "collapseAuditZones": MessageLookupByLibrary.simpleMessage(
+      "Collapse Zone Setup",
+    ),
     "commonIncorrectExamples": MessageLookupByLibrary.simpleMessage(
       "Common incorrect examples:",
     ),
@@ -1695,6 +1715,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Delay Request Rejected",
     ),
     "delete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "deleteAuditZone": MessageLookupByLibrary.simpleMessage("Delete Zone"),
+    "deleteAuditZoneConfirm": MessageLookupByLibrary.simpleMessage(
+      "Delete this zone?",
+    ),
     "deleteForever": MessageLookupByLibrary.simpleMessage("Delete Forever"),
     "deleteInvoiceDraft": MessageLookupByLibrary.simpleMessage(
       "Delete Invoice Draft?",
@@ -1854,6 +1878,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ebitda": MessageLookupByLibrary.simpleMessage("EBITDA"),
     "economy": MessageLookupByLibrary.simpleMessage("Economy"),
     "edit": MessageLookupByLibrary.simpleMessage("Edit"),
+    "editAuditZone": MessageLookupByLibrary.simpleMessage("Edit Zone"),
     "editDailyClose": MessageLookupByLibrary.simpleMessage("Edit Daily Close"),
     "editFinalSubmission": MessageLookupByLibrary.simpleMessage(
       "Edit Final Submission",
@@ -2027,6 +2052,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "executiveSummary": MessageLookupByLibrary.simpleMessage(
       "Executive Summary",
+    ),
+    "expandAuditZones": MessageLookupByLibrary.simpleMessage(
+      "Expand Zone Setup",
     ),
     "expectResponseWithin": MessageLookupByLibrary.simpleMessage(
       "Expect response within 6 hours",

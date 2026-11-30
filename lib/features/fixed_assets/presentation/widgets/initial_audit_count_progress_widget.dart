@@ -3,12 +3,16 @@ import 'package:assab/core/extensions/number_extensions.dart';
 import 'package:assab/core/styles/app_colors.dart';
 import 'package:assab/core/styles/app_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../cubit/initial_audit_zones_cubit.dart';
 
 class InitialAuditCountProgressWidget extends StatelessWidget {
   const InitialAuditCountProgressWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final counts = context.select((InitialAuditZonesCubit cubit) => cubit.state.inventory?.assetCounts);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -30,7 +34,7 @@ class InitialAuditCountProgressWidget extends StatelessWidget {
                 child: _buildProgressItem(
                   context,
                   color: context.theme.primaryColor,
-                  count: '1',
+                  count: counts?.recorded,
                   label: context.tr.recorded,
                 ),
               ),
@@ -39,7 +43,7 @@ class InitialAuditCountProgressWidget extends StatelessWidget {
                 child: _buildProgressItem(
                   context,
                   color: AppColors.lightGreen,
-                  count: '0',
+                  count: counts?.excellent,
                   label: context.tr.excellent,
                 ),
               ),
@@ -48,7 +52,7 @@ class InitialAuditCountProgressWidget extends StatelessWidget {
                 child: _buildProgressItem(
                   context,
                   color: AppColors.orange,
-                  count: '0',
+                  count: counts?.maintenance,
                   label: context.tr.maintenance,
                 ),
               ),
@@ -57,7 +61,7 @@ class InitialAuditCountProgressWidget extends StatelessWidget {
                 child: _buildProgressItem(
                   context,
                   color: context.customColor.error,
-                  count: '0',
+                  count: counts?.problem,
                   label: context.tr.problem,
                 ),
               ),
@@ -75,7 +79,7 @@ class InitialAuditCountProgressWidget extends StatelessWidget {
   Widget _buildProgressItem(
     BuildContext context, {
     required Color color,
-    required String count,
+    required int? count,
     required String label,
   }) {
     return Column(
@@ -87,7 +91,7 @@ class InitialAuditCountProgressWidget extends StatelessWidget {
         ),
         4.verticalSpace,
         Text(
-          count,
+          count?.toString() ?? '—',
           style: AppStyles.s12W500.copyWith(color: context.customColor.text1),
         ),
         Text(
