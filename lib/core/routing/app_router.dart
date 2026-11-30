@@ -1416,7 +1416,8 @@ class AppRouter {
           builder: (context) {
             final args = settings.arguments as Map<String, dynamic>;
             final transferTypeStrategy =
-                args['type'] as FixedAssetsTransferTypesStrategy;
+                (args['type'] as FixedAssetsTransferTypesStrategy?) ??
+                FromFinanceTransferTypeStrategy();
             final requestId = args['requestId'] as String;
 
             return MultiBlocProvider(

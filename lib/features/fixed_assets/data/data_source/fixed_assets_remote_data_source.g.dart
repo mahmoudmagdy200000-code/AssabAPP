@@ -132,6 +132,35 @@ class _FixedAssetsRemoteDataSource implements FixedAssetsRemoteDataSource {
   }
 
   @override
+  Future<FixedAssetsSearchResponse> searchAssetsByImage({
+    required FormData formData,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = formData;
+    final _options = _setStreamType<FixedAssetsSearchResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'branch-manager/fixed-assets/assets/search-image',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late FixedAssetsSearchResponse _value;
+    try {
+      _value = FixedAssetsSearchResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<ReceiveAssetsResponse> getReceiveAssets({
     required String requestId,
   }) async {

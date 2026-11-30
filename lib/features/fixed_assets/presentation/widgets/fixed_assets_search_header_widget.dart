@@ -63,7 +63,7 @@ class FixedAssetsSearchHeaderWidget extends StatelessWidget {
               ),
               SizedBox(height: 4.h),
               Text(
-                '84 ${context.tr.assetsInYourBranch}',
+                context.tr.assetsInYourBranch,
                 style: AppStyles.s14W400.copyWith(
                   color: context.customColor.text4,
                 ),

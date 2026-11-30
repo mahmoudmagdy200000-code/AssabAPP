@@ -43,13 +43,15 @@ class _BrandOwnerFixedAssetsControlPanalScreenState
           getIt<BrandOwnerControlPanelCubit>()..load(),
       child: Scaffold(
         backgroundColor: context.customColor.reversedTextColor,
-        body: Column(
-          children: [
-            AppPaddingWidget(
-              top: 30.r,
-              child: Row(
-                children: [
-                  const AppBackButton(),
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              AppPaddingWidget(
+                top: 12.r,
+                child: Row(
+                  children: [
+                    const AppBackButton(),
                   10.horizontalSpace,
                   Expanded(
                     child: Column(
@@ -117,6 +119,7 @@ class _BrandOwnerFixedAssetsControlPanalScreenState
               ),
             ),
           ],
+        ),
         ),
       ),
     );

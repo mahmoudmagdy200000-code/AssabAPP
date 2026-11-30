@@ -30,6 +30,7 @@ class FixedAssetsSearchScreen extends StatelessWidget {
               'searchType',
               'quickSearchType',
             },
+            optionalFields: {'searchQuery'},
           ),
         ),
         BlocProvider(create: (context) => getIt<FixedAssetsSearchCubit>()),

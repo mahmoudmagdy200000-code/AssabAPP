@@ -70,6 +70,20 @@ class FixedAssetsRepository with RepositoryMixin {
     return execute(() => _remoteDataSource.searchForAssets(request: request));
   }
 
+  FutureApiResult<FixedAssetsSearchResponse> searchAssetsByImage({
+    required String imagePath,
+  }) async {
+    return execute(() async {
+      final formData = FormData.fromMap({
+        'image': await MultipartFile.fromFile(
+          imagePath,
+          filename: imagePath.split(RegExp(r'[/\\]')).last,
+        ),
+      });
+      return _remoteDataSource.searchAssetsByImage(formData: formData);
+    });
+  }
+
   FutureApiResult<ReceiveAssetsResponse> getReceiveAssets({
     required String requestId,
   }) async {

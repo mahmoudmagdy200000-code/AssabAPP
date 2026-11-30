@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class FixedAssetsHandoverScannerScreen extends StatefulWidget {
@@ -150,6 +151,35 @@ class _FixedAssetsHandoverScannerScreenState
     _isProcessing = false;
   }
 
+  Future<void> _scanFromGallery() async {
+    if (_isProcessing) return;
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked == null || !mounted) return;
+
+    BarcodeCapture? capture;
+    String? scanError;
+    try {
+      capture = await _scannerController.analyzeImage(picked.path);
+    } catch (e) {
+      scanError = 'QR scanner module unavailable: $e';
+    }
+    if (!mounted) return;
+
+    if (capture != null && capture.barcodes.isNotEmpty) {
+      await _onDetect(capture);
+    } else {
+      setState(() {
+        _errorMessage =
+            scanError ?? 'No valid QR code found in the selected image.';
+        _decodedData = null;
+        _showResult = true;
+      });
+      await _scannerController.stop();
+      await _resultCardController.forward();
+    }
+  }
+
   Future<void> _toggleFlash() async {
     await _scannerController.toggleTorch();
     setState(() => _flashEnabled = !_flashEnabled);
@@ -201,7 +231,48 @@ class _FixedAssetsHandoverScannerScreenState
                       children: [
                         _buildHeadline(size),
                         _buildScanFrame(frameSize),
-                        _buildStatusPill(),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _buildStatusPill(),
+                            const SizedBox(height: 12),
+                            GestureDetector(
+                              onTap: _scanFromGallery,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.12),
+                                  borderRadius: BorderRadius.circular(100),
+                                  border: Border.all(
+                                    color: _cyan.withOpacity(0.45),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: const [
+                                    Icon(
+                                      Icons.qr_code_scanner_rounded,
+                                      color: Colors.white,
+                                      size: 16,
+                                    ),
+                                    SizedBox(width: 8),
+                                    Text(
+                                      'Scan QR from Image',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),

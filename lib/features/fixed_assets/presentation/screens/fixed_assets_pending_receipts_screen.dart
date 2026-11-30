@@ -5,6 +5,7 @@ import 'package:assab/core/routing/app_route_name.dart';
 import 'package:assab/core/styles/app_styles.dart';
 import 'package:assab/core/widgets/app_back_button.dart';
 import 'package:assab/core/widgets/app_loading_widget.dart';
+import 'package:assab/features/fixed_assets/domain/strategies/fixed_assets_transfer_types_strategy.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
@@ -114,6 +115,10 @@ class _FixedAssetsPendingReceiptsScreenState
                               .toString();
                           final count = item['itemsCount'] ?? item['quantity'] ?? 1;
                           final status = (item['status'] ?? 'pending').toString();
+                          final typeStr = (item['type'] ?? '').toString();
+                          final typeStrategy = typeStr == 'from_branch'
+                              ? FromBranchTransferTypeStrategy()
+                              : FromFinanceTransferTypeStrategy();
                           return InkWell(
                             borderRadius: BorderRadius.circular(14.r),
                             onTap: reqId.isEmpty
@@ -121,7 +126,10 @@ class _FixedAssetsPendingReceiptsScreenState
                                 : () async {
                                     await Navigator.of(context).pushNamed(
                                       AppRouteName.fixedAssetsReceiveAssetsScreen,
-                                      arguments: {'requestId': reqId},
+                                      arguments: {
+                                        'requestId': reqId,
+                                        'type': typeStrategy,
+                                      },
                                     );
                                     _load();
                                   },

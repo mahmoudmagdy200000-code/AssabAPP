@@ -21,9 +21,9 @@ void main() async {
   Bloc.observer = AppBlocObserver();
 
   try {
-    // Enforce 6-second max boundary on total pre-runApp startup so app never hangs indefinitely on splash
+    // Enforce 15-second max boundary on total pre-runApp startup so app never hangs indefinitely on splash
     await initializeApp().timeout(
-      const Duration(seconds: 6),
+      const Duration(seconds: 15),
       onTimeout: () {
         throw TimeoutException('مهلة تهيئة خدمات النظام انتهت قبل اكتمال الإقلاع');
       },

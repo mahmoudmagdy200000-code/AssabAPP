@@ -50,6 +50,11 @@ abstract class FixedAssetsRemoteDataSource {
     @Body() required FixedAssetsSearchRequest request,
   });
 
+  @POST(ApiEndpoint.fixedAssetsSearchByImage)
+  Future<FixedAssetsSearchResponse> searchAssetsByImage({
+    @Body() required FormData formData,
+  });
+
   @GET('${ApiEndpoint.fixedAssetsReceiveAssets}/{requestId}')
   Future<ReceiveAssetsResponse> getReceiveAssets({
     @Path('requestId') required String requestId,

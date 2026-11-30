@@ -10,6 +10,8 @@ class FixedAssetsSearchRequest {
 
   // if searchType is 'FixedAssetsSearchType.quick', then this field is required
   final String? quickSearchKey;
+  final String? query;
+  final String? sortBy;
 
   FixedAssetsSearchRequest({
     required this.searchType,
@@ -18,6 +20,8 @@ class FixedAssetsSearchRequest {
     this.employeeId,
     this.date,
     this.quickSearchKey,
+    this.query,
+    this.sortBy,
   });
 
   Map<String, dynamic> toJson() {
@@ -27,6 +31,8 @@ class FixedAssetsSearchRequest {
       'type_id': typeId,
       'employee_id': employeeId,
       'date': date,
+      if (query != null && query!.trim().isNotEmpty) 'query': query!.trim(),
+      if (sortBy != null && sortBy!.isNotEmpty) 'sort_by': sortBy,
     };
 
     if (searchType == FixedAssetsSearchType.quick) {
