@@ -17,6 +17,7 @@ import '../../../../core/widgets/profile_image_widget.dart';
 import '../../../../core/widgets/saudi_riyal_svg_widget.dart';
 import '../../domain/strategies/fixed_assets_handover_strategy.dart';
 import '../../domain/strategies/fixed_assets_handover_type_strategy.dart';
+import '../widgets/handover_discrepancy_evidence_sheet.dart';
 
 class FixedAssetsHandoverDetailsCompletedView extends StatelessWidget {
   final String handoverId;
@@ -278,7 +279,10 @@ class FixedAssetsHandoverDetailsCompletedView extends StatelessWidget {
                             const CustomDivider(),
                             10.verticalSpace,
                             ButtonTextIcon(
-                              onTap: () {},
+                              onTap: () => showHandoverDiscrepancyEvidenceSheet(
+                                context,
+                                discrepancy: discrepancy,
+                              ),
                               label: context.tr.viewAttachedDiscrepancy,
                               icon: Icon(
                                 Icons.keyboard_arrow_down,

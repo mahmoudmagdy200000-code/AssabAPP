@@ -83,17 +83,23 @@ class FixedAssetsActiveHandoverSessionSummaryResponse {
 }
 
 class FixedAssetsActiveHandoverSessionSummaryRecordedDiscrepancies {
+  final String itemId;
   final String assetId;
   final String assetName;
   final String assetCode;
   final String assetImageUrl;
+  final String evidenceUrl;
+  final String note;
   final String zoneName;
 
   FixedAssetsActiveHandoverSessionSummaryRecordedDiscrepancies({
+    this.itemId = '',
     required this.assetId,
     required this.assetName,
     required this.assetCode,
     required this.assetImageUrl,
+    this.evidenceUrl = '',
+    this.note = '',
     required this.zoneName,
   });
 
@@ -101,11 +107,14 @@ class FixedAssetsActiveHandoverSessionSummaryRecordedDiscrepancies {
     Map<String, dynamic> json,
   ) {
     return FixedAssetsActiveHandoverSessionSummaryRecordedDiscrepancies(
-      assetId: json['assetId'] as String,
-      assetName: json['assetName'] as String,
-      assetCode: json['assetCode'] as String,
-      assetImageUrl: json['assetImageUrl'] as String,
-      zoneName: json['zoneName'] as String,
+      itemId: json['itemId'] as String? ?? '',
+      assetId: json['assetId'] as String? ?? '',
+      assetName: json['assetName'] as String? ?? '',
+      assetCode: json['assetCode'] as String? ?? '',
+      assetImageUrl: json['assetImageUrl'] as String? ?? '',
+      evidenceUrl: json['evidenceUrl'] as String? ?? '',
+      note: json['note'] as String? ?? '',
+      zoneName: json['zoneName'] as String? ?? '',
     );
   }
 }

@@ -54,6 +54,7 @@ class FixedAssetsSearchBarWidget extends StatelessWidget {
         employeeId: validationCubit.getFieldValue('responsibleId'),
         date: validationCubit.getFieldValue('date'),
         query: query,
+        sortBy: validationCubit.getFieldValue('sortBy'),
       ),
     );
   }

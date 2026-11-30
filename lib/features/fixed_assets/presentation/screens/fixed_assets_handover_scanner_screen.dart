@@ -252,16 +252,21 @@ class _FixedAssetsHandoverScannerScreenState
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
-                                  children: const [
-                                    Icon(
+                                  children: [
+                                    const Icon(
                                       Icons.qr_code_scanner_rounded,
                                       color: Colors.white,
                                       size: 16,
                                     ),
-                                    SizedBox(width: 8),
+                                    const SizedBox(width: 8),
                                     Text(
-                                      'Scan QR from Image',
-                                      style: TextStyle(
+                                      Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'مسح QR من صورة'
+                                          : 'Scan QR from Image',
+                                      style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w600,

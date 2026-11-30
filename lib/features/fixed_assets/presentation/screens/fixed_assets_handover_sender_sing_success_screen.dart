@@ -55,14 +55,25 @@ class FixedAssetsHandoverSenderSingSuccessScreen extends StatelessWidget {
                           color: context.customColor.reversedTextColor,
                         ),
                       ),
-                      Text(
-                        context.tr.activeHandoverFromTo(
-                          'response.fromEmployeeName',
-                          'response.toEmployeeName',
-                        ),
-                        style: AppStyles.s12W400.copyWith(
-                          color: context.customColor.text3,
-                        ),
+                      BlocBuilder<
+                        GetActiveHandoverSessionSignatureCubit,
+                        GetActiveHandoverSessionSignatureState
+                      >(
+                        builder: (context, sigState) {
+                          if (sigState
+                              is! GetActiveHandoverSessionSignatureSuccess) {
+                            return const SizedBox.shrink();
+                          }
+                          return Text(
+                            context.tr.activeHandoverFromTo(
+                              sigState.response.sender.name,
+                              sigState.response.receiver.name,
+                            ),
+                            style: AppStyles.s12W400.copyWith(
+                              color: context.customColor.text3,
+                            ),
+                          );
+                        },
                       ),
                     ],
                   ),

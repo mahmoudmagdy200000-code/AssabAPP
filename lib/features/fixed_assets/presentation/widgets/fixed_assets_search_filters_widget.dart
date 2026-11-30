@@ -361,6 +361,58 @@ class FixedAssetsSearchFiltersWidget extends StatelessWidget {
                   ),
                 ],
               ),
+              SizedBox(height: 10.h),
+              BlocSelector<ValidationCubit, ValidationState, String?>(
+                selector: (state) => state.fieldsValue['sortBy'],
+                builder: (context, selectedSort) {
+                  final isAr =
+                      Localizations.localeOf(context).languageCode == 'ar';
+                  final options = [
+                    ('name_asc', isAr ? 'الاسم (أ-ي)' : 'Name (A-Z)'),
+                    ('name_desc', isAr ? 'الاسم (ي-أ)' : 'Name (Z-A)'),
+                    ('newest', isAr ? 'الأحدث' : 'Newest'),
+                    ('value_desc', isAr ? 'الأعلى قيمة' : 'Highest Value'),
+                  ];
+                  return ContainerCustomTextField(
+                    label: isAr ? 'ترتيب حسب' : 'Sort by',
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.r,
+                      vertical: 8.r,
+                    ),
+                    child: Wrap(
+                      spacing: 8.w,
+                      runSpacing: 6.h,
+                      children: options.map((opt) {
+                        final isSelected =
+                            (selectedSort == null || selectedSort.isEmpty)
+                            ? opt.$1 == 'name_asc'
+                            : selectedSort == opt.$1;
+                        return ChoiceChip(
+                          label: Text(
+                            opt.$2,
+                            style: AppStyles.s12W400.copyWith(
+                              color: isSelected
+                                  ? context.customColor.reversedTextColor
+                                  : context.customColor.text1,
+                            ),
+                          ),
+                          selected: isSelected,
+                          selectedColor: context.theme.primaryColor,
+                          onSelected: (_) {
+                            context
+                                .read<ValidationCubit>()
+                                .validateFieldAndStoreValue(
+                                  fieldName: 'sortBy',
+                                  value: opt.$1,
+                                  isValid: true,
+                                );
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),

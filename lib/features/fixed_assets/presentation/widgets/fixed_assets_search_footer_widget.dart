@@ -4,7 +4,6 @@ import 'package:assab/core/utils/app_dialog.dart';
 import 'package:assab/core/widgets/app_button_loading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/cubits/validation/validation_cubit.dart';
 import '../../../../core/cubits/validation/validation_state.dart';
@@ -43,19 +42,22 @@ class FixedAssetsSearchFooterWidget extends StatelessWidget {
             .getTypedValue<FixedAssetsQuickSearchType>('quickSearchType')
             ?.value,
         query: query,
+        sortBy: validationCubit.getFieldValue('sortBy'),
       ),
     );
   }
 
   Future<void> _pickAndSearchByImage(BuildContext context) async {
-    final searchCubit = context.read<FixedAssetsSearchCubit>();
-    if (searchCubit.state is FixedAssetsSearchLoading) return;
-
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(source: ImageSource.gallery);
-    if (picked == null || !context.mounted) return;
-
-    await searchCubit.searchByImage(imagePath: picked.path);
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          isAr
+              ? 'البحث بمحتوى الصورة غير متاح حالياً'
+              : 'Visual image-content search is not available yet',
+        ),
+      ),
+    );
   }
 
   @override
