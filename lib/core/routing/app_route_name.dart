@@ -127,6 +127,10 @@ class AppRouteName {
 
   /// Fixed Assets Module
   static const String fixedAssetsScreen = '/fixedAssetsScreen';
+  static const String fixedAssetsInitialAuditScreen =
+      '/fixedAssetsInitialAuditScreen';
+  static const String fixedAssetsPendingReceiptsScreen =
+      '/fixedAssetsPendingReceiptsScreen';
   static const String fixedAssetsReceiveAssetsScreen =
       '/fixedAssetsReceiveAssetsScreen';
   static const String fixedAssetsSearchScreen = '/fixedAssetsSearchScreen';

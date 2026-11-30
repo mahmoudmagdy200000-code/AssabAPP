@@ -31,7 +31,7 @@ class _FixedAssetIncidentFieldsState extends State<FixedAssetIncidentFields> {
 
   Future<List<Map<String, dynamic>>> _load() async {
     final result = await getIt<Dio>().get<Map<String, dynamic>>(
-      'v1/branch-manager/fixed-assets/assets/${widget.assetId}/incidents',
+      'branch-manager/fixed-assets/assets/${widget.assetId}/incidents',
     );
     return (result.data?['data'] as List).cast<Map<String, dynamic>>();
   }

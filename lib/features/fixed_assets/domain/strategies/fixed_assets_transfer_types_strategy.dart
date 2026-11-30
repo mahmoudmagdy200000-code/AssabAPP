@@ -1,9 +1,11 @@
 import 'package:assab/core/constants/app_assets.dart';
+import 'package:assab/core/di/dependency_injection.dart';
 import 'package:assab/core/extensions/build_context_extensions.dart';
 import 'package:assab/core/extensions/number_extensions.dart';
 import 'package:assab/core/services/navigation/navigation_service.dart';
 import 'package:assab/core/widgets/app_svg.dart';
 import 'package:assab/core/widgets/button_text_icon.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/routing/app_route_name.dart';
@@ -98,11 +100,30 @@ class FromBranchTransferTypeStrategy extends FixedAssetsTransferTypesStrategy {
         10.horizontalSpace,
         Expanded(
           child: ButtonTextIcon(
-            onTap: () {
-              NavigationService.I.pushNamed(
-                AppRouteName.fixedAssetsReceiveAssetsScreen,
-                arguments: {'type': type, 'requestId': requestId},
-              );
+            onTap: () async {
+              try {
+                await getIt<Dio>().post<Map<String, dynamic>>(
+                  'branch-manager/fixed-assets/requests/transfers/items/$requestId/approve',
+                );
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Destination approved — awaiting Brand Owner approval'),
+                    ),
+                  );
+                }
+              } on DioException catch (e) {
+                final msg = (e.response?.data is Map
+                        ? (e.response?.data['message'] ?? e.message)
+                        : e.message)
+                    ?.toString() ??
+                    'Approval failed';
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(msg)),
+                  );
+                }
+              }
             },
             label: context.tr.approve,
             textColor: context.customColor.reversedTextColor,
@@ -128,13 +149,43 @@ class FromBranchTransferTypeStrategy extends FixedAssetsTransferTypesStrategy {
     BuildContext context, {
     required String requestId,
   }) {
-    return FixedAssetsViewDetailsRequestButton(
-      onPressed: () {
-        NavigationService.I.pushNamed(
-          AppRouteName.fixedAssetsTransferDetailsScreen,
-          arguments: requestId,
-        );
-      },
+    return Row(
+      children: [
+        Expanded(
+          child: FixedAssetsViewDetailsRequestButton(
+            onPressed: () {
+              NavigationService.I.pushNamed(
+                AppRouteName.fixedAssetsTransferDetailsScreen,
+                arguments: requestId,
+              );
+            },
+          ),
+        ),
+        10.horizontalSpace,
+        Expanded(
+          child: ButtonTextIcon(
+            onTap: () {
+              NavigationService.I.pushNamed(
+                AppRouteName.fixedAssetsReceiveAssetsScreen,
+                arguments: {'type': this, 'requestId': requestId},
+              );
+            },
+            label: context.tr.receiveAssets,
+            textColor: context.customColor.reversedTextColor,
+            backgroundColor: context.theme.primaryColor,
+            borderRadius: BorderRadius.circular(1000.r),
+            padding: EdgeInsets.symmetric(vertical: 11.r),
+            icon: AppSvg(
+              assetName: AppAssets.check,
+              colorFilter: ColorFilter.mode(
+                context.customColor.reversedTextColor,
+                BlendMode.srcIn,
+              ),
+              width: 16.w,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -168,11 +219,30 @@ class FromFinanceTransferTypeStrategy extends FixedAssetsTransferTypesStrategy {
         10.horizontalSpace,
         Expanded(
           child: ButtonTextIcon(
-            onTap: () {
-              NavigationService.I.pushNamed(
-                AppRouteName.fixedAssetsReceiveAssetsScreen,
-                arguments: {'type': type, 'requestId': requestId},
-              );
+            onTap: () async {
+              try {
+                await getIt<Dio>().post<Map<String, dynamic>>(
+                  'branch-manager/fixed-assets/requests/transfers/items/$requestId/approve',
+                );
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Destination approved — awaiting Brand Owner approval'),
+                    ),
+                  );
+                }
+              } on DioException catch (e) {
+                final msg = (e.response?.data is Map
+                        ? (e.response?.data['message'] ?? e.message)
+                        : e.message)
+                    ?.toString() ??
+                    'Approval failed';
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(msg)),
+                  );
+                }
+              }
             },
             label: context.tr.approve,
             textColor: context.customColor.reversedTextColor,
@@ -198,13 +268,43 @@ class FromFinanceTransferTypeStrategy extends FixedAssetsTransferTypesStrategy {
     BuildContext context, {
     required String requestId,
   }) {
-    return FixedAssetsViewDetailsRequestButton(
-      onPressed: () {
-        NavigationService.I.pushNamed(
-          AppRouteName.fixedAssetsTransferDetailsScreen,
-          arguments: requestId,
-        );
-      },
+    return Row(
+      children: [
+        Expanded(
+          child: FixedAssetsViewDetailsRequestButton(
+            onPressed: () {
+              NavigationService.I.pushNamed(
+                AppRouteName.fixedAssetsTransferDetailsScreen,
+                arguments: requestId,
+              );
+            },
+          ),
+        ),
+        10.horizontalSpace,
+        Expanded(
+          child: ButtonTextIcon(
+            onTap: () {
+              NavigationService.I.pushNamed(
+                AppRouteName.fixedAssetsReceiveAssetsScreen,
+                arguments: {'type': this, 'requestId': requestId},
+              );
+            },
+            label: context.tr.receiveAssets,
+            textColor: context.customColor.reversedTextColor,
+            backgroundColor: context.theme.primaryColor,
+            borderRadius: BorderRadius.circular(1000.r),
+            padding: EdgeInsets.symmetric(vertical: 11.r),
+            icon: AppSvg(
+              assetName: AppAssets.check,
+              colorFilter: ColorFilter.mode(
+                context.customColor.reversedTextColor,
+                BlendMode.srcIn,
+              ),
+              width: 16.w,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -223,13 +323,62 @@ class ToBranchTransferTypeStrategy extends FixedAssetsTransferTypesStrategy {
     required FixedAssetsTransferTypesStrategy type,
     required String requestId,
   }) {
-    return FixedAssetsViewDetailsRequestButton(
-      onPressed: () {
-        NavigationService.I.pushNamed(
-          AppRouteName.fixedAssetsTransferDetailsScreen,
-          arguments: requestId,
-        );
-      },
+    return Row(
+      children: [
+        Expanded(
+          child: FixedAssetsViewDetailsRequestButton(
+            onPressed: () {
+              NavigationService.I.pushNamed(
+                AppRouteName.fixedAssetsTransferDetailsScreen,
+                arguments: requestId,
+              );
+            },
+          ),
+        ),
+        10.horizontalSpace,
+        Expanded(
+          child: ButtonTextIcon(
+            onTap: () async {
+              try {
+                await getIt<Dio>().post<Map<String, dynamic>>(
+                  'branch-manager/fixed-assets/requests/transfers/$requestId/approve',
+                );
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Source transfer approved — awaiting destination branch'),
+                    ),
+                  );
+                }
+              } on DioException catch (e) {
+                final msg = (e.response?.data is Map
+                        ? (e.response?.data['message'] ?? e.message)
+                        : e.message)
+                    ?.toString() ??
+                    'Approval failed';
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(msg)),
+                  );
+                }
+              }
+            },
+            label: context.tr.approve,
+            textColor: context.customColor.reversedTextColor,
+            backgroundColor: context.theme.primaryColor,
+            borderRadius: BorderRadius.circular(1000.r),
+            padding: EdgeInsets.symmetric(vertical: 11.r),
+            icon: AppSvg(
+              assetName: AppAssets.check,
+              colorFilter: ColorFilter.mode(
+                context.customColor.reversedTextColor,
+                BlendMode.srcIn,
+              ),
+              width: 16.w,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -238,13 +387,43 @@ class ToBranchTransferTypeStrategy extends FixedAssetsTransferTypesStrategy {
     BuildContext context, {
     required String requestId,
   }) {
-    return FixedAssetsViewDetailsRequestButton(
-      onPressed: () {
-        NavigationService.I.pushNamed(
-          AppRouteName.fixedAssetsTransferDetailsScreen,
-          arguments: requestId,
-        );
-      },
+    return Row(
+      children: [
+        Expanded(
+          child: FixedAssetsViewDetailsRequestButton(
+            onPressed: () {
+              NavigationService.I.pushNamed(
+                AppRouteName.fixedAssetsTransferDetailsScreen,
+                arguments: requestId,
+              );
+            },
+          ),
+        ),
+        10.horizontalSpace,
+        Expanded(
+          child: ButtonTextIcon(
+            onTap: () {
+              NavigationService.I.pushNamed(
+                AppRouteName.fixedAssetsReceiveAssetsScreen,
+                arguments: {'type': this, 'requestId': requestId},
+              );
+            },
+            label: context.tr.receiveAssets,
+            textColor: context.customColor.reversedTextColor,
+            backgroundColor: context.theme.primaryColor,
+            borderRadius: BorderRadius.circular(1000.r),
+            padding: EdgeInsets.symmetric(vertical: 11.r),
+            icon: AppSvg(
+              assetName: AppAssets.check,
+              colorFilter: ColorFilter.mode(
+                context.customColor.reversedTextColor,
+                BlendMode.srcIn,
+              ),
+              width: 16.w,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
