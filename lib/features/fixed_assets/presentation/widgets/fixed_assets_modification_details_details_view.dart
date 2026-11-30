@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/models/fixed_assets_modify_details_response.dart';
 import 'modify_asset_status_asset_details_widget.dart';
+import 'fixed_asset_evidence.dart';
 
 class FixedAssetsModificationDetailsDetailsView extends StatelessWidget {
   final FixedAssetsModifyDetailsResponse details;
@@ -29,7 +30,10 @@ class FixedAssetsModificationDetailsDetailsView extends StatelessWidget {
           12.verticalSpace,
           ModifyAssetStatusAssetDetailsWidget(asset: details.assetDetails),
           12.verticalSpace,
-          _ModificationDetailsCard(details: details.modificationDetails),
+          _ModificationDetailsCard(
+            details: details.modificationDetails,
+            incidentId: details.incidentId,
+          ),
           12.verticalSpace,
           _RequiredActionsCard(requiredActions: details.requiredActions),
         ],
@@ -40,8 +44,9 @@ class FixedAssetsModificationDetailsDetailsView extends StatelessWidget {
 
 class _ModificationDetailsCard extends StatelessWidget {
   final FixedAssetsModificationDetails details;
+  final String? incidentId;
 
-  const _ModificationDetailsCard({required this.details});
+  const _ModificationDetailsCard({required this.details, this.incidentId});
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +122,10 @@ class _ModificationDetailsCard extends StatelessWidget {
             style: AppStyles.s14W400.copyWith(color: context.customColor.text3),
           ),
           12.verticalSpace,
-          NetworkFilePreviewWidget(attachmentModel: details.attachment),
+          if (incidentId != null)
+            FixedAssetEvidence(apiPath: details.attachment.url)
+          else
+            NetworkFilePreviewWidget(attachmentModel: details.attachment),
         ],
       ),
     );

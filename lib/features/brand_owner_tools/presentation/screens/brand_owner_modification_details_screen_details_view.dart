@@ -12,14 +12,17 @@ import 'package:flutter/material.dart';
 import '../../../../core/widgets/custom_divider.dart';
 import '../../../../core/widgets/saudi_riyal_svg_widget.dart';
 import '../../../fixed_assets/domain/strategies/fixed_assets_requests_status_strategy.dart';
+import '../../../fixed_assets/presentation/widgets/fixed_asset_evidence.dart';
 import '../../data/models/brand_owner_fixed_assets_modification_details_response.dart';
 import '../widgets/brand_owner_fixed_assets_reject_bottom_sheet.dart';
+import '../widgets/fixed_asset_incident_panel.dart';
 
 class BrandOwnerModificationDetailsScreenDetailsView extends StatelessWidget {
   final BrandOwnerFixedAssetsModificationDetailsResponse details;
   final bool isActionLoading;
   final VoidCallback onApprove;
   final void Function(String reason) onReject;
+  final VoidCallback onIncidentDecision;
 
   const BrandOwnerModificationDetailsScreenDetailsView({
     super.key,
@@ -27,9 +30,11 @@ class BrandOwnerModificationDetailsScreenDetailsView extends StatelessWidget {
     required this.isActionLoading,
     required this.onApprove,
     required this.onReject,
+    required this.onIncidentDecision,
   });
 
   bool get _canTakeAction =>
+      details.incident == null &&
       details.status is FixedAssetsRequestsPendingStatusStrategy;
 
   @override
@@ -169,12 +174,13 @@ class BrandOwnerModificationDetailsScreenDetailsView extends StatelessWidget {
                         title: S.current.reason,
                         value: details.asset.reason,
                       ),
-                      _buildRow(
-                        context,
-                        title: S.current.value,
-                        value: details.asset.value,
-                        isCurrency: true,
-                      ),
+                      if (details.incident == null)
+                        _buildRow(
+                          context,
+                          title: S.current.value,
+                          value: details.asset.value,
+                          isCurrency: true,
+                        ),
                       _buildRow(
                         context,
                         title: S.current.followupCriticalAsset,
@@ -186,11 +192,19 @@ class BrandOwnerModificationDetailsScreenDetailsView extends StatelessWidget {
                         value: details.asset.brandImpact,
                       ),
                       20.verticalSpace,
-                      AppNetworkImage(
-                        image: details.asset.documentationPhotoUrl,
-                        height: 200.r,
-                        borderRadius: BorderRadius.circular(12.r),
-                      ),
+                      if (details.asset.documentationPhotoUrl.isNotEmpty)
+                        FixedAssetEvidence(
+                          apiPath: details.asset.documentationPhotoUrl,
+                          height: 200.r,
+                        ),
+                      if (details.incident case final incident?)
+                        FixedAssetIncidentPanel(
+                          key: ValueKey(details.id),
+                          incident: incident,
+                          source: 'modification',
+                          reportId: details.id,
+                          onDecision: onIncidentDecision,
+                        ),
                       10.verticalSpace,
                       ContainerCustomTextField(
                         child: Row(

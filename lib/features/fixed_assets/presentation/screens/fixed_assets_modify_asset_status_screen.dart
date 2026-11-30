@@ -1,4 +1,4 @@
-﻿import 'package:assab/core/cubits/choose_item/choose_item_cubit.dart';
+import 'package:assab/core/cubits/choose_item/choose_item_cubit.dart';
 import 'package:assab/core/di/dependency_injection.dart';
 import 'package:assab/core/extensions/build_context_extensions.dart';
 import 'package:assab/core/extensions/number_extensions.dart';
@@ -14,6 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../data/models/fixed_assets_search_response.dart';
 import '../widgets/modify_asset_status_approval_request_owner_widget.dart';
+import '../widgets/fixed_asset_incident_fields.dart';
 
 class FixedAssetsModifyAssetStatusScreen extends StatefulWidget {
   final FixedAssetsSearchItem asset;
@@ -63,6 +64,11 @@ class _FixedAssetsModifyAssetStatusScreenState
                           BlocProvider(
                             create: (context) => getIt<ChooseItemCubit>(),
                             child: const ModifyAssetStatusActionsWidget(),
+                          ),
+                          12.verticalSpace,
+                          FixedAssetIncidentFields(
+                            fieldPrefix: 'modification',
+                            assetId: widget.asset.id,
                           ),
                           12.verticalSpace,
                           const ModifyAssetStatusApprovalRequestOwnerWidget(),

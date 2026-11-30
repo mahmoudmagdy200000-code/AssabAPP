@@ -46,6 +46,15 @@ class ModifyAssetStatusBottomButtonsWidget extends StatelessWidget {
       approvalRequestOwnerNote: validationState.getFieldValue(
         'approvalRequestOwnerNote',
       ),
+      incidentKind: validationState.getTypedValue<String>(
+        'modificationIncidentKind',
+      ),
+      incidentId: validationState.getTypedValue<String>(
+        'modificationIncidentId',
+      ),
+      incidentPreviousId: validationState.getTypedValue<String>(
+        'modificationIncidentPreviousId',
+      ),
     );
   }
 

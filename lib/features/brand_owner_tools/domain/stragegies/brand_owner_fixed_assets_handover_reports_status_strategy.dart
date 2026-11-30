@@ -18,9 +18,14 @@ abstract class BrandOwnerFixedAssetsHandoverReportsStatusStrategy {
       case 'pending':
         return BrandOwnerFixedAssetsHandoverReportsPendingApprovalStatusStrategy();
       case 'approved':
+      case 'charge':
+      case 'close_without_charge':
         return BrandOwnerFixedAssetsHandoverReportsApprovedStatusStrategy();
       case 'salary_deduction':
         return BrandOwnerFixedAssetsHandoverReportsSalaryDeductedStatusStrategy();
+      case 'reject':
+      case 'rejected':
+        return BrandOwnerFixedAssetsHandoverReportsRejectedStatusStrategy();
       default:
         return BrandOwnerFixedAssetsHandoverReportsPendingApprovalStatusStrategy();
     }
@@ -42,6 +47,20 @@ abstract class BrandOwnerFixedAssetsHandoverReportsStatusStrategy {
 
   Widget buildStatusWidget(BuildContext context) {
     return const SizedBox.shrink();
+  }
+}
+
+class BrandOwnerFixedAssetsHandoverReportsRejectedStatusStrategy
+    extends BrandOwnerFixedAssetsHandoverReportsStatusStrategy {
+  @override
+  Widget buildStatusWidget(BuildContext context) {
+    final color = Theme.of(context).colorScheme.error;
+    return BranchRequestsStatusWidget(
+      status: context.tr.rejected,
+      textColor: color,
+      borderColor: Colors.transparent,
+      backgroundColor: color.withValues(alpha: 0.1),
+    );
   }
 }
 

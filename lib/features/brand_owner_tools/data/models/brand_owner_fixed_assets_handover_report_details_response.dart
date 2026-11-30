@@ -3,6 +3,8 @@ import 'package:assab/shared/models/cancel_reason/cancel_reason_in_order_respons
 import 'package:assab/shared/models/cancel_reason/cancel_reason_response.dart';
 import 'package:assab/shared/models/time_line_response.dart';
 
+import 'fixed_asset_incident.dart';
+
 class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
   final String id;
   final BrandOwnerFixedAssetsHandoverReportsStatusStrategy status;
@@ -17,6 +19,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
   final String? approvedOn;
   final CancelReasonResponse? cancelReasonResponse;
   final TimeLineResponse timelines;
+  final FixedAssetIncident? incident;
 
   const BrandOwnerFixedAssetsHandoverReportDetailsResponse({
     required this.id,
@@ -32,6 +35,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
     required this.approvedOn,
     required this.cancelReasonResponse,
     required this.timelines,
+    this.incident,
   });
 
   factory BrandOwnerFixedAssetsHandoverReportDetailsResponse.fromJson(
@@ -74,6 +78,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
               data['cancellation'] as Map<String, dynamic>,
             ).toCancelReasonResponse(),
       timelines: TimeLineResponse.fromJson(data),
+      incident: FixedAssetIncident.fromJson(data['incident']),
     );
   }
 
@@ -116,6 +121,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
           ? null
           : cancelReasonResponse ?? this.cancelReasonResponse,
       timelines: timelines ?? this.timelines,
+      incident: incident,
     );
   }
 }
@@ -158,6 +164,8 @@ class BrandOwnerFixedAssetsHandoverReportRouteDetails {
 }
 
 class BrandOwnerFixedAssetsHandoverReportAssetDetails {
+  final String? requestId;
+  final FixedAssetIncident? incident;
   final String imageUrl;
   final String name;
   final String subtitle;
@@ -166,6 +174,8 @@ class BrandOwnerFixedAssetsHandoverReportAssetDetails {
   final String evidenceImageUrl;
 
   const BrandOwnerFixedAssetsHandoverReportAssetDetails({
+    this.requestId,
+    this.incident,
     required this.imageUrl,
     required this.name,
     required this.subtitle,
@@ -178,6 +188,8 @@ class BrandOwnerFixedAssetsHandoverReportAssetDetails {
     Map<String, dynamic> json,
   ) {
     return BrandOwnerFixedAssetsHandoverReportAssetDetails(
+      requestId: json['id'] as String?,
+      incident: FixedAssetIncident.fromJson(json['incident']),
       imageUrl: json['image_url'] as String? ?? '',
       name: json['name'] as String,
       subtitle: json['subtitle'] as String,

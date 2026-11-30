@@ -43,6 +43,9 @@ class FixedAssetsActiveHandoverApproveZoneAssetRequest {
   final String? recipientNote;
   final String? recipientPhotoPath;
   final int? newQty;
+  final String? incidentKind;
+  final String? incidentId;
+  final String? incidentPreviousId;
 
   const FixedAssetsActiveHandoverApproveZoneAssetRequest({
     required this.assetId,
@@ -50,12 +53,23 @@ class FixedAssetsActiveHandoverApproveZoneAssetRequest {
     this.recipientNote,
     this.recipientPhotoPath,
     this.newQty,
+    this.incidentKind,
+    this.incidentId,
+    this.incidentPreviousId,
   });
 
   List<MapEntry<String, String>> toFieldEntries() {
     final entries = <MapEntry<String, String>>[
       MapEntry('items[$assetId][assetId]', assetId),
       MapEntry('items[$assetId][recipientInspection]', recipientInspection),
+      if (incidentKind case final kind? when kind.isNotEmpty)
+        MapEntry('items[$assetId][incidentKind]', kind),
+      if ((incidentKind?.isNotEmpty ?? false) &&
+          (incidentId?.isNotEmpty ?? false))
+        MapEntry('items[$assetId][incidentId]', incidentId!),
+      if ((incidentKind?.isNotEmpty ?? false) &&
+          (incidentPreviousId?.isNotEmpty ?? false))
+        MapEntry('items[$assetId][incidentPreviousId]', incidentPreviousId!),
     ];
 
     if (recipientNote != null && recipientNote!.isNotEmpty) {

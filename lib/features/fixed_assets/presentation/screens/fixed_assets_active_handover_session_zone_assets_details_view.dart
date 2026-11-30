@@ -41,6 +41,7 @@ import '../../data/models/fixed_assets_active_handover_session_details_response.
 import '../../data/models/fixed_assets_active_handover_approve_zone_request.dart';
 import '../../domain/enums/fixed_assets_condition_enum.dart';
 import '../widgets/fixed_assets_active_handover_approve_all_bottom_sheet_widget.dart';
+import '../widgets/fixed_asset_incident_fields.dart';
 
 class FixedAssetsActiveHandoverSessionZoneAssetsDetailsView
     extends StatelessWidget {
@@ -440,7 +441,9 @@ class FixedAssetsActiveHandoverSessionZoneAssetsDetailsView
                                             ),
                                             10.verticalSpace,
                                             LabelTextField(
-                                              text: S.current.followupRecipientInspection,
+                                              text: S
+                                                  .current
+                                                  .followupRecipientInspection,
                                             ),
                                             Column(
                                               children: List.generate(conditions.length, (
@@ -510,9 +513,18 @@ class FixedAssetsActiveHandoverSessionZoneAssetsDetailsView
                                               }),
                                             ),
                                             if (showRecipientDetails) ...[
+                                              if (isPhotoRequired &&
+                                                  !isZoneLocked)
+                                                FixedAssetIncidentFields(
+                                                  assetId: asset.assetId,
+                                                  fieldPrefix:
+                                                      'handover_${asset.assetId}',
+                                                ),
                                               10.verticalSpace,
                                               LabelTextField(
-                                                text: S.current.followupRecipientNotes,
+                                                text: S
+                                                    .current
+                                                    .followupRecipientNotes,
                                               ),
                                               ContainerCustomTextField(
                                                 child: CustomTextField(
@@ -535,13 +547,16 @@ class FixedAssetsActiveHandoverSessionZoneAssetsDetailsView
                                                               value.isNotEmpty,
                                                         );
                                                   },
-                                                  hintText:
-                                                      S.current.followupDescribeTheIssueYouAreReporting,
+                                                  hintText: S
+                                                      .current
+                                                      .followupDescribeTheIssueYouAreReporting,
                                                 ),
                                               ),
                                               10.verticalSpace,
                                               LabelTextField(
-                                                text: S.current.followupPhotoEvidence,
+                                                text: S
+                                                    .current
+                                                    .followupPhotoEvidence,
                                                 isLabelOptional:
                                                     isPhotoOptional,
                                                 isLabelRequired:
@@ -746,76 +761,92 @@ class FixedAssetsActiveHandoverSessionZoneAssetsDetailsView
                                               final validationState =
                                                   validationCubit.state;
 
-                                              final request =
-                                                  FixedAssetsActiveHandoverApproveZoneRequest(
-                                                    sessionId:
-                                                        response.sessionId,
-                                                    zoneId: zone.zoneId,
-                                                    assets: zone.assets.map((
-                                                      asset,
-                                                    ) {
-                                                      final inspectionKey =
-                                                          _inspectionKey(
-                                                            asset.assetId,
-                                                          );
-                                                      final noteKey = _noteKey(
+                                              final request = FixedAssetsActiveHandoverApproveZoneRequest(
+                                                sessionId: response.sessionId,
+                                                zoneId: zone.zoneId,
+                                                assets: zone.assets.map((
+                                                  asset,
+                                                ) {
+                                                  final inspectionKey =
+                                                      _inspectionKey(
                                                         asset.assetId,
                                                       );
-                                                      final photoKey =
-                                                          _photoKey(
-                                                            asset.assetId,
-                                                          );
-                                                      final newQtyKey =
-                                                          _newQtyKey(
-                                                            asset.assetId,
-                                                          );
+                                                  final noteKey = _noteKey(
+                                                    asset.assetId,
+                                                  );
+                                                  final photoKey = _photoKey(
+                                                    asset.assetId,
+                                                  );
+                                                  final newQtyKey = _newQtyKey(
+                                                    asset.assetId,
+                                                  );
 
-                                                      final inspection =
-                                                          validationState
+                                                  final inspection =
+                                                      validationState
+                                                          .getTypedValue<
+                                                            String
+                                                          >(inspectionKey) ??
+                                                      FixedAssetsConditionEnum
+                                                          .excellent
+                                                          .value;
+                                                  final isDefaultInspection =
+                                                      inspection ==
+                                                      FixedAssetsConditionEnum
+                                                          .excellent
+                                                          .value;
+                                                  final note =
+                                                      isDefaultInspection
+                                                      ? null
+                                                      : validationState
+                                                            .getTypedValue<
+                                                              String
+                                                            >(noteKey);
+                                                  final photoPath =
+                                                      isDefaultInspection
+                                                      ? null
+                                                      : validationState
+                                                            .getTypedValue<
+                                                              String
+                                                            >(photoKey);
+                                                  final newQty = validationState
+                                                      .getTypedValue<int>(
+                                                        newQtyKey,
+                                                      );
+
+                                                  return FixedAssetsActiveHandoverApproveZoneAssetRequest(
+                                                    assetId: asset.assetId,
+                                                    recipientInspection:
+                                                        inspection,
+                                                    recipientNote: note,
+                                                    recipientPhotoPath:
+                                                        photoPath,
+                                                    newQty: newQty,
+                                                    incidentKind:
+                                                        inspection ==
+                                                            FixedAssetsConditionEnum
+                                                                .problem
+                                                                .value
+                                                        ? validationState
                                                               .getTypedValue<
                                                                 String
                                                               >(
-                                                                inspectionKey,
-                                                              ) ??
-                                                          FixedAssetsConditionEnum
-                                                              .excellent
-                                                              .value;
-                                                      final isDefaultInspection =
-                                                          inspection ==
-                                                          FixedAssetsConditionEnum
-                                                              .excellent
-                                                              .value;
-                                                      final note =
-                                                          isDefaultInspection
-                                                          ? null
-                                                          : validationState
-                                                                .getTypedValue<
-                                                                  String
-                                                                >(noteKey);
-                                                      final photoPath =
-                                                          isDefaultInspection
-                                                          ? null
-                                                          : validationState
-                                                                .getTypedValue<
-                                                                  String
-                                                                >(photoKey);
-                                                      final newQty =
-                                                          validationState
-                                                              .getTypedValue<
-                                                                int
-                                                              >(newQtyKey);
-
-                                                      return FixedAssetsActiveHandoverApproveZoneAssetRequest(
-                                                        assetId: asset.assetId,
-                                                        recipientInspection:
-                                                            inspection,
-                                                        recipientNote: note,
-                                                        recipientPhotoPath:
-                                                            photoPath,
-                                                        newQty: newQty,
-                                                      );
-                                                    }).toList(),
+                                                                'handover_${asset.assetId}IncidentKind',
+                                                              )
+                                                        : null,
+                                                    incidentId: validationState
+                                                        .getTypedValue<String>(
+                                                          'handover_${asset.assetId}IncidentId',
+                                                        ),
+                                                    incidentPreviousId:
+                                                        validationState
+                                                            .getTypedValue<
+                                                              String
+                                                            >(
+                                                              'handover_${asset.assetId}IncidentPreviousId',
+                                                            ),
                                                   );
+                                                }).toList(),
+                                              );
 
                                               context
                                                   .read<

@@ -9,6 +9,9 @@ class FixedAssetsModifyRequest {
   final List<String> doneActions;
   final String nextAction;
   final String approvalRequestOwnerNote;
+  final String? incidentKind;
+  final String? incidentId;
+  final String? incidentPreviousId;
 
   FixedAssetsModifyRequest({
     required this.assetId,
@@ -18,6 +21,9 @@ class FixedAssetsModifyRequest {
     required this.doneActions,
     required this.nextAction,
     required this.approvalRequestOwnerNote,
+    this.incidentKind,
+    this.incidentId,
+    this.incidentPreviousId,
   });
 
   Future<FormData> toFormData() async {
@@ -29,6 +35,14 @@ class FixedAssetsModifyRequest {
       MapEntry('reason', reason),
       MapEntry('next_action', nextAction),
       MapEntry('approval_request_owner_note', approvalRequestOwnerNote),
+      if (incidentKind case final kind? when kind.isNotEmpty)
+        MapEntry('incident_kind', kind),
+      if ((incidentKind?.isNotEmpty ?? false) &&
+          (incidentId?.isNotEmpty ?? false))
+        MapEntry('incident_id', incidentId!),
+      if ((incidentKind?.isNotEmpty ?? false) &&
+          (incidentPreviousId?.isNotEmpty ?? false))
+        MapEntry('incident_previous_id', incidentPreviousId!),
     ]);
 
     for (final action in doneActions) {

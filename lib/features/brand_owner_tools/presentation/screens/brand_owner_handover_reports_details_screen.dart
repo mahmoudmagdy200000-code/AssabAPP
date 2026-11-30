@@ -44,10 +44,7 @@ class BrandOwnerHandoverReportsDetailsScreen extends StatelessWidget {
           current is BrandOwnerHandoverReportsDetailsActionFailure,
       listener: (context, state) {
         if (state is BrandOwnerHandoverReportsDetailsActionSuccess) {
-          AppSnackBar.showSuccess(
-            context,
-            state.isSalaryDeduction ? S.current.followupSalaryDeducted : context.tr.approved,
-          );
+          AppSnackBar.showSuccess(context, context.tr.approved);
           context
               .read<BrandOwnerFixedAssetsRequestsCubit>()
               .getHandoverReportsRequests();
@@ -182,6 +179,18 @@ class BrandOwnerHandoverReportsDetailsScreen extends StatelessWidget {
                               children: [
                                 BrandOwnerHandoverDetailsDetailsScreenDetailsView(
                                   details: details,
+                                  onIncidentDecision: () {
+                                    context
+                                        .read<
+                                          BrandOwnerHandoverReportsDetailsCubit
+                                        >()
+                                        .load(requestId: requestId);
+                                    context
+                                        .read<
+                                          BrandOwnerFixedAssetsRequestsCubit
+                                        >()
+                                        .getHandoverReportsRequests();
+                                  },
                                   isActionLoading:
                                       state
                                           is BrandOwnerHandoverReportsDetailsActionLoading,
@@ -192,15 +201,6 @@ class BrandOwnerHandoverReportsDetailsScreen extends StatelessWidget {
                                       .approve(
                                         requestId: requestId,
                                         warningNote: warningNote,
-                                      ),
-                                  onSalaryDeduction: (amount, reason) => context
-                                      .read<
-                                        BrandOwnerHandoverReportsDetailsCubit
-                                      >()
-                                      .salaryDeduction(
-                                        requestId: requestId,
-                                        amount: amount,
-                                        reason: reason,
                                       ),
                                 ),
                                 TimeLinesView(
