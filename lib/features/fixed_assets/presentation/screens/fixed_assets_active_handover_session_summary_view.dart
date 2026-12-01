@@ -26,6 +26,7 @@ import '../../../../core/widgets/custom_text_button.dart';
 import '../../../../core/widgets/saudi_riyal_svg_widget.dart';
 import '../cubit/complete__handover_session/complete__handover_session_cubit.dart';
 import '../cubit/get_active_handover_session_summary/get_active_handover_session_summary_cubit.dart';
+import '../widgets/handover_discrepancy_evidence_sheet.dart';
 import 'fixed_assets_handover_success_screen.dart';
 
 class FixedAssetsActiveHandoverSessionSummaryView extends StatelessWidget {
@@ -302,7 +303,11 @@ class FixedAssetsActiveHandoverSessionSummaryView extends StatelessWidget {
                                   const CustomDivider(),
                                   10.verticalSpace,
                                   ButtonTextIcon(
-                                    onTap: () {},
+                                    onTap: () =>
+                                        showHandoverDiscrepancyEvidenceSheet(
+                                          context,
+                                          discrepancy: discrepancy,
+                                        ),
                                     label: context.tr.viewAttachedDiscrepancy,
                                     icon: Icon(
                                       Icons.keyboard_arrow_down,

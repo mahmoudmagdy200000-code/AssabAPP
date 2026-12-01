@@ -26,4 +26,16 @@ class FixedAssetsSearchCubit extends SafeCubit<FixedAssetsSearchState> {
       failure: (failure) => emit(FixedAssetsSearchFailure(failure)),
     );
   }
+
+  Future<void> searchByImage({required String imagePath}) async {
+    emit(FixedAssetsSearchLoading());
+
+    final result = await _repository.searchAssetsByImage(imagePath: imagePath);
+
+    handle(
+      result,
+      success: (response) => emit(FixedAssetsSearchSuccess(response)),
+      failure: (failure) => emit(FixedAssetsSearchFailure(failure)),
+    );
+  }
 }

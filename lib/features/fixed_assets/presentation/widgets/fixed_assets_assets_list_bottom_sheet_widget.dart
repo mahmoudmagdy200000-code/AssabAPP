@@ -49,17 +49,19 @@ class _FixedAssetsAssetsListBottomSheetWidgetState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: AppPaddingWidget(
-        top: 30.r,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              '${context.tr.allAssets} 8',
-              style: AppStyles.s20W500.copyWith(
-                color: context.customColor.text1,
+      body: SafeArea(
+        bottom: false,
+        child: AppPaddingWidget(
+          top: 12.r,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.tr.allAssets,
+                style: AppStyles.s20W500.copyWith(
+                  color: context.customColor.text1,
+                ),
               ),
-            ),
             Text(
               context.tr.chooseAnAssetForThisTransferDisposeRequest,
               style: AppStyles.s12W400.copyWith(
@@ -266,6 +268,7 @@ class _FixedAssetsAssetsListBottomSheetWidgetState
                   ),
             ),
           ],
+        ),
         ),
       ),
     );

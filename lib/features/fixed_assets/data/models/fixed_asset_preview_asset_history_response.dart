@@ -153,6 +153,14 @@ class FixedAssetPreviewTransfer {
   final String label;
   final String fromLocation;
   final String toLocation;
+  final String? fromEmployeeId;
+  final String fromEmployeeName;
+  final String? toEmployeeId;
+  final String toEmployeeName;
+  final String reason;
+  final String? actorId;
+  final String actorName;
+  final String timestamp;
 
   FixedAssetPreviewTransfer({
     required this.id,
@@ -160,6 +168,14 @@ class FixedAssetPreviewTransfer {
     required this.label,
     required this.fromLocation,
     required this.toLocation,
+    this.fromEmployeeId,
+    this.fromEmployeeName = '',
+    this.toEmployeeId,
+    this.toEmployeeName = '',
+    this.reason = '',
+    this.actorId,
+    this.actorName = '',
+    this.timestamp = '',
   });
 
   factory FixedAssetPreviewTransfer.fromJson(Map<String, dynamic> json) {
@@ -169,6 +185,14 @@ class FixedAssetPreviewTransfer {
       label: json['label'] ?? '',
       fromLocation: json['fromLocation'] ?? '',
       toLocation: json['toLocation'] ?? '',
+      fromEmployeeId: json['fromEmployeeId']?.toString(),
+      fromEmployeeName: json['fromEmployeeName'] ?? '',
+      toEmployeeId: json['toEmployeeId']?.toString(),
+      toEmployeeName: json['toEmployeeName'] ?? '',
+      reason: json['reason'] ?? '',
+      actorId: json['actorId']?.toString(),
+      actorName: json['actorName'] ?? '',
+      timestamp: json['timestamp'] ?? json['date'] ?? '',
     );
   }
 }

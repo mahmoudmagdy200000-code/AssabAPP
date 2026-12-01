@@ -136,13 +136,15 @@ class _FixedAssetsSearchResultScreenState
                                 );
                               },
                               text: context.tr.bulkActions,
-                              textColor: context.customColor.reversedTextColor,
+                              textColor: state.length >= 2
+                                  ? context.customColor.reversedTextColor
+                                  : context.customColor.text3,
                               borderRadius: BorderRadius.circular(15.r),
                               isFlexible: true,
                               enabled: state.length >= 2,
                               padding: EdgeInsets.symmetric(
                                 vertical: 16.r,
-                                horizontal: 20.r,
+                                horizontal: 12.r,
                               ),
                             );
                           },

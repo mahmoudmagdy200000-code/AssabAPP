@@ -5,10 +5,12 @@ import 'package:assab/core/styles/app_styles.dart';
 import 'package:assab/core/widgets/container_custom_text_field.dart';
 import 'package:assab/core/widgets/custom_divider.dart';
 import 'package:assab/core/widgets/network_file_preview_widget.dart';
+import 'package:assab/features/brand_owner_tools/data/models/fixed_asset_incident.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/fixed_assets_modify_details_response.dart';
 import 'modify_asset_status_asset_details_widget.dart';
+import 'fixed_asset_evidence.dart';
 
 class FixedAssetsModificationDetailsDetailsView extends StatelessWidget {
   final FixedAssetsModifyDetailsResponse details;
@@ -26,10 +28,27 @@ class FixedAssetsModificationDetailsDetailsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           details.status.buildStatusModificationDetailsWidget(context),
+          if (details.incident?.decision case final decision?) ...[
+            12.verticalSpace,
+            _KeyValueRow(
+              label: Localizations.localeOf(context).languageCode == 'ar'
+                  ? 'قرار الواقعة'
+                  : 'Incident decision',
+              value: FixedAssetIncident.decisionLabel(
+                decision,
+                arabic: Localizations.localeOf(context).languageCode == 'ar',
+              ),
+            ),
+            if (details.incident?.decisionReason case final reason?)
+              _KeyValueRow(label: context.tr.reason, value: reason),
+          ],
           12.verticalSpace,
           ModifyAssetStatusAssetDetailsWidget(asset: details.assetDetails),
           12.verticalSpace,
-          _ModificationDetailsCard(details: details.modificationDetails),
+          _ModificationDetailsCard(
+            details: details.modificationDetails,
+            incidentId: details.incidentId,
+          ),
           12.verticalSpace,
           _RequiredActionsCard(requiredActions: details.requiredActions),
         ],
@@ -40,8 +59,9 @@ class FixedAssetsModificationDetailsDetailsView extends StatelessWidget {
 
 class _ModificationDetailsCard extends StatelessWidget {
   final FixedAssetsModificationDetails details;
+  final String? incidentId;
 
-  const _ModificationDetailsCard({required this.details});
+  const _ModificationDetailsCard({required this.details, this.incidentId});
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +137,10 @@ class _ModificationDetailsCard extends StatelessWidget {
             style: AppStyles.s14W400.copyWith(color: context.customColor.text3),
           ),
           12.verticalSpace,
-          NetworkFilePreviewWidget(attachmentModel: details.attachment),
+          if (incidentId != null)
+            FixedAssetEvidence(apiPath: details.attachment.url)
+          else
+            NetworkFilePreviewWidget(attachmentModel: details.attachment),
         ],
       ),
     );

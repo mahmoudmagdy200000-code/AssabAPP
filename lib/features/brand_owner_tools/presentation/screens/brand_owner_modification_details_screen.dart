@@ -179,6 +179,18 @@ class BrandOwnerModificationDetailsScreen extends StatelessWidget {
                               children: [
                                 BrandOwnerModificationDetailsScreenDetailsView(
                                   details: details,
+                                  onIncidentDecision: () {
+                                    context
+                                        .read<
+                                          BrandOwnerModificationDetailsCubit
+                                        >()
+                                        .load(requestId: requestId);
+                                    context
+                                        .read<
+                                          BrandOwnerFixedAssetsRequestsCubit
+                                        >()
+                                        .getModificationRequests();
+                                  },
                                   isActionLoading:
                                       state
                                           is BrandOwnerModificationDetailsActionLoading,

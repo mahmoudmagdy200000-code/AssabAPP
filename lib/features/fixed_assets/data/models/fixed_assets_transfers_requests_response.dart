@@ -34,6 +34,7 @@ class FixedAssetsTransfersRequestsResponse {
 
 class FixedAssetsTransfersRequestsItem {
   final String id;
+  final String requestId;
   final String assetName;
   final FixedAssetsRequestsStatusStrategy status;
   final FixedAssetsConditionStrategy condition;
@@ -42,6 +43,7 @@ class FixedAssetsTransfersRequestsItem {
 
   FixedAssetsTransfersRequestsItem({
     required this.id,
+    this.requestId = '',
     required this.assetName,
     required this.status,
     required this.condition,
@@ -52,6 +54,7 @@ class FixedAssetsTransfersRequestsItem {
   factory FixedAssetsTransfersRequestsItem.fromJson(Map<String, dynamic> json) {
     return FixedAssetsTransfersRequestsItem(
       id: json['id'] as String,
+      requestId: (json['request_id'] as String?) ?? '',
       assetName: json['asset_name'] as String,
       status: FixedAssetsRequestsStatusStrategy.fromStatus(
         json['status'] as String,

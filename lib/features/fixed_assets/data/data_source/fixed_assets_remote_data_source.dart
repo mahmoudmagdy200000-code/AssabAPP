@@ -39,6 +39,18 @@ abstract class FixedAssetsRemoteDataSource {
   @GET(ApiEndpoint.fixedAssetsZones)
   Future<FixedAssetsZonesResponse> getZonesAssets();
 
+  @POST(ApiEndpoint.fixedAssetsZones)
+  Future<void> createZone(@Body() Map<String, dynamic> body);
+
+  @PATCH('${ApiEndpoint.fixedAssetsZones}/{zoneId}')
+  Future<void> renameZone(
+    @Path('zoneId') String zoneId,
+    @Body() Map<String, dynamic> body,
+  );
+
+  @DELETE('${ApiEndpoint.fixedAssetsZones}/{zoneId}')
+  Future<void> deleteZone(@Path('zoneId') String zoneId);
+
   @GET(ApiEndpoint.fixedAssetsTypes)
   Future<FixedAssetsTypesResponse> getTypesAssets();
 
@@ -50,14 +62,24 @@ abstract class FixedAssetsRemoteDataSource {
     @Body() required FixedAssetsSearchRequest request,
   });
 
+  @POST(ApiEndpoint.fixedAssetsSearchByImage)
+  Future<FixedAssetsSearchResponse> searchAssetsByImage({
+    @Body() required FormData formData,
+  });
+
   @GET('${ApiEndpoint.fixedAssetsReceiveAssets}/{requestId}')
   Future<ReceiveAssetsResponse> getReceiveAssets({
     @Path('requestId') required String requestId,
   });
 
   @POST('${ApiEndpoint.fixedAssetsReceiveAssetsConfirm}/{requestId}')
-  Future<void> receiveAssets({
+  Future<dynamic> receiveAssets({
     @Path('requestId') required String requestId,
+    @Body() required FormData formData,
+  });
+
+  @POST(ApiEndpoint.fixedAssetsRegister)
+  Future<dynamic> registerBranchAsset({
     @Body() required FormData formData,
   });
 

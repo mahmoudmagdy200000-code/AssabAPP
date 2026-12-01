@@ -6,6 +6,7 @@ class BrandOwnerFixedAssetsModificationRequestModel {
   final String assetName;
   final FixedAssetsRequestsStatusStrategy status;
   final DateTime? createdAt;
+  final String? incidentDecision;
 
   const BrandOwnerFixedAssetsModificationRequestModel({
     required this.id,
@@ -13,6 +14,7 @@ class BrandOwnerFixedAssetsModificationRequestModel {
     required this.assetName,
     required this.status,
     this.createdAt,
+    this.incidentDecision,
   });
 
   factory BrandOwnerFixedAssetsModificationRequestModel.fromJson(
@@ -23,8 +25,9 @@ class BrandOwnerFixedAssetsModificationRequestModel {
       branchName: json['branch_name'] as String,
       assetName: json['asset_name'] as String,
       status: FixedAssetsRequestsStatusStrategy.fromStatus(
-        json['status'] as String,
+        (json['condition_status'] ?? json['status']) as String,
       ),
+      incidentDecision: json['incident_decision'] as String?,
       createdAt: DateTime.tryParse(json['created_at'] as String? ?? ''),
     );
   }

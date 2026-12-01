@@ -19,6 +19,7 @@ import '../../../../core/widgets/app_button_loading.dart';
 import '../../data/models/receive_assets_request.dart';
 import '../../data/models/receive_assets_respons.dart';
 import '../../domain/strategies/fixed_assets_transfer_types_strategy.dart';
+import '../cubit/fixed_assets_get_receive_assets/fixed_assets_get_receive_assets_cubit.dart';
 import '../cubit/fixed_assets_receive_assets/fixed_assets_receive_assets_cubit.dart';
 import '../screens/fixed_assets_success_screen.dart';
 import 'fixed_assets_receive_assets_list_item_widget.dart';
@@ -44,6 +45,25 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
     extends State<FixedAssetsReceiveAssetsListViewWidget> {
   bool _selectAssetsKeysAdded = false;
 
+  @override
+  void didUpdateWidget(
+    covariant FixedAssetsReceiveAssetsListViewWidget oldWidget,
+  ) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.items != widget.items) {
+      final receiveCubit = context.read<FixedAssetsReceiveAssetsCubit>();
+      final succeededIds = receiveCubit.succeededAssetIds;
+      final actionableItems = widget.items
+          .where((item) => !succeededIds.contains(item.id))
+          .toList();
+      _syncActionableKeys(
+        context,
+        actionableItems: actionableItems,
+        succeededIds: succeededIds,
+      );
+    }
+  }
+
   void _selectAndUnSelectAllItems(
     BuildContext context, {
     required List<ReceiveAssetsData> items,
@@ -66,7 +86,7 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
           isValid: false,
         );
 
-        _removeValidationFields(context, item: item);
+        _removeValidationFields(context, itemId: item.id);
       }
     } else {
       for (var item in items) {
@@ -107,49 +127,56 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
 
   void _removeValidationFields(
     BuildContext context, {
-    required ReceiveAssetsData item,
+    required String itemId,
   }) {
     final validationCubit = context.read<ValidationCubit>();
 
     validationCubit.removeDynamicFields({
-      'assignedZoneId_${item.id}',
-      'assignedZoneName_${item.id}',
-      'assetTypeId_${item.id}',
-      'assetTypeName_${item.id}',
-      'assetsCount_${item.id}',
-      'excellent_${item.id}',
-      'needsAttention_${item.id}',
-      'problem_${item.id}',
-      'receiptPhoto_${item.id}',
+      'assignedZoneId_$itemId',
+      'assignedZoneName_$itemId',
+      'assetTypeId_$itemId',
+      'assetTypeName_$itemId',
+      'assetsCount_$itemId',
+      'excellent_$itemId',
+      'needsAttention_$itemId',
+      'problem_$itemId',
+      'receiptPhoto_$itemId',
     });
   }
 
-  void _addSelectAssetsKeys(
+  void _syncActionableKeys(
     BuildContext context, {
-    required List<ReceiveAssetsData> items,
+    required List<ReceiveAssetsData> actionableItems,
+    required Set<String> succeededIds,
   }) {
     final validationCubit = context.read<ValidationCubit>();
 
-    for (var item in items) {
-      validationCubit.addDynamicFields({'asset_${item.id}'});
+    for (final id in succeededIds) {
+      _removeValidationFields(context, itemId: id);
+      validationCubit.removeDynamicFields({'asset_$id'});
+    }
 
-      validationCubit.validateFieldAndStoreTypedValue<bool>(
-        fieldName: 'asset_${item.id}',
-        value: false,
-        isValid: false,
-      );
-
-      validationCubit.toggleFieldRequirement(
-        'asset_${item.id}',
-        isRequired: false,
-      );
+    for (final item in actionableItems) {
+      final key = 'asset_${item.id}';
+      if (!validationCubit.state.fieldsValue.containsKey(key)) {
+        validationCubit.addDynamicFields({key});
+        validationCubit.validateFieldAndStoreTypedValue<bool>(
+          fieldName: key,
+          value: false,
+          isValid: false,
+        );
+        validationCubit.toggleFieldRequirement(key, isRequired: false);
+      }
     }
   }
 
-  ReceiveAssetsRequest _request(BuildContext context) {
+  ReceiveAssetsRequest _request(
+    BuildContext context, {
+    required List<ReceiveAssetsData> actionableItems,
+  }) {
     final validationState = context.read<ValidationCubit>();
 
-    final List<ReceiveAssetsDataRequest> items = widget.items
+    final List<ReceiveAssetsDataRequest> items = actionableItems
         .map((item) {
           final isSelected = validationState.fieldIsValid('asset_${item.id}');
 
@@ -195,21 +222,37 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
     );
   }
 
-  void _receiveAssets(BuildContext context) {
+  void _receiveAssets(
+    BuildContext context, {
+    required List<ReceiveAssetsData> actionableItems,
+  }) {
     context.read<FixedAssetsReceiveAssetsCubit>().receiveAssets(
-      request: _request(context),
+      request: _request(context, actionableItems: actionableItems),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    if (widget.items.isNotEmpty) {
-      final data = widget.items;
+    final receiveCubit = context.watch<FixedAssetsReceiveAssetsCubit>();
+    final succeededIds = receiveCubit.succeededAssetIds;
+    final failedByAssetId = receiveCubit.failedByAssetId;
+    final actionableItems = widget.items
+        .where((item) => !succeededIds.contains(item.id))
+        .toList();
 
+    if (actionableItems.isNotEmpty ||
+        succeededIds.isNotEmpty ||
+        failedByAssetId.isNotEmpty) {
       if (!_selectAssetsKeysAdded) {
-        _addSelectAssetsKeys(context, items: data);
+        _syncActionableKeys(
+          context,
+          actionableItems: actionableItems,
+          succeededIds: succeededIds,
+        );
         _selectAssetsKeysAdded = true;
       }
+
+      final data = actionableItems;
 
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -218,45 +261,96 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
             widget.transferTypeStrategy.label(context),
             style: AppStyles.s20W500.copyWith(color: context.customColor.text1),
           ),
-          10.verticalSpace,
-          AppGestureDetectorButton(
-            onTap: () => _selectAndUnSelectAllItems(context, items: data),
-            child: Row(
-              children: [
-                Text(
-                  context.tr.selectAll,
-                  style: AppStyles.s14W600.copyWith(
-                    color: context.customColor.text1,
+          if (succeededIds.isNotEmpty || failedByAssetId.isNotEmpty) ...[
+            10.verticalSpace,
+            Container(
+              key: const Key('receive_batch_outcomes_banner'),
+              width: double.infinity,
+              padding: EdgeInsets.all(12.r),
+              decoration: BoxDecoration(
+                color: Colors.amber.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(12.r),
+                border: Border.all(color: Colors.amber.shade300),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (succeededIds.isNotEmpty)
+                    Text(
+                      'Succeeded: ${succeededIds.join(', ')}',
+                      style: AppStyles.s12W500.copyWith(
+                        color: Colors.green.shade800,
+                      ),
+                    ),
+                  ...failedByAssetId.values.map(
+                    (f) => Padding(
+                      padding: EdgeInsets.only(top: 4.h),
+                      child: Text(
+                        '${f.assetId}: ${f.message}',
+                        style: AppStyles.s12W400.copyWith(
+                          color: Colors.red.shade700,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-                12.horizontalSpace,
-                BlocSelector<ValidationCubit, ValidationState, bool>(
-                  selector: (state) {
-                    return data.every(
-                      (item) =>
-                          state.fieldsValidity['asset_${item.id}'] ?? false,
-                    );
-                  },
-                  builder: (context, allSelected) {
-                    return AppCheckBox(
-                      value: allSelected,
-                      onChanged: (_) =>
-                          _selectAndUnSelectAllItems(context, items: data),
-                    );
-                  },
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
+          ],
           10.verticalSpace,
+          if (data.isNotEmpty) ...[
+            AppGestureDetectorButton(
+              onTap: () => _selectAndUnSelectAllItems(context, items: data),
+              child: Row(
+                children: [
+                  Text(
+                    context.tr.selectAll,
+                    style: AppStyles.s14W600.copyWith(
+                      color: context.customColor.text1,
+                    ),
+                  ),
+                  12.horizontalSpace,
+                  BlocSelector<ValidationCubit, ValidationState, bool>(
+                    selector: (state) {
+                      return data.every(
+                        (item) =>
+                            state.fieldsValidity['asset_${item.id}'] ?? false,
+                      );
+                    },
+                    builder: (context, allSelected) {
+                      return AppCheckBox(
+                        value: allSelected,
+                        onChanged: (_) =>
+                            _selectAndUnSelectAllItems(context, items: data),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+            10.verticalSpace,
+          ],
           Expanded(
             child: ListView.builder(
               physics: const AlwaysScrollableScrollPhysics(),
               itemCount: data.length,
               itemBuilder: (context, index) {
+                final item = data[index];
+                final failure = failedByAssetId[item.id];
                 return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    FixedAssetsReceiveAssetsListItemWidget(item: data[index]),
+                    FixedAssetsReceiveAssetsListItemWidget(item: item),
+                    if (failure != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: 6.h, left: 8.w, right: 8.w),
+                        child: Text(
+                          failure.message,
+                          style: AppStyles.s12W500.copyWith(
+                            color: Colors.red.shade700,
+                          ),
+                        ),
+                      ),
                     if (index != data.length - 1) 12.verticalSpace,
                   ],
                 );
@@ -281,6 +375,29 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
                     message: context.tr.assetConfirmedDesc,
                   ),
                 );
+              } else if (state is FixedAssetsReceiveAssetsPartial) {
+                final validationCubit = context.read<ValidationCubit>();
+                for (final ok in state.result.received) {
+                  _removeValidationFields(context, itemId: ok.assetId);
+                  validationCubit.removeDynamicFields({'asset_${ok.assetId}'});
+                }
+                final summary = [
+                  '${context.tr.save}: ${state.result.received.length}',
+                  ...state.result.failed.map((f) => '${f.assetId}: ${f.message}'),
+                ].join('\n');
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(summary)),
+                );
+                context.read<FixedAssetsGetReceiveAssetsCubit>().getReceiveAssets(
+                  requestId: widget.requestId,
+                );
+              } else if (state is FixedAssetsReceiveAssetsAllFailed) {
+                final summary = state.result.failed
+                    .map((f) => '${f.assetId}: ${f.message}')
+                    .join('\n');
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(summary)),
+                );
               } else if (state is FixedAssetsReceiveAssetsFailure) {
                 AppDialog.showErrorDialog(
                   context: context,
@@ -294,12 +411,13 @@ class _FixedAssetsReceiveAssetsListViewWidgetState
               }
 
               return BlocSelector<ValidationCubit, ValidationState, bool>(
-                selector: (state) => state.enableButton,
-                builder: (context, state) {
+                selector: (state) => state.enableButton && data.isNotEmpty,
+                builder: (context, enabled) {
                   return AppButton(
-                    onClick: () => _receiveAssets(context),
+                    onClick: () =>
+                        _receiveAssets(context, actionableItems: data),
                     text: context.tr.confirmReceipt,
-                    enabled: state,
+                    enabled: enabled,
                   );
                 },
               );

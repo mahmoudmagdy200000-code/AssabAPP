@@ -14,6 +14,11 @@ import 'fixed_assets_transfer_types_strategy.dart';
 
 abstract class FixedAssetsRequestsStatusStrategy {
   static FixedAssetsRequestsStatusStrategy fromStatus(String status) {
+    status = switch (status) {
+      'charge' || 'close_without_charge' => 'approved',
+      'reject' => 'rejected',
+      _ => status,
+    };
     if (status == FixedAssetsRequestsStatusEnum.pending.value) {
       return FixedAssetsRequestsPendingStatusStrategy();
     } else if (status ==

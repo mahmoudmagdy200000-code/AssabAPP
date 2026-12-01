@@ -1,3 +1,4 @@
+import 'package:assab/features/brand_owner_tools/data/models/fixed_asset_incident.dart';
 import 'package:assab/features/branch_manager_expenses/data/models/attachment_model.dart';
 import 'package:assab/shared/models/time_line_response.dart';
 
@@ -8,6 +9,8 @@ import '../../domain/strategies/fixed_assets_requests_status_strategy.dart';
 import 'fixed_assets_search_response.dart';
 
 class FixedAssetsModifyDetailsResponse {
+  final String? incidentId;
+  final FixedAssetIncident? incident;
   final FixedAssetsRequestsStatusStrategy status;
   final FixedAssetsSearchItem assetDetails;
   final FixedAssetsModificationDetails modificationDetails;
@@ -15,6 +18,8 @@ class FixedAssetsModifyDetailsResponse {
   final TimeLineResponse timelines;
 
   FixedAssetsModifyDetailsResponse({
+    this.incidentId,
+    this.incident,
     required this.status,
     required this.assetDetails,
     required this.modificationDetails,
@@ -26,8 +31,10 @@ class FixedAssetsModifyDetailsResponse {
     final data = json['data'] as Map<String, dynamic>;
 
     return FixedAssetsModifyDetailsResponse(
+      incidentId: data['incident_id'] as String?,
+      incident: FixedAssetIncident.fromJson(data['incident']),
       status: FixedAssetsRequestsStatusStrategy.fromStatus(
-        data['status'] as String,
+        (data['condition_status'] ?? data['status']) as String,
       ),
       assetDetails: FixedAssetsSearchItem.fromJson(
         data['asset_details'] as Map<String, dynamic>,

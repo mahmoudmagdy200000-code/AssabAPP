@@ -3,6 +3,8 @@ import 'package:assab/shared/models/cancel_reason/cancel_reason_in_order_respons
 import 'package:assab/shared/models/cancel_reason/cancel_reason_response.dart';
 import 'package:assab/shared/models/time_line_response.dart';
 
+import 'fixed_asset_incident.dart';
+
 class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
   final String id;
   final BrandOwnerFixedAssetsHandoverReportsStatusStrategy status;
@@ -17,6 +19,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
   final String? approvedOn;
   final CancelReasonResponse? cancelReasonResponse;
   final TimeLineResponse timelines;
+  final FixedAssetIncident? incident;
 
   const BrandOwnerFixedAssetsHandoverReportDetailsResponse({
     required this.id,
@@ -32,6 +35,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
     required this.approvedOn,
     required this.cancelReasonResponse,
     required this.timelines,
+    this.incident,
   });
 
   factory BrandOwnerFixedAssetsHandoverReportDetailsResponse.fromJson(
@@ -47,14 +51,21 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
       routeDetails: BrandOwnerFixedAssetsHandoverReportRouteDetails.fromJson(
         data['route_details'] as Map<String, dynamic>,
       ),
-      assets: (data['assets'] as List)
-          .map(
-            (assetJson) =>
-                BrandOwnerFixedAssetsHandoverReportAssetDetails.fromJson(
-                  assetJson,
-                ),
-          )
-          .toList(),
+      assets: (data['assets'] as List).indexed.map((entry) {
+        final (index, asset) = entry;
+        final isRepresentative =
+            asset['id'] == data['id'] || (asset['id'] == null && index == 0);
+        return BrandOwnerFixedAssetsHandoverReportAssetDetails.fromJson(
+          asset as Map<String, dynamic>,
+          representativeId: isRepresentative ? data['id'] as String : null,
+          representativeStatus: isRepresentative
+              ? data['status'] as String
+              : null,
+          representativeEmployee: isRepresentative
+              ? data['employee_responsible'] as String?
+              : null,
+        );
+      }).toList(),
       signatureDetails:
           BrandOwnerFixedAssetsHandoverReportSignatureDetails.fromJson(
             data['signature_details'] as Map<String, dynamic>,
@@ -74,6 +85,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
               data['cancellation'] as Map<String, dynamic>,
             ).toCancelReasonResponse(),
       timelines: TimeLineResponse.fromJson(data),
+      incident: FixedAssetIncident.fromJson(data['incident']),
     );
   }
 
@@ -116,6 +128,7 @@ class BrandOwnerFixedAssetsHandoverReportDetailsResponse {
           ? null
           : cancelReasonResponse ?? this.cancelReasonResponse,
       timelines: timelines ?? this.timelines,
+      incident: incident,
     );
   }
 }
@@ -158,6 +171,11 @@ class BrandOwnerFixedAssetsHandoverReportRouteDetails {
 }
 
 class BrandOwnerFixedAssetsHandoverReportAssetDetails {
+  final String? requestId;
+  final String? status;
+  final String? decisionReason;
+  final String? employeeResponsible;
+  final FixedAssetIncident? incident;
   final String imageUrl;
   final String name;
   final String subtitle;
@@ -166,6 +184,11 @@ class BrandOwnerFixedAssetsHandoverReportAssetDetails {
   final String evidenceImageUrl;
 
   const BrandOwnerFixedAssetsHandoverReportAssetDetails({
+    this.requestId,
+    this.status,
+    this.decisionReason,
+    this.employeeResponsible,
+    this.incident,
     required this.imageUrl,
     required this.name,
     required this.subtitle,
@@ -174,10 +197,25 @@ class BrandOwnerFixedAssetsHandoverReportAssetDetails {
     required this.evidenceImageUrl,
   });
 
+  String? get legacyWarningRequestId =>
+      incident == null &&
+          (status == 'pending' || status == 'pending_final_approval')
+      ? requestId
+      : null;
+
   factory BrandOwnerFixedAssetsHandoverReportAssetDetails.fromJson(
-    Map<String, dynamic> json,
-  ) {
+    Map<String, dynamic> json, {
+    String? representativeId,
+    String? representativeStatus,
+    String? representativeEmployee,
+  }) {
     return BrandOwnerFixedAssetsHandoverReportAssetDetails(
+      requestId: json['id'] as String? ?? representativeId,
+      status: json['status'] as String? ?? representativeStatus,
+      decisionReason: json['decision_reason'] as String?,
+      employeeResponsible:
+          json['employee_responsible'] as String? ?? representativeEmployee,
+      incident: FixedAssetIncident.fromJson(json['incident']),
       imageUrl: json['image_url'] as String? ?? '',
       name: json['name'] as String,
       subtitle: json['subtitle'] as String,

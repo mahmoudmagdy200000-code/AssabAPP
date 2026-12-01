@@ -171,6 +171,8 @@ import '../../features/fixed_assets/presentation/screens/fixed_assets_modificati
 import '../../features/fixed_assets/presentation/screens/fixed_assets_modify_asset_status_screen.dart';
 import '../../features/fixed_assets/presentation/screens/fixed_assets_receive_assets_screen.dart';
 import '../../features/fixed_assets/presentation/screens/fixed_assets_requests_screen.dart';
+import '../../features/fixed_assets/presentation/screens/fixed_assets_initial_audit_screen.dart';
+import '../../features/fixed_assets/presentation/screens/fixed_assets_pending_receipts_screen.dart';
 import '../../features/fixed_assets/presentation/screens/fixed_assets_screen.dart';
 import '../../features/fixed_assets/presentation/screens/fixed_assets_search_result_screen.dart';
 import '../../features/fixed_assets/presentation/screens/fixed_assets_search_screen.dart';
@@ -1382,6 +1384,16 @@ class AppRouter {
         );
       case AppRouteName.cashierMainScreen:
         return _cashierMainScreenRoute(settings);
+      case AppRouteName.fixedAssetsInitialAuditScreen:
+        return MaterialPageRoute(
+          builder: (_) => const FixedAssetsInitialAuditScreen(),
+          settings: settings,
+        );
+      case AppRouteName.fixedAssetsPendingReceiptsScreen:
+        return MaterialPageRoute(
+          builder: (_) => const FixedAssetsPendingReceiptsScreen(),
+          settings: settings,
+        );
       case AppRouteName.fixedAssetsScreen:
         return MaterialPageRoute(
           builder: (context) => MultiBlocProvider(
@@ -1404,7 +1416,8 @@ class AppRouter {
           builder: (context) {
             final args = settings.arguments as Map<String, dynamic>;
             final transferTypeStrategy =
-                args['type'] as FixedAssetsTransferTypesStrategy;
+                (args['type'] as FixedAssetsTransferTypesStrategy?) ??
+                FromFinanceTransferTypeStrategy();
             final requestId = args['requestId'] as String;
 
             return MultiBlocProvider(

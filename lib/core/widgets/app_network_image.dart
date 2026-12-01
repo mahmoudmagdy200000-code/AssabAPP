@@ -34,15 +34,36 @@ class AppNetworkImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius:
-          borderRadius ??
-          BorderRadius.only(
-            bottomLeft: Radius.circular(bottomLeft ?? 16.r),
-            bottomRight: Radius.circular(bottomRight ?? 16.r),
-            topLeft: Radius.circular(topLeft ?? 0),
-            topRight: Radius.circular(topRight ?? 0),
+    final radius =
+        borderRadius ??
+        BorderRadius.only(
+          bottomLeft: Radius.circular(bottomLeft ?? 16.r),
+          bottomRight: Radius.circular(bottomRight ?? 16.r),
+          topLeft: Radius.circular(topLeft ?? 0),
+          topRight: Radius.circular(topRight ?? 0),
+        );
+    final fallback =
+        errorWidget ??
+        Container(
+          width: width ?? double.infinity,
+          height: height ?? 200.r,
+          decoration: BoxDecoration(
+            color: Colors.grey.shade200,
+            borderRadius: radius,
           ),
+          child: Icon(
+            Icons.image_outlined,
+            color: Colors.grey.shade500,
+            size: min(width ?? 100.r, height ?? 100.r) * 0.25,
+          ),
+        );
+
+    if (image.trim().isEmpty) {
+      return ClipRRect(borderRadius: radius, child: fallback);
+    }
+
+    return ClipRRect(
+      borderRadius: radius,
       child: CachedNetworkImage(
         imageUrl: image,
         width: width,
@@ -51,37 +72,9 @@ class AppNetworkImage extends StatelessWidget {
         placeholder: (context, url) => AppPlaceholder(
           width: width ?? double.infinity,
           height: height ?? 200.r,
-          borderRadius:
-              borderRadius ??
-              BorderRadius.only(
-                bottomLeft: Radius.circular(bottomLeft ?? 16.r),
-                bottomRight: Radius.circular(bottomRight ?? 16.r),
-                topLeft: Radius.circular(topLeft ?? 0),
-                topRight: Radius.circular(topRight ?? 0),
-              ),
+          borderRadius: radius,
         ),
-        errorWidget: (context, url, error) =>
-            errorWidget ??
-            Container(
-              width: width ?? double.infinity,
-              height: height ?? 200.r,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius:
-                    borderRadius ??
-                    BorderRadius.only(
-                      bottomLeft: Radius.circular(bottomLeft ?? 16.r),
-                      bottomRight: Radius.circular(bottomRight ?? 16.r),
-                      topLeft: Radius.circular(topLeft ?? 0),
-                      topRight: Radius.circular(topRight ?? 0),
-                    ),
-              ),
-              child: Icon(
-                Icons.error,
-                color: Colors.red.shade700,
-                size: min(width ?? 100.r, height ?? 100.r) * 0.2,
-              ),
-            ),
+        errorWidget: (context, url, error) => fallback,
       ),
     );
   }

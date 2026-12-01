@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class FixedAssetsHandoverScannerScreen extends StatefulWidget {
@@ -129,17 +130,21 @@ class _FixedAssetsHandoverScannerScreenState
           _showResult = true;
         });
       } else {
+        final isAr = Localizations.localeOf(context).languageCode == 'ar';
         setState(() {
-          _errorMessage = 'QR data is not a valid JSON object.';
+          _errorMessage = isAr
+              ? 'بيانات رمز QR ليست كائن JSON صالحاً.'
+              : 'QR data is not a valid JSON object.';
           _decodedData = null;
           _showResult = true;
         });
       }
     } catch (_) {
+      final isAr = Localizations.localeOf(context).languageCode == 'ar';
       setState(() {
-        _errorMessage =
-            'Failed to decode QR JSON. Make sure the QR code '
-            'belongs to a valid fixed asset.';
+        _errorMessage = isAr
+            ? 'تعذر فك تشفير رمز QR. تأكد من أن الرمز يعود لأصل ثابت صالح.'
+            : 'Failed to decode QR JSON. Make sure the QR code belongs to a valid fixed asset.';
         _decodedData = null;
         _showResult = true;
       });
@@ -148,6 +153,41 @@ class _FixedAssetsHandoverScannerScreenState
     await _scannerController.stop();
     await _resultCardController.forward();
     _isProcessing = false;
+  }
+
+  Future<void> _scanFromGallery() async {
+    if (_isProcessing) return;
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked == null || !mounted) return;
+
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    BarcodeCapture? capture;
+    String? scanError;
+    try {
+      capture = await _scannerController.analyzeImage(picked.path);
+    } catch (_) {
+      scanError = isAr
+          ? 'وحدة مسح رمز QR غير متاحة حالياً.'
+          : 'QR scanner module is currently unavailable.';
+    }
+    if (!mounted) return;
+
+    if (capture != null && capture.barcodes.isNotEmpty) {
+      await _onDetect(capture);
+    } else {
+      setState(() {
+        _errorMessage =
+            scanError ??
+            (isAr
+                ? 'لم يتم العثور على رمز QR صالح في الصورة المختارة.'
+                : 'No valid QR code found in the selected image.');
+        _decodedData = null;
+        _showResult = true;
+      });
+      await _scannerController.stop();
+      await _resultCardController.forward();
+    }
   }
 
   Future<void> _toggleFlash() async {
@@ -201,7 +241,53 @@ class _FixedAssetsHandoverScannerScreenState
                       children: [
                         _buildHeadline(size),
                         _buildScanFrame(frameSize),
-                        _buildStatusPill(),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _buildStatusPill(),
+                            const SizedBox(height: 12),
+                            GestureDetector(
+                              onTap: _scanFromGallery,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 18,
+                                  vertical: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.12),
+                                  borderRadius: BorderRadius.circular(100),
+                                  border: Border.all(
+                                    color: _cyan.withOpacity(0.45),
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.qr_code_scanner_rounded,
+                                      color: Colors.white,
+                                      size: 16,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'مسح QR من صورة'
+                                          : 'Scan QR from Image',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                   ),
@@ -324,7 +410,9 @@ class _FixedAssetsHandoverScannerScreenState
           ),
           const SizedBox(height: 10),
           Text(
-            'Place the QR code inside the frame to retrieve\nasset handover details.',
+            Localizations.localeOf(context).languageCode == 'ar'
+                ? 'ضع رمز QR داخل الإطار لجلب\nبيانات تسليم الأصول.'
+                : 'Place the QR code inside the frame to retrieve\nasset handover details.',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Colors.white.withOpacity(0.5),
@@ -495,7 +583,9 @@ class _FixedAssetsHandoverScannerScreenState
             ),
             const SizedBox(width: 10),
             Text(
-              'Waiting for QR code…',
+              Localizations.localeOf(context).languageCode == 'ar'
+                  ? 'في انتظار رمز QR…'
+                  : 'Waiting for QR code…',
               style: TextStyle(
                 color: Colors.white.withOpacity(0.85),
                 fontSize: 13,
@@ -568,7 +658,11 @@ class _FixedAssetsHandoverScannerScreenState
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isSuccess ? S.current.followupQRSuccessfullyScanned : 'Invalid QR Code',
+                      isSuccess
+                          ? S.current.followupQRSuccessfullyScanned
+                          : (Localizations.localeOf(context).languageCode == 'ar'
+                                ? 'رمز QR غير صالح'
+                                : 'Invalid QR Code'),
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 17,
@@ -678,7 +772,9 @@ class _FixedAssetsHandoverScannerScreenState
               ),
               const SizedBox(width: 8),
               Text(
-                '$fieldCount field${fieldCount == 1 ? '' : 's'} ready to process',
+                Localizations.localeOf(context).languageCode == 'ar'
+                    ? '$fieldCount حقل جاهز للمعالجة'
+                    : '$fieldCount field${fieldCount == 1 ? '' : 's'} ready to process',
                 style: TextStyle(
                   color: Colors.white.withOpacity(0.65),
                   fontSize: 13,
@@ -823,11 +919,15 @@ class _ActionButton extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              child: Text(
-                label,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.3,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.3,
+                  ),
                 ),
               ),
             )
@@ -839,12 +939,16 @@ class _ActionButton extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              child: Text(
-                label,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.3,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
+                  ),
                 ),
               ),
             ),

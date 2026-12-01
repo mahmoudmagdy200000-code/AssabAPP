@@ -35,34 +35,40 @@ class BrandOwnerFixedAssetsRequestsScreen extends StatelessWidget {
       create: (_) => getIt<BrandOwnerFixedAssetsRequestsCubit>(),
       child: Scaffold(
         backgroundColor: context.customColor.text2,
-        body: Column(
-          children: [
-            AppPaddingWidget(
-              top: 30.r,
-              child: Row(
-                children: [
-                  const AppBackButton(),
-                  12.horizontalSpace,
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        S.current.followupAssetRecords,
-                        style: AppStyles.s20W500.copyWith(
-                          color: context.customColor.text1,
-                        ),
+        body: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              AppPaddingWidget(
+                top: 12.r,
+                child: Row(
+                  children: [
+                    const AppBackButton(),
+                    12.horizontalSpace,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            S.current.followupAssetRecords,
+                            style: AppStyles.s20W500.copyWith(
+                              color: context.customColor.text1,
+                            ),
+                          ),
+                          Text(
+                            Localizations.localeOf(context).languageCode == 'ar'
+                                ? 'تابع أنشطتك وطلباتك'
+                                : 'Track your activities & Requests',
+                            style: AppStyles.s12W400.copyWith(
+                              color: context.customColor.text3,
+                            ),
+                          ),
+                        ],
                       ),
-                      Text(
-                        'Track your activities & Requests',
-                        style: AppStyles.s12W400.copyWith(
-                          color: context.customColor.text3,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                    ),
+                  ],
+                ),
               ),
-            ),
             Expanded(
               child: Container(
                 decoration: BoxDecoration(
@@ -129,6 +135,7 @@ class BrandOwnerFixedAssetsRequestsScreen extends StatelessWidget {
               ),
             ),
           ],
+        ),
         ),
       ),
     );

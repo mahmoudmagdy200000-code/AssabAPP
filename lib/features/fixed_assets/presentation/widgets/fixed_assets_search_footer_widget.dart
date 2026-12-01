@@ -4,6 +4,7 @@ import 'package:assab/core/utils/app_dialog.dart';
 import 'package:assab/core/widgets/app_button_loading.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/cubits/validation/validation_cubit.dart';
 import '../../../../core/cubits/validation/validation_state.dart';
@@ -22,12 +23,16 @@ class FixedAssetsSearchFooterWidget extends StatelessWidget {
 
   void _search(BuildContext context) {
     final validationCubit = context.read<ValidationCubit>();
+    final rawQuery = validationCubit.getFieldValue('searchQuery').trim();
+    final query = rawQuery.isNotEmpty ? rawQuery : null;
 
     context.read<FixedAssetsSearchCubit>().search(
       request: FixedAssetsSearchRequest(
-        searchType: validationCubit.getTypedValue<FixedAssetsSearchType>(
-          'searchType',
-        )!,
+        searchType:
+            validationCubit.getTypedValue<FixedAssetsSearchType>(
+              'searchType',
+            ) ??
+            FixedAssetsSearchType.general,
         zoneId: validationCubit.getFieldValue('zoneId'),
         typeId: validationCubit.getFieldValue('typeId'),
         employeeId: context.read<ValidationCubit>().getFieldValue(
@@ -37,8 +42,21 @@ class FixedAssetsSearchFooterWidget extends StatelessWidget {
         quickSearchKey: validationCubit
             .getTypedValue<FixedAssetsQuickSearchType>('quickSearchType')
             ?.value,
+        query: query,
+        sortBy: validationCubit.getFieldValue('sortBy'),
       ),
     );
+  }
+
+  Future<void> _pickAndSearchByImage(BuildContext context) async {
+    final searchCubit = context.read<FixedAssetsSearchCubit>();
+    if (searchCubit.state is FixedAssetsSearchLoading) return;
+
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(source: ImageSource.gallery);
+    if (picked == null || !context.mounted) return;
+
+    await searchCubit.searchByImage(imagePath: picked.path);
   }
 
   @override
@@ -61,7 +79,7 @@ class FixedAssetsSearchFooterWidget extends StatelessWidget {
           children: [
             Expanded(
               child: ButtonTextIcon(
-                onTap: () {},
+                onTap: () => _pickAndSearchByImage(context),
                 label: context.tr.uploadImage,
                 icon: AppSvg(assetName: AppAssets.upload, width: 14.r),
                 spaceBetweenTextAndIcon: 7.w,
@@ -101,13 +119,15 @@ class FixedAssetsSearchFooterWidget extends StatelessWidget {
                                 'searchType',
                               ) ==
                               FixedAssetsSearchType.general) {
-                            return state.fieldsValidity['zoneId'] == true &&
-                                state.fieldsValidity['typeId'] == true &&
-                                state.fieldsValidity['responsibleId'] == true &&
-                                state.fieldsValidity['typeName'] == true &&
-                                state.fieldsValidity['zoneName'] == true &&
-                                state.fieldsValidity['responsibleName'] ==
-                                    true &&
+                            final hasQuery =
+                                state.fieldsValue['searchQuery']
+                                    ?.trim()
+                                    .isNotEmpty ==
+                                true;
+                            return hasQuery ||
+                                state.fieldsValidity['zoneId'] == true ||
+                                state.fieldsValidity['typeId'] == true ||
+                                state.fieldsValidity['responsibleId'] == true ||
                                 state.fieldsValidity['date'] == true;
                           } else if (state.getTypedValue<FixedAssetsSearchType>(
                                 'searchType',
@@ -117,7 +137,10 @@ class FixedAssetsSearchFooterWidget extends StatelessWidget {
                                 true;
                           }
 
-                          return false;
+                          return state.fieldsValue['searchQuery']
+                                  ?.trim()
+                                  .isNotEmpty ==
+                              true;
                         },
                         builder: (context, enableButton) {
                           return AppButton(

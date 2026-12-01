@@ -126,10 +126,10 @@ class FixedAssetsSearchResultItemWidget extends StatelessWidget {
                   ),
                   backgroundColor: Colors.transparent,
                   padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
+                    horizontal: 6.w,
                     vertical: 6.h,
                   ),
-                  spaceBetweenTextAndIcon: 7.w,
+                  spaceBetweenTextAndIcon: 4.w,
                   borderRadius: BorderRadius.circular(10.r),
                   textStyle: AppStyles.s12W500.copyWith(
                     color: context.customColor.text1,
@@ -172,10 +172,10 @@ class FixedAssetsSearchResultItemWidget extends StatelessWidget {
                   ),
                   backgroundColor: Colors.transparent,
                   padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
+                    horizontal: 6.w,
                     vertical: 6.h,
                   ),
-                  spaceBetweenTextAndIcon: 7.w,
+                  spaceBetweenTextAndIcon: 4.w,
                   borderRadius: BorderRadius.circular(10.r),
                   textStyle: AppStyles.s12W500.copyWith(
                     color: context.customColor.text1,
@@ -202,10 +202,10 @@ class FixedAssetsSearchResultItemWidget extends StatelessWidget {
                   ),
                   backgroundColor: context.theme.primaryColor,
                   padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
+                    horizontal: 6.w,
                     vertical: 6.h,
                   ),
-                  spaceBetweenTextAndIcon: 7.w,
+                  spaceBetweenTextAndIcon: 4.w,
                   borderRadius: BorderRadius.circular(10.r),
                   textStyle: AppStyles.s12W500.copyWith(
                     color: context.customColor.reversedTextColor,

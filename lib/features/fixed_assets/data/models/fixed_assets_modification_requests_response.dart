@@ -32,11 +32,13 @@ class FixedAssetsModificationRequestsResponse {
 class FixedAssetsModificationRequestsItem {
   final String id;
   final String assetName;
+  final String? incidentDecision;
   final FixedAssetsRequestsStatusStrategy status;
 
   FixedAssetsModificationRequestsItem({
     required this.id,
     required this.assetName,
+    this.incidentDecision,
     required this.status,
   });
 
@@ -46,8 +48,9 @@ class FixedAssetsModificationRequestsItem {
     return FixedAssetsModificationRequestsItem(
       id: json['id'] as String,
       assetName: json['asset_name'] as String,
+      incidentDecision: json['incident_decision'] as String?,
       status: FixedAssetsRequestsStatusStrategy.fromStatus(
-        json['status'] as String,
+        (json['condition_status'] ?? json['status']) as String,
       ),
     );
   }

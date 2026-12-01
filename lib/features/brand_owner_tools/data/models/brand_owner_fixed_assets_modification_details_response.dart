@@ -4,6 +4,8 @@ import 'package:assab/shared/models/cancel_reason/cancel_reason_in_order_respons
 import 'package:assab/shared/models/cancel_reason/cancel_reason_response.dart';
 import 'package:assab/shared/models/time_line_response.dart';
 
+import 'fixed_asset_incident.dart';
+
 class BrandOwnerFixedAssetsModificationDetailsResponse {
   final String id;
   final FixedAssetsRequestsStatusStrategy status;
@@ -14,6 +16,7 @@ class BrandOwnerFixedAssetsModificationDetailsResponse {
   financialImpactAnalysis;
   final BrandOwnerFixedAssetsModificationAsset asset;
   final TimeLineResponse timelines;
+  final FixedAssetIncident? incident;
 
   const BrandOwnerFixedAssetsModificationDetailsResponse({
     required this.id,
@@ -24,6 +27,7 @@ class BrandOwnerFixedAssetsModificationDetailsResponse {
     required this.financialImpactAnalysis,
     required this.asset,
     required this.timelines,
+    this.incident,
   });
 
   factory BrandOwnerFixedAssetsModificationDetailsResponse.fromJson(
@@ -34,7 +38,7 @@ class BrandOwnerFixedAssetsModificationDetailsResponse {
     return BrandOwnerFixedAssetsModificationDetailsResponse(
       id: data['id'] as String,
       status: FixedAssetsRequestsStatusStrategy.fromStatus(
-        data['status'] as String,
+        (data['condition_status'] ?? data['status']) as String,
       ),
       branchName: data['branch_name'] as String,
       approvedOn: data['approved_on'] as String?,
@@ -51,6 +55,7 @@ class BrandOwnerFixedAssetsModificationDetailsResponse {
         data['asset'] as Map<String, dynamic>,
       ),
       timelines: TimeLineResponse.fromJson(data),
+      incident: FixedAssetIncident.fromJson(data['incident']),
     );
   }
 
@@ -78,6 +83,7 @@ class BrandOwnerFixedAssetsModificationDetailsResponse {
           financialImpactAnalysis ?? this.financialImpactAnalysis,
       asset: asset ?? this.asset,
       timelines: timelines ?? this.timelines,
+      incident: incident,
     );
   }
 }

@@ -1,6 +1,5 @@
 import 'package:assab/core/extensions/build_context_extensions.dart';
 import 'package:assab/core/extensions/number_extensions.dart';
-import 'package:assab/core/routing/app_route_name.dart';
 import 'package:assab/core/services/navigation/navigation_service.dart';
 import 'package:assab/core/styles/app_styles.dart';
 import 'package:assab/core/widgets/app_failure_widget.dart';
@@ -12,6 +11,7 @@ import '../../../../core/cubits/paging_cubit/paging_cubit.dart';
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/strategies/user_type_strategy.dart';
 import '../../../../core/widgets/app_loading_widget.dart';
+import '../../../brand_owner_tools/data/models/fixed_asset_incident.dart';
 import '../../data/models/fixed_assets_modification_requests_response.dart';
 import '../cubit/fixed_assets_get_requests/fixed_assets_get_requests_cubit.dart';
 import '../cubit/get_requests_details/get_requests_details_cubit.dart';
@@ -139,6 +139,17 @@ class _FixedAssetsRequestsModificationViewState
                           request.status.buildStatusWidget(context),
                         ],
                       ),
+                      if (request.incidentDecision case final decision?) ...[
+                        5.verticalSpace,
+                        Text(
+                          FixedAssetIncident.decisionLabel(
+                            decision,
+                            arabic:
+                                Localizations.localeOf(context).languageCode ==
+                                'ar',
+                          ),
+                        ),
+                      ],
                       5.verticalSpace,
                       Text(
                         request.assetName,

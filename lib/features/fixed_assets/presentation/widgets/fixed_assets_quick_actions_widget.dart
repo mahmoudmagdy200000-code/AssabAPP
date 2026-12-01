@@ -17,12 +17,13 @@ class FixedAssetsQuickActionsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final quickActions = [
       {'title': context.tr.search, 'icon': AppAssets.search},
-      // {'title': context.tr.receiveAssets, 'icon': AppAssets.assetCoinSvg},
+      {'title': context.tr.receiveAssets, 'icon': AppAssets.assetCoinSvg},
       {
         'title': context.tr.transfersAndDisposal,
         'icon': AppAssets.arrowNorthEastSvg,
       },
       {'title': context.tr.handover, 'icon': AppAssets.personSvg},
+      {'title': 'Initial Audit', 'icon': AppAssets.assetCoinSvg},
     ];
 
     return Column(
@@ -62,13 +63,23 @@ class FixedAssetsQuickActionsWidget extends StatelessWidget {
                       break;
                     case 1:
                       NavigationService.I.pushNamed(
-                        AppRouteName.fixedAssetsTransfersAndDisposalScreen,
+                        AppRouteName.fixedAssetsPendingReceiptsScreen,
                       );
                       break;
                     case 2:
+                      NavigationService.I.pushNamed(
+                        AppRouteName.fixedAssetsTransfersAndDisposalScreen,
+                      );
+                      break;
+                    case 3:
                       AppBottomSheet.show(
                         context,
                         (c) => const FixedAssetsHandoverBottomSheetWidget(),
+                      );
+                      break;
+                    case 4:
+                      NavigationService.I.pushNamed(
+                        AppRouteName.fixedAssetsInitialAuditScreen,
                       );
                       break;
                   }
@@ -92,7 +103,7 @@ class FixedAssetsQuickActionsWidget extends StatelessWidget {
     return AppGestureDetectorButton(
       onTap: onTap,
       child: Container(
-        width: 90.w,
+        width: 112.w,
         padding: EdgeInsets.all(8.r),
         decoration: BoxDecoration(
           color: context.customColor.reversedTextColor,

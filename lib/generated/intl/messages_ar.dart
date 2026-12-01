@@ -819,6 +819,23 @@ class MessageLookup extends MessageLookupByLibrary {
     "attachment": MessageLookupByLibrary.simpleMessage("مرفق"),
     "attachmentCount": m13,
     "attachments": MessageLookupByLibrary.simpleMessage("المرفقات"),
+    "auditZoneChangeFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر حفظ تغيير المنطقة.",
+    ),
+    "auditZoneDeleted": MessageLookupByLibrary.simpleMessage("تم حذف المنطقة."),
+    "auditZoneDuplicateName": MessageLookupByLibrary.simpleMessage(
+      "توجد منطقة بهذا الاسم في الفرع.",
+    ),
+    "auditZoneInUse": MessageLookupByLibrary.simpleMessage(
+      "لا يمكن حذف المنطقة لأنها مرتبطة بأصول.",
+    ),
+    "auditZoneNameRequired": MessageLookupByLibrary.simpleMessage(
+      "أدخل اسم المنطقة.",
+    ),
+    "auditZoneSaved": MessageLookupByLibrary.simpleMessage("تم حفظ المنطقة."),
+    "auditZonesLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحميل مناطق الفرع.",
+    ),
     "autoAdjustQuantitiesBasedOnConsumption":
         MessageLookupByLibrary.simpleMessage(
           "ضبط الكميات تلقائيًا على أساس الاستهلاك",
@@ -1268,6 +1285,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم إرسال الرمز بنجاح",
     ),
     "coffeeStation": MessageLookupByLibrary.simpleMessage("محطة القهوة"),
+    "collapseAuditZones": MessageLookupByLibrary.simpleMessage(
+      "طي إعداد المناطق",
+    ),
     "commonIncorrectExamples": MessageLookupByLibrary.simpleMessage(
       "أمثلة شائعة غير صحيحة:",
     ),
@@ -1664,6 +1684,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم رفض طلب التأخير",
     ),
     "delete": MessageLookupByLibrary.simpleMessage("حذف"),
+    "deleteAuditZone": MessageLookupByLibrary.simpleMessage("حذف المنطقة"),
+    "deleteAuditZoneConfirm": MessageLookupByLibrary.simpleMessage(
+      "هل تريد حذف هذه المنطقة؟",
+    ),
     "deleteForever": MessageLookupByLibrary.simpleMessage("حذف إلى الأبد"),
     "deleteInvoiceDraft": MessageLookupByLibrary.simpleMessage(
       "هل تريد حذف مسودة الفاتورة؟",
@@ -1813,6 +1837,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "economy": MessageLookupByLibrary.simpleMessage("الاقتصاد"),
     "edit": MessageLookupByLibrary.simpleMessage("تحرير"),
+    "editAuditZone": MessageLookupByLibrary.simpleMessage("تعديل المنطقة"),
     "editDailyClose": MessageLookupByLibrary.simpleMessage("تعديل اليومية"),
     "editFinalSubmission": MessageLookupByLibrary.simpleMessage(
       "تحرير التقديم النهائي",
@@ -1983,6 +2008,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "الطبخ الزائد عن الحاجة",
     ),
     "executiveSummary": MessageLookupByLibrary.simpleMessage("ملخص تنفيذي"),
+    "expandAuditZones": MessageLookupByLibrary.simpleMessage(
+      "توسيع إعداد المناطق",
+    ),
     "expectResponseWithin": MessageLookupByLibrary.simpleMessage(
       "توقع الرد خلال 6 ساعات",
     ),

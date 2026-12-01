@@ -19857,6 +19857,121 @@ class S {
     return Intl.message('Add New Zone', name: 'addNewZone', desc: '', args: []);
   }
 
+  /// `Edit Zone`
+  String get editAuditZone {
+    return Intl.message('Edit Zone', name: 'editAuditZone', desc: '', args: []);
+  }
+
+  /// `Delete Zone`
+  String get deleteAuditZone {
+    return Intl.message(
+      'Delete Zone',
+      name: 'deleteAuditZone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete this zone?`
+  String get deleteAuditZoneConfirm {
+    return Intl.message(
+      'Delete this zone?',
+      name: 'deleteAuditZoneConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Expand Zone Setup`
+  String get expandAuditZones {
+    return Intl.message(
+      'Expand Zone Setup',
+      name: 'expandAuditZones',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Collapse Zone Setup`
+  String get collapseAuditZones {
+    return Intl.message(
+      'Collapse Zone Setup',
+      name: 'collapseAuditZones',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a zone name.`
+  String get auditZoneNameRequired {
+    return Intl.message(
+      'Enter a zone name.',
+      name: 'auditZoneNameRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not load branch zones.`
+  String get auditZonesLoadFailed {
+    return Intl.message(
+      'Could not load branch zones.',
+      name: 'auditZonesLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not save the zone change.`
+  String get auditZoneChangeFailed {
+    return Intl.message(
+      'Could not save the zone change.',
+      name: 'auditZoneChangeFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This branch already has a zone with this name.`
+  String get auditZoneDuplicateName {
+    return Intl.message(
+      'This branch already has a zone with this name.',
+      name: 'auditZoneDuplicateName',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This zone is referenced by assets and cannot be deleted.`
+  String get auditZoneInUse {
+    return Intl.message(
+      'This zone is referenced by assets and cannot be deleted.',
+      name: 'auditZoneInUse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Zone saved.`
+  String get auditZoneSaved {
+    return Intl.message(
+      'Zone saved.',
+      name: 'auditZoneSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Zone deleted.`
+  String get auditZoneDeleted {
+    return Intl.message(
+      'Zone deleted.',
+      name: 'auditZoneDeleted',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Count Assets`
   String get countAssets {
     return Intl.message(

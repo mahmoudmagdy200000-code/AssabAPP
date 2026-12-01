@@ -15,7 +15,34 @@ final class FixedAssetsReceiveAssetsLoading
 
 final class FixedAssetsReceiveAssetsSuccess
     extends FixedAssetsReceiveAssetsState {
-  const FixedAssetsReceiveAssetsSuccess();
+  final ReceiveAssetsBatchResult result;
+
+  const FixedAssetsReceiveAssetsSuccess({
+    this.result = const ReceiveAssetsBatchResult(received: [], failed: []),
+  });
+
+  @override
+  List<Object> get props => [result];
+}
+
+final class FixedAssetsReceiveAssetsPartial
+    extends FixedAssetsReceiveAssetsState {
+  final ReceiveAssetsBatchResult result;
+
+  const FixedAssetsReceiveAssetsPartial({required this.result});
+
+  @override
+  List<Object> get props => [result];
+}
+
+final class FixedAssetsReceiveAssetsAllFailed
+    extends FixedAssetsReceiveAssetsState {
+  final ReceiveAssetsBatchResult result;
+
+  const FixedAssetsReceiveAssetsAllFailed({required this.result});
+
+  @override
+  List<Object> get props => [result];
 }
 
 final class FixedAssetsReceiveAssetsFailure

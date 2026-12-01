@@ -58,8 +58,6 @@ class FixedAssetsTransfersAndDisposalScreen extends StatelessWidget {
       branchId: validationState
           .getTypedValue<FixedAssetsBranchItem>('recipientBranch')
           ?.id,
-      autoApprove:
-          validationState.getTypedValue<bool>('transferDetails') ?? false,
       disposalDate: validationState.getTypedValue<String>(
         'proposedDisposalDate',
       ),

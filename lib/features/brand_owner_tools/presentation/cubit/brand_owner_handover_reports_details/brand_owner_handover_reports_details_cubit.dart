@@ -28,12 +28,17 @@ class BrandOwnerHandoverReportsDetailsCubit
 
     handle(
       result,
-      success: (details) => emit(BrandOwnerHandoverReportsDetailsSuccess(details)),
-      failure: (failure) => emit(BrandOwnerHandoverReportsDetailsFailure(failure)),
+      success: (details) =>
+          emit(BrandOwnerHandoverReportsDetailsSuccess(details)),
+      failure: (failure) =>
+          emit(BrandOwnerHandoverReportsDetailsFailure(failure)),
     );
   }
 
-  Future<void> approve({required String requestId, required String warningNote}) async {
+  Future<void> approve({
+    required String requestId,
+    required String warningNote,
+  }) async {
     final details = _currentDetails();
     if (details == null) return;
 
@@ -50,10 +55,8 @@ class BrandOwnerHandoverReportsDetailsCubit
         BrandOwnerHandoverReportsDetailsActionFailure(details, failure, false),
       ),
       success: (_) {
-        emit(
-          BrandOwnerHandoverReportsDetailsActionSuccess(details, false),
-        );
-        load(requestId: requestId);
+        emit(BrandOwnerHandoverReportsDetailsActionSuccess(details, false));
+        load(requestId: details.id);
       },
     );
   }
@@ -80,9 +83,7 @@ class BrandOwnerHandoverReportsDetailsCubit
         BrandOwnerHandoverReportsDetailsActionFailure(details, failure, true),
       ),
       success: (_) {
-        emit(
-          BrandOwnerHandoverReportsDetailsActionSuccess(details, true),
-        );
+        emit(BrandOwnerHandoverReportsDetailsActionSuccess(details, true));
         load(requestId: requestId);
       },
     );

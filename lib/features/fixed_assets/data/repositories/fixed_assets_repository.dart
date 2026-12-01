@@ -5,6 +5,7 @@ import 'package:assab/core/services/realtime_service/realtime_service.dart';
 import 'package:assab/core/utils/api_result.dart';
 import 'package:assab/core/utils/future_api_result.dart';
 import 'package:assab/core/utils/stream_api_result.dart';
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../domain/constants/fixed_assets_handover_realtime_events.dart';
@@ -39,6 +40,7 @@ import '../models/fixed_assets_transfer_details_response.dart';
 import '../models/fixed_assets_transfers_requests_response.dart';
 import '../models/fixed_assets_types_response.dart';
 import '../models/fixed_assets_zones_response.dart';
+import '../models/receive_assets_batch_result.dart';
 import '../models/receive_assets_request.dart';
 import '../models/receive_assets_respons.dart';
 
@@ -52,6 +54,15 @@ class FixedAssetsRepository with RepositoryMixin {
   FutureApiResult<FixedAssetsZonesResponse> getZonesAssets() async {
     return execute(_remoteDataSource.getZonesAssets);
   }
+
+  FutureApiResult<void> createZone(String name) =>
+      execute(() => _remoteDataSource.createZone({'name': name}));
+
+  FutureApiResult<void> renameZone(String zoneId, String name) =>
+      execute(() => _remoteDataSource.renameZone(zoneId, {'name': name}));
+
+  FutureApiResult<void> deleteZone(String zoneId) =>
+      execute(() => _remoteDataSource.deleteZone(zoneId));
 
   FutureApiResult<FixedAssetsTypesResponse> getTypesAssets() async {
     return execute(_remoteDataSource.getTypesAssets);
@@ -68,6 +79,20 @@ class FixedAssetsRepository with RepositoryMixin {
     return execute(() => _remoteDataSource.searchForAssets(request: request));
   }
 
+  FutureApiResult<FixedAssetsSearchResponse> searchAssetsByImage({
+    required String imagePath,
+  }) async {
+    return execute(() async {
+      final formData = FormData.fromMap({
+        'image': await MultipartFile.fromFile(
+          imagePath,
+          filename: imagePath.split(RegExp(r'[/\\]')).last,
+        ),
+      });
+      return _remoteDataSource.searchAssetsByImage(formData: formData);
+    });
+  }
+
   FutureApiResult<ReceiveAssetsResponse> getReceiveAssets({
     required String requestId,
   }) async {
@@ -76,13 +101,35 @@ class FixedAssetsRepository with RepositoryMixin {
     );
   }
 
-  FutureApiResult<void> receiveAssets({
+  FutureApiResult<ReceiveAssetsBatchResult> receiveAssets({
     required ReceiveAssetsRequest request,
   }) async {
+    return execute(() async {
+      try {
+        final res = await _remoteDataSource.receiveAssets(
+          requestId: request.requestId,
+          formData: request.toFormData(),
+        );
+        return ReceiveAssetsBatchResult.fromApiResponse(res);
+      } on DioException catch (e) {
+        final body = e.response?.data;
+        if (body is Map && (body['errors'] is List || body['failed'] is List)) {
+          final parsed = ReceiveAssetsBatchResult.fromApiResponse(body);
+          if (parsed.failed.isNotEmpty || parsed.received.isNotEmpty) {
+            return parsed;
+          }
+        }
+        rethrow;
+      }
+    });
+  }
+
+  FutureApiResult<dynamic> registerBranchAsset({
+    required Future<FormData> Function() buildFormData,
+  }) async {
     return execute(
-      () => _remoteDataSource.receiveAssets(
-        requestId: request.requestId,
-        formData: request.toFormData(),
+      () async => _remoteDataSource.registerBranchAsset(
+        formData: await buildFormData(),
       ),
     );
   }

@@ -1,18 +1,14 @@
 import 'package:assab/generated/l10n.dart';
-import 'package:assab/core/constants/app_assets.dart';
 import 'package:assab/core/extensions/build_context_extensions.dart';
 import 'package:assab/core/extensions/number_extensions.dart';
 import 'package:assab/core/services/navigation/navigation_service.dart';
 import 'package:assab/core/styles/app_styles.dart';
 import 'package:assab/core/widgets/app_button.dart';
 import 'package:assab/core/widgets/app_padding_widget.dart';
-import 'package:assab/core/widgets/app_svg.dart';
 import 'package:assab/core/widgets/container_custom_text_field.dart';
 import 'package:assab/core/widgets/custom_divider.dart';
 import 'package:assab/core/widgets/custom_text_field.dart';
 import 'package:assab/core/widgets/profile_image_widget.dart';
-import 'package:assab/core/widgets/saudi_riyal_svg_widget.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/custom_text_button.dart';
@@ -54,10 +50,8 @@ class _BrandOwnerFixedAssetsWrittenWarningBottomSheetState
   }
 
   void _listenToReasonChanges() {
-    _reasonController.addListener(() {
-      setState(() {
-        _enableReason = _reasonController.text.trim().isNotEmpty;
-      });
+    setState(() {
+      _enableReason = _reasonController.text.trim().isNotEmpty;
     });
   }
 
@@ -162,7 +156,7 @@ class _BrandOwnerFixedAssetsWrittenWarningBottomSheetState
                   child: AppButton(
                     text: S.current.followupApplyDecision,
                     onClick: () {
-                      widget.onWarning(_reasonController.text);
+                      widget.onWarning(_reasonController.text.trim());
                       NavigationService.I.pop();
                     },
                     background: _enableReason

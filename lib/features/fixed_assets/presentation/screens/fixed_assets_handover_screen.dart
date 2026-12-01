@@ -284,88 +284,72 @@ class FixedAssetsHandoverScreen extends StatelessWidget {
                                   horizontal: 12.r,
                                   vertical: 8.r,
                                 ),
-                                child: Row(
+                                child: Wrap(
+                                  spacing: 16.w,
+                                  runSpacing: 8.h,
                                   children: [
-                                    Flexible(
-                                      child: Row(
-                                        children: [
-                                          Flexible(
-                                            child: Text(
-                                              '${context.tr.date}: ',
-                                              style: AppStyles.s12W400.copyWith(
-                                                color:
-                                                    context.customColor.text3,
-                                              ),
-                                            ),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          '${context.tr.date}: ',
+                                          style: AppStyles.s12W400.copyWith(
+                                            color: context.customColor.text3,
                                           ),
-                                          3.horizontalSpace,
-                                          Flexible(
-                                            child: Text(
-                                              DateFormatter.formatDateMDY(
-                                                    DateTime.now(),
-                                                  ) ??
-                                                  '-',
-                                              style: AppStyles.s12W500.copyWith(
-                                                color:
-                                                    context.customColor.text1,
-                                              ),
-                                            ),
+                                        ),
+                                        3.horizontalSpace,
+                                        Text(
+                                          DateFormatter.formatDateMDY(
+                                                DateTime.now(),
+                                              ) ??
+                                              '-',
+                                          softWrap: false,
+                                          style: AppStyles.s12W500.copyWith(
+                                            color: context.customColor.text1,
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
-                                    Flexible(
-                                      child: Row(
-                                        children: [
-                                          Flexible(
-                                            child: Text(
-                                              '${context.tr.time}: ',
-                                              style: AppStyles.s12W400.copyWith(
-                                                color:
-                                                    context.customColor.text3,
-                                              ),
-                                            ),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          '${context.tr.time}: ',
+                                          style: AppStyles.s12W400.copyWith(
+                                            color: context.customColor.text3,
                                           ),
-                                          3.horizontalSpace,
-                                          Flexible(
-                                            child: Text(
-                                              DateFormatter.formatTimeHM(
-                                                    DateTime.now(),
-                                                  ) ??
-                                                  '-',
-                                              style: AppStyles.s12W500.copyWith(
-                                                color:
-                                                    context.customColor.text1,
-                                              ),
-                                            ),
+                                        ),
+                                        3.horizontalSpace,
+                                        Text(
+                                          DateFormatter.formatTimeHM(
+                                                DateTime.now(),
+                                              ) ??
+                                              '-',
+                                          softWrap: false,
+                                          style: AppStyles.s12W500.copyWith(
+                                            color: context.customColor.text1,
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
-                                    Flexible(
-                                      child: Row(
-                                        children: [
-                                          Flexible(
-                                            child: Text(
-                                              '${context.tr.type}: ',
-                                              style: AppStyles.s12W400.copyWith(
-                                                color:
-                                                    context.customColor.text3,
-                                              ),
-                                            ),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Text(
+                                          '${context.tr.type}: ',
+                                          style: AppStyles.s12W400.copyWith(
+                                            color: context.customColor.text3,
                                           ),
-                                          3.horizontalSpace,
-                                          Flexible(
-                                            child: Text(
-                                              context.tr.full,
-                                              style: AppStyles.s12W500.copyWith(
-                                                color:
-                                                    context.customColor.text1,
-                                              ),
-                                            ),
+                                        ),
+                                        3.horizontalSpace,
+                                        Text(
+                                          context.tr.full,
+                                          softWrap: false,
+                                          style: AppStyles.s12W500.copyWith(
+                                            color: context.customColor.text1,
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
