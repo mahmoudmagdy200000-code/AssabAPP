@@ -1,6 +1,7 @@
 import java.io.FileInputStream
 import java.net.URI
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.application")
@@ -46,6 +47,12 @@ fun validateUpdateManifestUrl(channel: String, value: String) {
 validateUpdateManifestUrl("Production", productionUpdateManifestUrl)
 validateUpdateManifestUrl("Staging", stagingUpdateManifestUrl)
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_11)
+    }
+}
+
 android {
     namespace = "com.erp.assab"
     buildFeatures {
@@ -58,10 +65,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
         isCoreLibraryDesugaringEnabled = true
-    }
-
-    kotlinOptions {
-        jvmTarget = "11"
     }
 
     signingConfigs {
