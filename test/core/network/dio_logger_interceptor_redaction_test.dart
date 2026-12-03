@@ -735,4 +735,112 @@ void main() {
       expect(redactedUri, contains('page=3'));
     },
   );
+
+  test(
+    'P24 AUD-01: redacts full Laravel Sanctum tokens across text logs and errors without mutating wire request',
+    () async {
+      const sanctumId = '90421';
+      const sanctumSecret = 'SynthSanctumSecretPart9876543210XyZ';
+      const fullSanctumToken = '$sanctumId|$sanctumSecret';
+      const bearerSanctum = 'Bearer $fullSanctumToken';
+
+      final logs = <String>[];
+      AppLogger.debugLogSink = (String message, {String name = ''}) {
+        logs.add('$name:$message');
+      };
+
+      final interceptor = DioLoggerInterceptor(
+        logRequestHeaders: true,
+        logResponseHeaders: true,
+        logResponseBody: true,
+      );
+
+      final requestOptions = RequestOptions(
+        path: '/api/v1/auth/me',
+        method: 'GET',
+        headers: <String, dynamic>{
+          'Authorization': bearerSanctum,
+          'Accept': 'application/json',
+        },
+        queryParameters: <String, dynamic>{'access_token': fullSanctumToken},
+        data: <String, dynamic>{'session_note': 'Active $bearerSanctum'},
+      );
+
+      interceptor.onRequest(requestOptions, _NoopRequestHandler());
+      interceptor.onError(
+        DioException(
+          requestOptions: requestOptions,
+          message: 'Auth failed for $bearerSanctum and raw $fullSanctumToken',
+          type: DioExceptionType.badResponse,
+          response: Response<dynamic>(
+            requestOptions: requestOptions,
+            statusCode: 401,
+            data: <String, dynamic>{
+              'error': 'Invalid token $fullSanctumToken',
+              'raw': bearerSanctum,
+            },
+          ),
+        ),
+        _NoopErrorHandler(),
+      );
+
+      final errorLogs = <String>[];
+      ErrorLogger.debugLogSink = (
+        String message, {
+        String name = '',
+        Object? error,
+        StackTrace? stackTrace,
+      }) {
+        errorLogs.add('$name::$message::${error ?? ''}::${stackTrace ?? ''}');
+      };
+      try {
+        final failure = ApiErrorHandler.handle(
+          Exception('Sanctum error $bearerSanctum / $fullSanctumToken'),
+          StackTrace.fromString(
+            '#0 auth (package:app/auth.dart:10) token=$fullSanctumToken',
+          ),
+        );
+        expect(failure.error.getErrorMessage, isNot(contains(sanctumSecret)));
+        expect(failure.error.getErrorMessage, isNot(contains('$sanctumId|')));
+
+        AppLogger.log('Header $bearerSanctum raw $fullSanctumToken');
+        AppLogger.logMessage('Error text $fullSanctumToken');
+      } finally {
+        ErrorLogger.debugLogSink = null;
+        AppLogger.debugLogSink = null;
+      }
+
+      final combined = <String>[
+        ...logs,
+        ...errorLogs,
+        LogRedactor.redactText('Unhandled exception: $bearerSanctum / $fullSanctumToken'),
+      ].join('\n');
+
+      expect(combined, isNot(contains(fullSanctumToken)));
+      expect(combined, isNot(contains(sanctumSecret)));
+      expect(combined, isNot(contains('$sanctumId|')));
+      expect(combined, contains('[REDACTED]'));
+
+      // Wire request data & headers must remain completely untouched.
+      expect(requestOptions.headers['Authorization'], equals(bearerSanctum));
+      expect(
+        requestOptions.queryParameters['access_token'],
+        equals(fullSanctumToken),
+      );
+      expect(
+        (requestOptions.data as Map<String, dynamic>)['session_note'],
+        equals('Active $bearerSanctum'),
+      );
+    },
+  );
+}
+
+class _NoopRequestHandler extends RequestInterceptorHandler {
+  @override
+  void next(RequestOptions requestOptions) {}
+}
+
+class _NoopErrorHandler extends ErrorInterceptorHandler {
+  @override
+  void next(DioException err) {}
 }

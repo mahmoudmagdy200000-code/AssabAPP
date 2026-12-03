@@ -13,6 +13,7 @@ class LogRedactor {
   static const String redactedEmail = '[REDACTED_EMAIL]';
   static const String redactedPhone = '[REDACTED_PHONE]';
   static const String redactedJwt = '[REDACTED_JWT]';
+  static const String redactedSanctumToken = '[REDACTED_TOKEN]';
 
   static const Set<String> _sensitiveHeaderKeys = {
     'authorization',
@@ -117,7 +118,7 @@ class LogRedactor {
   static final RegExp _tokenSplitRe = RegExp(r'[-_\s.]+');
 
   static final RegExp _bearerRe = RegExp(
-    r'\b(Bearer|Basic)\s+[A-Za-z0-9\-._~+/]+=*',
+    r'\b(Bearer|Basic)\s+[A-Za-z0-9\-._~+/|]+=*',
     caseSensitive: false,
   );
 
@@ -128,6 +129,10 @@ class LogRedactor {
 
   static final RegExp _jwtRe = RegExp(
     r'\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b',
+  );
+
+  static final RegExp _sanctumTokenRe = RegExp(
+    r'(?<![A-Za-z0-9_|])\d+\|[A-Za-z0-9\-._~+/]{8,}=*(?![A-Za-z0-9_|])',
   );
 
   static final RegExp _emailRe = RegExp(
@@ -392,6 +397,7 @@ class LogRedactor {
       (m) => '"${m[1]}": "$redactedValue"',
     );
     out = out.replaceAll(_jwtRe, redactedJwt);
+    out = out.replaceAll(_sanctumTokenRe, redactedSanctumToken);
     out = out.replaceAll(_emailRe, redactedEmail);
     out = out.replaceAll(_phoneRe, redactedPhone);
     out = out.replaceAllMapped(
