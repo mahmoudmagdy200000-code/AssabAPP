@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:assab/core/network/api_endpoints.dart';
 import 'package:assab/core/services/token_storage_service.dart';
 import 'package:assab/core/utils/app_logger.dart';
+import 'package:assab/core/utils/log_redactor.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:injectable/injectable.dart';
@@ -62,12 +63,12 @@ class _ChannelEntry<T> {
       _controller.add(event);
 
       AppLogger.log(
-        'Event dispatched — event: $eventName, data: $event',
+        'Event dispatched — event: $eventName, data: ${LogRedactor.redactForLog(json)}',
         tag: _kTag,
       );
     } catch (e, stack) {
       AppLogger.log(
-        'Dispatch error for event "$eventName" — forwarding as stream error: $e',
+        'Dispatch error for event "$eventName" — forwarding as stream error: ${LogRedactor.sanitizeErrorObject(e)}',
         tag: _kTag,
       );
       _controller.addError(e, stack);
@@ -291,7 +292,8 @@ class PusherRealtimeService implements RealtimeService {
 
       if (body == null || body['auth'] == null) {
         AppLogger.log(
-          'Authorization response missing "auth" field for "$channelName". Response: $body',
+          'Authorization response missing "auth" field for "$channelName". '
+          'Response: ${LogRedactor.redactForLog(body)}',
           tag: _kTag,
         );
         return null;
@@ -302,7 +304,7 @@ class PusherRealtimeService implements RealtimeService {
     } on DioException catch (e) {
       AppLogger.log(
         'Authorization request failed for "$channelName" '
-        '— status: ${e.response?.statusCode}, message: ${e.message}',
+        '— status: ${e.response?.statusCode}, message: ${LogRedactor.redactText(e.message ?? '')}',
         tag: _kTag,
       );
       return null;
@@ -368,9 +370,9 @@ class PusherRealtimeService implements RealtimeService {
     final eventName = event.eventName;
 
     try {
-      final formatted = event.data is String
-          ? const JsonEncoder.withIndent('  ').convert(jsonDecode(raw))
-          : const JsonEncoder.withIndent('  ').convert(raw);
+      final decoded = event.data is String ? jsonDecode(raw) : raw;
+      final formatted = const JsonEncoder.withIndent('  ')
+          .convert(LogRedactor.redactDynamic(decoded));
 
       AppLogger.log(
         'Event received — channel: $channel, event: $eventName, raw: $formatted',
@@ -378,7 +380,7 @@ class PusherRealtimeService implements RealtimeService {
       );
     } catch (e) {
       AppLogger.log(
-        'Event received (unformatted) — channel: $channel, event: $eventName, raw: $raw',
+        'Event received (unformatted) — channel: $channel, event: $eventName, raw: ${LogRedactor.redactForLog(raw)}',
         tag: _kTag,
       );
     }
@@ -432,21 +434,23 @@ class PusherRealtimeService implements RealtimeService {
 
   void _onConnectionError(String? message, int? code, dynamic exception) {
     AppLogger.log(
-      'Connection error — message: $message, code: $code, exception: $exception',
+      'Connection error — message: ${LogRedactor.redactText(message ?? '')}, '
+      'code: $code, exception: ${LogRedactor.redactForLog(exception)}',
       tag: _kTag,
     );
   }
 
   void _onSubscriptionSucceeded(String channelName, dynamic data) {
     AppLogger.log(
-      'Subscription succeeded — channel: $channelName, data: $data',
+      'Subscription succeeded — channel: $channelName, data: ${LogRedactor.redactForLog(data)}',
       tag: _kTag,
     );
   }
 
   void _onSubscriptionError(String? message, dynamic error) {
     AppLogger.log(
-      'Subscription error — message: $message, error: $error',
+      'Subscription error — message: ${LogRedactor.redactText(message ?? '')}, '
+      'error: ${LogRedactor.redactForLog(error)}',
       tag: _kTag,
     );
   }
@@ -460,7 +464,7 @@ class PusherRealtimeService implements RealtimeService {
 
   void _onDecryptionFailure(String? event, String? reason) {
     AppLogger.log(
-      'Decryption failure — event: $event, reason: $reason',
+      'Decryption failure — event: $event, reason: ${LogRedactor.redactText(reason ?? '')}',
       tag: _kTag,
     );
   }
@@ -468,9 +472,10 @@ class PusherRealtimeService implements RealtimeService {
   /// Fires for every event on every channel before per-channel routing.
   void _onGlobalEvent(PusherEvent event) {
     try {
-      final formatted = event.data is String
-          ? const JsonEncoder.withIndent('  ').convert(jsonDecode(event.data))
-          : const JsonEncoder.withIndent('  ').convert(event.data);
+      final decoded =
+          event.data is String ? jsonDecode(event.data) : event.data;
+      final formatted = const JsonEncoder.withIndent('  ')
+          .convert(LogRedactor.redactDynamic(decoded));
 
       AppLogger.log(
         'Global event — channel: ${event.channelName}, event: ${event.eventName}, data:\n$formatted',
@@ -478,7 +483,7 @@ class PusherRealtimeService implements RealtimeService {
       );
     } catch (e) {
       AppLogger.log(
-        'Global event (unformatted) — channel: ${event.channelName}, event: ${event.eventName}, data: ${event.data}',
+        'Global event (unformatted) — channel: ${event.channelName}, event: ${event.eventName}, data: ${LogRedactor.redactForLog(event.data)}',
         tag: _kTag,
       );
     }
@@ -505,7 +510,11 @@ class PusherRealtimeService implements RealtimeService {
   }
 
   void _logError(String context, Object error, StackTrace stack) {
-    AppLogger.log('$context — error: $error, stack: $stack', tag: _kTag);
+    AppLogger.log(
+      '$context — error: ${LogRedactor.sanitizeErrorObject(error)}, '
+      'stack: ${LogRedactor.redactText(stack.toString())}',
+      tag: _kTag,
+    );
   }
 }
 
