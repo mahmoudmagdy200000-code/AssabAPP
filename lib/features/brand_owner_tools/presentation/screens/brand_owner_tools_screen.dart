@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/app_assets.dart';
 import '../../../../core/styles/app_colors.dart';
 import '../../../cashier_home/presentation/widgets/cashier_grid_view_item.dart';
+import '../../../receive_goods/presentation/screens/direct_purchase_decisions_screen.dart';
 
 class BrandOwnerToolsScreen extends StatelessWidget {
   const BrandOwnerToolsScreen({super.key});
@@ -54,6 +55,18 @@ class BrandOwnerToolsScreen extends StatelessWidget {
                       spacing: 12.h,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        OutlinedButton.icon(
+                          icon: const Icon(Icons.fact_check_outlined),
+                          label: Text(
+                            DirectPurchaseDecisionsScreen.label(context),
+                          ),
+                          onPressed: () => Navigator.of(context).push<void>(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  const DirectPurchaseDecisionsScreen(),
+                            ),
+                          ),
+                        ),
                         Text(
                           '${context.tr.quickActions} 6',
                           style: AppStyles.s14W500.copyWith(
