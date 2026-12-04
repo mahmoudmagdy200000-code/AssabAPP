@@ -1,11 +1,20 @@
 import 'dart:developer' as developer;
 
+import 'package:assab/core/utils/log_redactor.dart';
 import 'package:flutter/foundation.dart';
 
 import 'api_failure.dart';
 
 class ErrorLogger {
   const ErrorLogger._();
+
+  @visibleForTesting
+  static void Function(
+    String message, {
+    String name,
+    Object? error,
+    StackTrace? stackTrace,
+  })? debugLogSink;
 
   static const int _boxWidth = 80;
 
@@ -46,10 +55,14 @@ class ErrorLogger {
       return;
     }
 
+    final safeTag = LogRedactor.redactText(tag);
+    final safeMessage = _formatSafeFailureMessage(failure);
+    final safeError = LogRedactor.sanitizeErrorObject(error);
+
     final colour = _failureColour(failure);
     final sLine = _separatorLine * _boxWidth;
     final hLine = _horizontal * _boxWidth;
-    final label = ' [${tag.toUpperCase()}] ';
+    final label = ' [${safeTag.toUpperCase()}] ';
     final labelFill = _horizontal * (_boxWidth - 2 - label.length);
 
     final buf = StringBuffer();
@@ -64,13 +77,13 @@ class ErrorLogger {
       '$colour$_vertical$_reset  '
       '$_bold$colour${failure.runtimeType}$_reset'
       '$_grey  ·  $_reset'
-      '$_white${failure.error.getErrorMessage}$_reset',
+      '$_white$safeMessage$_reset',
     );
     buf.writeln('$colour$_separator$sLine$_reset');
 
     // Metadata rows
     _writeRow(buf, colour, 'Status   ', '$_yellow${failure.statusCode}$_reset');
-    _writeRow(buf, colour, 'Tag      ', '$_cyan$tag$_reset');
+    _writeRow(buf, colour, 'Tag      ', '$_cyan$safeTag$_reset');
     _writeRow(
       buf,
       colour,
@@ -86,6 +99,7 @@ class ErrorLogger {
         : '$_green[Exception]$_reset';
     _writeRow(buf, colour, 'Kind     ', exKind);
     _writeRow(buf, colour, 'Type     ', '$_white${error.runtimeType}$_reset');
+    _writeRow(buf, colour, 'Detail   ', '$_white$safeError$_reset');
 
     // Stack trace
     buf.writeln('$colour$_separator$sLine$_reset');
@@ -100,22 +114,47 @@ class ErrorLogger {
     } else {
       for (var i = 0; i < frames.length; i++) {
         final index = '$_dim#${i.toString().padRight(3)}$_reset';
-        buf.writeln('$colour$_vertical$_reset    $index ${frames[i]}');
+        final safeFrame = LogRedactor.redactText(frames[i]);
+        buf.writeln('$colour$_vertical$_reset    $index $safeFrame');
       }
     }
 
     // Bottom border
     buf.write('$colour$_bottomLeft$hLine$_reset');
 
+    final sanitizedStack = StackTrace.fromString(
+      LogRedactor.redactText(failure.stackTrace.toString()),
+    );
+
     _print(
       buf.toString(),
-      name: tag,
-      error: error,
-      stackTrace: failure.stackTrace,
+      name: safeTag,
+      error: safeError,
+      stackTrace: sanitizedStack,
     );
   }
 
   // Private helpers
+
+  static String _formatSafeFailureMessage(ApiFailure failure) {
+    final errors = failure.error.errors;
+    if (errors != null && errors.isNotEmpty) {
+      final redactedErrors = LogRedactor.redactDynamic(errors);
+      if (redactedErrors is Map) {
+        final parts = redactedErrors.entries
+            .map((entry) {
+              final val = entry.value;
+              if (val is List) {
+                return '${entry.key}: ${val.join(', ')}';
+              }
+              return '${entry.key}: $val';
+            })
+            .join('\n');
+        return LogRedactor.redactText(parts);
+      }
+    }
+    return LogRedactor.redactText(failure.error.getErrorMessage);
+  }
 
   /// Writes a labelled data row:
   /// `║  Label     value`
@@ -198,7 +237,24 @@ class ErrorLogger {
     Object? error,
     StackTrace? stackTrace,
   }) {
-    final rawLines = message.split('\n');
+    final safeError = error == null
+        ? null
+        : LogRedactor.sanitizeErrorObject(error);
+    final safeStack = stackTrace == null
+        ? null
+        : StackTrace.fromString(LogRedactor.redactText(stackTrace.toString()));
+
+    if (debugLogSink != null) {
+      debugLogSink!(
+        LogRedactor.redactText(message),
+        name: LogRedactor.redactText(name),
+        error: safeError,
+        stackTrace: safeStack,
+      );
+      return;
+    }
+
+    final rawLines = LogRedactor.redactText(message).split('\n');
     final chunk = StringBuffer();
 
     for (final line in rawLines) {
@@ -213,8 +269,8 @@ class ErrorLogger {
       developer.log(
         chunk.toString(),
         name: name,
-        error: error,
-        stackTrace: stackTrace,
+        error: safeError,
+        stackTrace: safeStack,
       );
     }
   }

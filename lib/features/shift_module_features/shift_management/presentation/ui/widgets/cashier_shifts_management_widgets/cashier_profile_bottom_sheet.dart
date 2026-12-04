@@ -633,13 +633,11 @@ bool _validateSaveButton(BuildContext context, CashierInfoCubit cubit) {
   final nameIsValid = validationCubit.fieldIsValid('cashierName');
   final emailIsValid = validationCubit.fieldIsValid('email');
 
-  print('loool $nameIsValid $emailIsValid');
   if (nameIsValid && emailIsValid) {
     final email = validationCubit.getFieldValue('email');
     final name = validationCubit.getFieldValue('cashierName');
     final branch = validationCubit.getFieldValue('storeBranch');
     final shift = validationCubit.getFieldValue('selectedShift');
-    print('loool $email $name $branch $shift');
     return cubit.hasChanges(
       email: email,
       name: name,

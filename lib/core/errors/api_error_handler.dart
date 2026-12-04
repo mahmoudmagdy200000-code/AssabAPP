@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:assab/core/utils/log_redactor.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
@@ -74,7 +75,8 @@ class ApiErrorHandler {
       case TypeError e:
         failure = UnknownFailure(
           error: LocalErrorModel(
-            message: '${_msg(ErrorMessageKey.invalidFormat)}: ${e.toString()}',
+            message:
+                '${_msg(ErrorMessageKey.invalidFormat)}: ${LogRedactor.redactText(e.toString())}',
           ),
           icon: CupertinoIcons.text_bubble,
           statusCode: LocalStatusCode.formatException,
@@ -83,7 +85,8 @@ class ApiErrorHandler {
       case Exception e:
         failure = UnknownFailure(
           error: LocalErrorModel(
-            message: '${_msg(ErrorMessageKey.unexpected)}: ${e.toString()}',
+            message:
+                '${_msg(ErrorMessageKey.unexpected)}: ${LogRedactor.redactText(e.toString())}',
           ),
           icon: CupertinoIcons.exclamationmark_triangle,
           statusCode: LocalStatusCode.unknown,

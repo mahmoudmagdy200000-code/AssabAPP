@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer' as developer;
 
+import 'package:assab/core/utils/log_redactor.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -124,7 +125,7 @@ class DioLoggerInterceptor extends Interceptor {
       '${_c(_cyan)}$_vertical${_c(_reset)}  '
       '${_c(_bold)}${_c(_methodColour(method))}$method${_c(_reset)}'
       '${_c(_grey)}  →  ${_c(_reset)}'
-      '${_c(_white)}${options.uri}${_c(_reset)}'
+      '${_c(_white)}${LogRedactor.redactUri(options.uri)}${_c(_reset)}'
       '${_c(_grey)}  [${_timestamp()}]${_c(_reset)}',
     );
     buf.writeln('${_c(_cyan)}$_separator$sLine${_c(_reset)}');
@@ -133,18 +134,25 @@ class DioLoggerInterceptor extends Interceptor {
       buf,
       _cyan,
       'Base URL',
-      '${_c(_dim)}${options.baseUrl}${_c(_reset)}',
+      '${_c(_dim)}${LogRedactor.redactUrlString(options.baseUrl)}${_c(_reset)}',
     );
     _writeRow(
       buf,
       _cyan,
       'Path    ',
-      '${_c(_dim)}${options.path}${_c(_reset)}',
+      '${_c(_dim)}${LogRedactor.redactUrlString(options.path)}${_c(_reset)}',
     );
 
     if (options.queryParameters.isNotEmpty) {
       _writeSectionHeader(buf, _cyan, sLine, 'Query Params');
-      options.queryParameters.forEach((k, v) => _writeKV(buf, _cyan, k, '$v'));
+      options.queryParameters.forEach(
+        (k, v) => _writeKV(
+          buf,
+          _cyan,
+          k,
+          LogRedactor.redactQueryParamValue(k, v),
+        ),
+      );
     }
 
     if (logRequestHeaders && options.headers.isNotEmpty) {
@@ -176,7 +184,7 @@ class DioLoggerInterceptor extends Interceptor {
       '${_c(_statusColour(status))}${_c(_bold)}$status ${_statusText(status)}${_c(_reset)}'
       '${_c(_grey)}  ←  ${_c(_reset)}'
       '${_c(_bold)}${_c(_methodColour(method))}$method${_c(_reset)}'
-      '${_c(_grey)}  ${response.requestOptions.uri}  [${_timestamp()}]${_c(_reset)}',
+      '${_c(_grey)}  ${LogRedactor.redactUri(response.requestOptions.uri)}  [${_timestamp()}]${_c(_reset)}',
     );
     buf.writeln('${_c(_green)}$_separator$sLine${_c(_reset)}');
 
@@ -196,7 +204,12 @@ class DioLoggerInterceptor extends Interceptor {
     if (logResponseHeaders && response.headers.map.isNotEmpty) {
       _writeSectionHeader(buf, _green, sLine, 'Response Headers');
       response.headers.map.forEach((k, values) {
-        _writeKV(buf, _green, k, values.join(', '));
+        _writeKV(
+          buf,
+          _green,
+          k,
+          _redactSensitiveHeader(k, values.join(', ')),
+        );
       });
     }
 
@@ -234,7 +247,7 @@ class DioLoggerInterceptor extends Interceptor {
       buf,
       _red,
       'URL     ',
-      '${_c(_white)}${err.requestOptions.uri}${_c(_reset)}',
+      '${_c(_white)}${LogRedactor.redactUri(err.requestOptions.uri)}${_c(_reset)}',
     );
     _writeRow(
       buf,
@@ -260,7 +273,7 @@ class DioLoggerInterceptor extends Interceptor {
     if (err.message != null) {
       _writeSectionHeader(buf, _red, sLine, 'Message');
       buf.writeln(
-        '${_c(_red)}$_vertical${_c(_reset)}    ${_c(_red)}${err.message}${_c(_reset)}',
+        '${_c(_red)}$_vertical${_c(_reset)}    ${_c(_red)}${LogRedactor.redactText(err.message!)}${_c(_reset)}',
       );
     }
 
@@ -397,14 +410,18 @@ class DioLoggerInterceptor extends Interceptor {
       if (data.fields.isNotEmpty) {
         buf.write('\n  Fields:');
         for (final e in data.fields) {
-          buf.write('\n    ${e.key}: ${e.value}');
+          final safeValue = LogRedactor.redactFormFieldValue(e.key, e.value);
+          buf.write('\n    ${e.key}: $safeValue');
         }
       }
       if (data.files.isNotEmpty) {
         buf.write('\n  Files:');
         for (final e in data.files) {
+          final safeName = e.value.filename == null
+              ? '<unnamed>'
+              : LogRedactor.redactText(e.value.filename!);
           buf.write(
-            '\n    ${e.key}: [file] ${e.value.filename ?? '<unnamed>'} '
+            '\n    ${e.key}: [file] $safeName '
             '(${e.value.contentType ?? 'unknown'})',
           );
         }
@@ -412,12 +429,26 @@ class DioLoggerInterceptor extends Interceptor {
       return buf.toString();
     }
 
-    try {
-      final normalized = data is String ? jsonDecode(data) : data;
-      return const JsonEncoder.withIndent('  ').convert(normalized);
-    } catch (_) {
-      return data.toString();
+    if (data is String) {
+      try {
+        final decoded = jsonDecode(data);
+        final redacted = LogRedactor.redactDynamic(decoded);
+        return const JsonEncoder.withIndent('  ').convert(redacted);
+      } catch (_) {
+        return LogRedactor.redactText(data);
+      }
     }
+
+    if (data is Map || data is List) {
+      try {
+        final redacted = LogRedactor.redactDynamic(data);
+        return const JsonEncoder.withIndent('  ').convert(redacted);
+      } catch (_) {
+        return LogRedactor.redactText(data.toString());
+      }
+    }
+
+    return LogRedactor.redactText(data.toString());
   }
 
   String _methodColour(String method) => switch (method) {
@@ -464,6 +495,6 @@ class DioLoggerInterceptor extends Interceptor {
   };
 
   String _redactSensitiveHeader(String key, String value) {
-    return value;
+    return LogRedactor.redactHeaderValue(key, value);
   }
 }
