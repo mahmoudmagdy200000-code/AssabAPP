@@ -12,6 +12,7 @@ import '../../../../core/constants/app_assets.dart';
 import '../../../../core/styles/app_styles.dart';
 import '../cubit/get_receiving_orders/get_receiving_orders_cubit.dart';
 import '../cubit/get_receiving_orders/get_receiving_orders_state.dart';
+import '../screens/direct_purchase_decisions_screen.dart';
 
 class ReceiveGoodsAppBar extends StatelessWidget {
   const ReceiveGoodsAppBar({super.key});
@@ -61,7 +62,15 @@ class ReceiveGoodsAppBar extends StatelessWidget {
               ],
             ),
           ),
-          10.verticalSpace,
+          IconButton(
+            tooltip: DirectPurchaseDecisionsScreen.label(context),
+            icon: const Icon(Icons.fact_check_outlined),
+            onPressed: () => Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => const DirectPurchaseDecisionsScreen(),
+              ),
+            ),
+          ),
           AppSvgButton(
             assetName: AppAssets.more,
             onTap: () {
