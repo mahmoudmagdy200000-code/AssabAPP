@@ -15,13 +15,16 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest -q test_runner.py
         working-directory: tool/device_acceptance
-      - name: Confirm unconnected flows await a device
+      - name: Confirm unconnected flows await a device and aggregate cleanly
         run: |
+          mkdir -p out_ci
           status=0
-          python3 tool/device_acceptance/run.py --flow daily-inventory --marker isolated-fixture --output android-awaiting.json || status=$?
+          python3 tool/device_acceptance/run.py --flow daily-inventory --marker isolated-fixture --output out_ci/android-awaiting.json || status=$?
           test "$status" -eq 2
-          python3 -c 'import json; x=json.load(open("android-awaiting.json")); assert len(x["results"]) == 10; assert all(r["status"] == "AWAITING_DEVICE" for r in x["results"])'
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          python3 -c 'import json; x=json.load(open("out_ci/android-awaiting.json")); assert len(x["results"]) == 23; assert all(r["status"] == "AWAITING_DEVICE" for r in x["results"])'
+          python3 tool/device_acceptance/aggregate.py --input-dir out_ci --output out_ci/campaign_summary.json
+          python3 -c 'import json; s=json.load(open("out_ci/campaign_summary.json")); assert len(s["scenarios"]) == 23'
+      - uses: actions/upload-artifact@ea165f8d65b6e75838078e36cf38b85af677262
         with:
           name: android-awaiting-device
-          path: android-awaiting.json
+          path: out_ci/
