@@ -66,6 +66,8 @@ void main() {
           findsOneWidget,
         );
 
+        // Viewing a variance must never acknowledge it.
+        expect(requests.where((r) => r.method == 'POST'), isEmpty);
         if (role == 'branch-manager') {
           expect(
             find.text('Waiting for the assigned approver.'),
@@ -73,6 +75,16 @@ void main() {
           );
           expect(find.text('Approve'), findsNothing);
         } else {
+          await tester.tap(find.text('Approve'));
+          await tester.pumpAndSettle();
+          final confirm = find.widgetWithText(FilledButton, 'Confirm');
+          expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+          await tester.enterText(find.byType(TextField), '   ');
+          await tester.pump();
+          expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+          await tester.tap(find.text(S.current.back));
+          await tester.pumpAndSettle();
+          expect(requests.where((r) => r.method == 'POST'), isEmpty);
           await tester.tap(find.text('Approve'));
           await tester.pumpAndSettle();
           await tester.enterText(
