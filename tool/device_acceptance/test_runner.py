@@ -37,6 +37,17 @@ class DeviceRunnerTests(unittest.TestCase):
         self.assertIsNone(run.control(xml(["Approve"], "other.package"), {"Approve"}))
         self.assertIsNone(run.control(xml(["Approve", "Approve"]), {"Approve"}))
 
+    def test_workflow_observation_only_reads_the_device(self):
+        adb = Mock(return_value=xml(["Daily Inventory", "UAT-COUNT-1"]))
+        run.observe_workflow(adb, "Daily Inventory", "UAT-COUNT-1")
+        adb.assert_called_once_with("exec-out", "uiautomator", "dump", "/dev/tty")
+
+    def test_workflow_observation_blocks_marker_from_another_app(self):
+        adb = Mock(return_value=xml(["Daily Inventory", "UAT-COUNT-1"], "other.package"))
+        with patch.object(run.time, "monotonic", side_effect=[0, 1, 22]), \
+             patch.object(run.time, "sleep"), self.assertRaises(run.Blocked):
+            run.observe_workflow(adb, "Daily Inventory", "UAT-COUNT-1")
+
     def test_wrong_build_blocks_selected_case(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "evidence.json"

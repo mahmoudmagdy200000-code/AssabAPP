@@ -1,0 +1,27 @@
+name: Android acceptance runner
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/device-acceptance.yml'
+      - 'tool/device_acceptance/**'
+permissions:
+  contents: read
+jobs:
+  runner:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -q test_runner.py
+        working-directory: tool/device_acceptance
+      - name: Confirm unconnected flows await a device
+        run: |
+          status=0
+          python3 tool/device_acceptance/run.py --flow daily-inventory --marker isolated-fixture --output android-awaiting.json || status=$?
+          test "$status" -eq 2
+          python3 -c 'import json; x=json.load(open("android-awaiting.json")); assert len(x["results"]) == 10; assert all(r["status"] == "AWAITING_DEVICE" for r in x["results"])'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: android-awaiting-device
+          path: android-awaiting.json
