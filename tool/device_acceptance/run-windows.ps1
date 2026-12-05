@@ -1,7 +1,7 @@
 param(
   [Parameter(Mandatory=$true)][string]$Output,
   [string]$Serial,
-  [ValidateSet('login','branch-manager','brand-owner','handoff-list','purchase-entry','daily-inventory','waste-entry','asset-receipt')]
+  [ValidateSet('login','branch-manager','brand-owner','handoff-list','purchase-entry','purchase-entry-ar','daily-inventory','waste-entry','asset-receipt')]
   [string]$Flow = 'login',
   [string]$Receipt,
   [string]$Item,

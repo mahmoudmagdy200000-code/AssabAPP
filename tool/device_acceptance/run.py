@@ -25,6 +25,7 @@ CASES = {"NATIVE-BUILD-41": "T13.release", "NATIVE-LOGIN-METHOD": "T13.auth-navi
 OBSERVATIONS = {
     "handoff-list": ("NATIVE-HANDOFF-LIST", "AC-14/15", "Cash Handovers"),
     "purchase-entry": ("NATIVE-PURCHASE-ENTRY", "PUR-E2E-01/02", "New Purchase Order"),
+    "purchase-entry-ar": ("NATIVE-PUR-E2E-20-AR", "PUR-E2E-20", "أمر شراء جديد"),
     "daily-inventory": ("NATIVE-DAILY-INVENTORY", "INV-04", "Daily Inventory"),
     "waste-entry": ("NATIVE-WASTE-ENTRY", "WST-01", "Waste & Damage Registration"),
     "asset-receipt": ("NATIVE-ASSET-RECEIPT", "FIX-01", "Receive Assets"),

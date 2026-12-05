@@ -67,3 +67,10 @@ In PowerShell, list physical devices with `adb devices -l`. Open the target scre
 ```
 
 The same command supports `handoff-list`, `purchase-entry`, `waste-entry` and `asset-receipt`, using a fresh output path and each flow's visible fixture label. The report proves the signed build and that the title and marker appeared together. These observations cover screen access only. Complete workflow proof requires externally linked actor/operation evidence for cash presentation, rejection/return/recount and final close; direct and procurement ordering/receiving; daily count submission, corrections and monthly close; waste liability; sender/receiver transfer with both balances; and asset receipt, transfer, loss and responsibility. Use the authorized application workflows and capture each result against the same release and fixture.
+
+For the PUR-E2E-20 language slice, capture `purchase-entry` with the English
+purchase screen visible, then `purchase-entry-ar` using the Arabic screen and
+the same synthetic item marker. Use separate output files. This is a read-only
+accessibility observation. Touch, quantity/discount entry, navigation and
+recovery from device network loss still require device execution and evidence
+from the corresponding operation.
