@@ -57,3 +57,13 @@ Source paths below are under lib/features. The role and fixture must be document
 | PUR-02/03/04 | Branch manager, supplier, procurement | purchase/presentation/screens/purchase_screen.dart, receive_goods/presentation/screens/receive_goods_screen.dart, supplier_returns/presentation/screens/supplier_item_return_details_screen.dart | Supplier handoff, quantity/price, signed credit, Excel |
 | PUR-E2E-12-D | Branch manager, brand owner | receive_goods/presentation/screens/direct_purchase_decisions_screen.dart | Above-limit native controls prepared. Authorized financial execution, multi-receipt and backend role rejection pending |
 | FIX-01 | Branch manager, asset custodian, owner | fixed_assets/presentation/screens/fixed_assets_initial_audit_screen.dart, fixed_assets_active_handover_session_screen.dart, fixed_assets_pending_receipts_screen.dart | Signoffs, physical receipt, stock/history and isolation |
+
+## Workflow screen evidence on Windows
+
+In PowerShell, list physical devices with `adb devices -l`. Open the target screen with the designated synthetic account and use English plus a unique label already visible for that fixture. Run one flow at a time:
+
+```powershell
+.\tool\device_acceptance\run-windows.ps1 -Serial $serial -Flow daily-inventory -Marker $fixtureCount -Output evidence\daily-inventory.json
+```
+
+The same command supports `handoff-list`, `purchase-entry`, `waste-entry` and `asset-receipt`, using a fresh output path and each flow's visible fixture label. The report proves the signed build and that the title and marker appeared together. These observations cover screen access only. Complete workflow proof requires externally linked actor/operation evidence for cash presentation, rejection/return/recount and final close; direct and procurement ordering/receiving; daily count submission, corrections and monthly close; waste liability; sender/receiver transfer with both balances; and asset receipt, transfer, loss and responsibility. Use the authorized application workflows and capture each result against the same release and fixture.

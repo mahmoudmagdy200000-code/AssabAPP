@@ -21,6 +21,15 @@ LABELS = {
 }
 CASES = {"NATIVE-BUILD-41": "T13.release", "NATIVE-LOGIN-METHOD": "T13.auth-navigation"}
 
+# Screen observations are partial evidence. They never submit a business operation.
+OBSERVATIONS = {
+    "handoff-list": ("NATIVE-HANDOFF-LIST", "AC-14/15", "Cash Handovers"),
+    "purchase-entry": ("NATIVE-PURCHASE-ENTRY", "PUR-E2E-01/02", "New Purchase Order"),
+    "daily-inventory": ("NATIVE-DAILY-INVENTORY", "INV-04", "Daily Inventory"),
+    "waste-entry": ("NATIVE-WASTE-ENTRY", "WST-01", "Waste & Damage Registration"),
+    "asset-receipt": ("NATIVE-ASSET-RECEIPT", "FIX-01", "Receive Assets"),
+}
+
 
 class Blocked(Exception):
     pass
@@ -143,22 +152,39 @@ def purchase_review(adb, receipt, item, role):
         raise AssertionError("Above-limit owner controls incorrect")
 
 
+def observe_workflow(adb, title, marker):
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        xml = adb("exec-out", "uiautomator", "dump", "/dev/tty")
+        if points_for(xml, {title}) and points_for(xml, {marker}):
+            return
+        time.sleep(0.25)
+    raise Blocked("Expected English workflow title and synthetic fixture marker are not both visible")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--serial", help="Physical Android serial from adb devices")
-    parser.add_argument("--flow", choices=["login", "branch-manager", "brand-owner"], default="login")
+    parser.add_argument("--flow", choices=["login", "branch-manager", "brand-owner", *OBSERVATIONS], default="login")
     parser.add_argument("--receipt", help="Visible synthetic receipt number for purchase review")
     parser.add_argument("--item", help="Synthetic line name from SETUP-00")
+    parser.add_argument("--marker", help="Visible synthetic fixture label for a workflow observation")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.flow != "login" and not (args.receipt and args.item):
+    if args.flow in {"branch-manager", "brand-owner"} and not (args.receipt and args.item):
         parser.error("purchase review requires --receipt and --item")
     purchase_ids = {
         "branch-manager": "NATIVE-PUR-12-D-ABOVE-BRANCH",
         "brand-owner": "NATIVE-PUR-12-D-ABOVE-OWNER",
     }
-    selected = "NATIVE-LOGIN-METHOD" if args.flow == "login" else purchase_ids[args.flow]
+    if args.flow in OBSERVATIONS:
+        if not args.marker or args.marker == OBSERVATIONS[args.flow][2]:
+            parser.error("workflow observation requires a distinct --marker")
+        selected = OBSERVATIONS[args.flow][0]
+    else:
+        selected = "NATIVE-LOGIN-METHOD" if args.flow == "login" else purchase_ids[args.flow]
     cases = {**CASES, **{case: "DEC-01/PUR-E2E-12-D" for case in purchase_ids.values()}}
+    cases.update({case: rule for case, rule, _ in OBSERVATIONS.values()})
     results = [
         {"scenarioId": case, "rule": rule, "status": "AWAITING_DEVICE"}
         for case, rule in cases.items()
@@ -184,6 +210,8 @@ def main():
                 active = target
                 if args.flow == "login":
                     switch_methods(adb)
+                elif args.flow in OBSERVATIONS:
+                    observe_workflow(adb, OBSERVATIONS[args.flow][2], args.marker)
                 else:
                     purchase_review(adb, args.receipt, args.item, args.flow)
                 results[active]["status"] = "PASS"
