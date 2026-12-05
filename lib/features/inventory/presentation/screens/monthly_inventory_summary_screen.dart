@@ -66,6 +66,18 @@ class MonthlyInventorySummaryScreen extends StatelessWidget {
                     );
                   } else if (state is GetMonthlyDetailsSuccess) {
                     final data = state.response.data;
+                    final totalInventoryValue =
+                        data.products.isEmpty ||
+                            data.products.any(
+                              (product) => product.quantityInventory == null,
+                            )
+                        ? null
+                        : data.products.fold<double>(
+                            0,
+                            (total, product) =>
+                                total +
+                                product.unitPrice * product.quantityInventory!,
+                          );
 
                     return Column(
                       children: [
@@ -360,7 +372,10 @@ class MonthlyInventorySummaryScreen extends StatelessWidget {
                                                   label:
                                                       '${context.tr.quantity}:',
                                                   value: Text(
-                                                    '${product.quantityInventory} ${product.unit}',
+                                                    product.quantityInventory ==
+                                                            null
+                                                        ? context.tr.unavailable
+                                                        : '${product.quantityInventory} ${product.unit}',
                                                     style: AppStyles.s13W500
                                                         .copyWith(
                                                           color: context
@@ -400,14 +415,11 @@ class MonthlyInventorySummaryScreen extends StatelessWidget {
                                               children: [
                                                 const SaudiRiyalSvgWidget(),
                                                 Text(
-                                                  data.products
-                                                      .map(
-                                                        (e) =>
-                                                            e.unitPrice *
-                                                            e.quantityInventory,
-                                                      )
-                                                      .reduce((a, b) => a + b)
-                                                      .toStringAsFixed(2),
+                                                  totalInventoryValue
+                                                          ?.toStringAsFixed(
+                                                            2,
+                                                          ) ??
+                                                      context.tr.unavailable,
                                                   style: AppStyles.s20W600
                                                       .copyWith(
                                                         color: context

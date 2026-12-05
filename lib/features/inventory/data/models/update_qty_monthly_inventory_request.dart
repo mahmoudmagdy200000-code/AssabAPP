@@ -1,5 +1,5 @@
 class UpdateQtyMonthlyInventoryRequest {
-  final int quantity;
+  final double quantity;
 
   UpdateQtyMonthlyInventoryRequest({required this.quantity});
 

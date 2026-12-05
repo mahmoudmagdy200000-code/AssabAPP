@@ -292,7 +292,12 @@ class _MonthlyInventoryStartScreenState
                                                         12.horizontalSpace,
                                                         Flexible(
                                                           child: Text(
-                                                            '${product.quantityInventory} ${product.unit}',
+                                                            product.quantityInventory ==
+                                                                    null
+                                                                ? context
+                                                                      .tr
+                                                                      .unavailable
+                                                                : '${product.quantityInventory} ${product.unit}',
                                                             style: AppStyles
                                                                 .s13W600
                                                                 .copyWith(

@@ -182,7 +182,7 @@ class MonthlyInventoryDetailsProduct {
   final String itemName;
   final String? itemLogo;
   final String unit;
-  final double quantityInventory;
+  final double? quantityInventory;
   final double unitPrice;
   final String category;
   final String subcategory;
@@ -222,7 +222,7 @@ class MonthlyInventoryDetailsProduct {
       itemName: json['item_name'],
       itemLogo: json['item_logo'],
       unit: json['unit'],
-      quantityInventory: (json['quantity_inventory'] as num).toDouble(),
+      quantityInventory: (json['quantity_inventory'] as num?)?.toDouble(),
       unitPrice: (json['unit_price'] as num).toDouble(),
       category: json['category'],
       subcategory: json['subcategory'],
