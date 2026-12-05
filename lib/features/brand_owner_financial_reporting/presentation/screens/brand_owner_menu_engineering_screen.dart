@@ -146,6 +146,13 @@ class _BrandOwnerMenuEngineeringScreenState
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
+                  '${S.of(context).menuEngineeringDataBasis}${data.estimatedCostItemsCount}',
+                  style: AppStyles.s13W400.copyWith(
+                    color: context.customColor.text3,
+                  ),
+                ),
+                10.verticalSpace,
+                Text(
                   S.of(context).analysisSettings,
                   style: AppStyles.s16W500.copyWith(
                     color: context.customColor.text1,

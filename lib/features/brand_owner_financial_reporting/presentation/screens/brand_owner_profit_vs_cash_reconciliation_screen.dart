@@ -200,7 +200,9 @@ class _BrandOwnerProfitVsCashReconciliationScreenState
                 _buildNonCashExpensesCard(context, data.nonCashExpenses),
                 10.verticalSpace,
                 Text(
-                  S.of(context).obligationsNotYetPaid,
+                  Localizations.localeOf(context).languageCode == 'ar'
+                      ? 'فواتير موردين معلقة، وتُتابع حالة السداد في النظام المحاسبي الخارجي'
+                      : 'Pending supplier invoices. Payment status is tracked in the external accounting system.',
                   style: AppStyles.s16W500.copyWith(
                     color: context.customColor.text1,
                   ),
@@ -241,7 +243,9 @@ class _BrandOwnerProfitVsCashReconciliationScreenState
           _buildRowOverview(
             context,
             title: S.current.yourMonthlyProfits,
-            amount: data.monthlyProfits.toStringAsFixed(0),
+            amount:
+                data.monthlyProfits?.toStringAsFixed(0) ??
+                S.current.unavailable,
           ),
           5.verticalSpace,
           const CustomDivider(),
@@ -257,7 +261,8 @@ class _BrandOwnerProfitVsCashReconciliationScreenState
           _buildRowOverview(
             context,
             title: S.of(context).difference,
-            amount: data.difference.toStringAsFixed(0),
+            amount:
+                data.difference?.toStringAsFixed(0) ?? S.current.unavailable,
             amountColor: context.customColor.error,
           ),
           10.verticalSpace,
@@ -395,28 +400,18 @@ class _BrandOwnerProfitVsCashReconciliationScreenState
               children: [
                 _buildRowOverview(
                   context,
-                  title: S.of(context).rentPaid,
-                  amount: '-${rentPaid.amount.toStringAsFixed(0)}',
-                  amountColor: context.customColor.error,
+                  title: S.of(context).estimatedRentUtilitiesAllocation,
+                  amount: rentPaid.amount.toStringAsFixed(0),
                   titleTextStyle: AppStyles.s14W500.copyWith(
                     color: context.customColor.text1,
                   ),
                 ),
                 5.verticalSpace,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        'Paid ${rentPaid.paidAmount.toStringAsFixed(0)} Only ${rentPaid.shownInProfits.toStringAsFixed(0)} Shown in Profits',
-                        style: AppStyles.s12W400.copyWith(
-                          color: context.customColor.text3,
-                        ),
-                      ),
-                    ),
-                    10.horizontalSpace,
-                    _buildRecButton(context, onTap: () {}),
-                  ],
+                Text(
+                  '${S.of(context).estimatedAllocation}: ${rentPaid.reason}',
+                  style: AppStyles.s12W400.copyWith(
+                    color: context.customColor.text3,
+                  ),
                 ),
               ],
             ),
@@ -755,8 +750,10 @@ class _BrandOwnerProfitVsCashReconciliationScreenState
                 Flexible(
                   child: _buildRowOverview(
                     context,
-                    title: S.of(context).supplierInvoices,
-                    amount: '+${supplierObligations.total.toStringAsFixed(0)}',
+                    title: Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'فواتير الموردين المعلقة'
+                        : 'Pending supplier invoices',
+                    amount: supplierObligations.total.toStringAsFixed(0),
                     amountColor: AppColors.lightGreen,
                     titleTextStyle: AppStyles.s14W500.copyWith(
                       color: context.customColor.text1,
@@ -815,9 +812,8 @@ class _BrandOwnerProfitVsCashReconciliationScreenState
                 Flexible(
                   child: _buildRowOverview(
                     context,
-                    title: S.of(context).accruedSalaries,
-                    amount: '+${accruedSalaries.total.toStringAsFixed(0)}',
-                    amountColor: AppColors.lightGreen,
+                    title: S.of(context).estimatedSalaryAllocation,
+                    amount: accruedSalaries.total.toStringAsFixed(0),
                     titleTextStyle: AppStyles.s14W500.copyWith(
                       color: context.customColor.text1,
                     ),

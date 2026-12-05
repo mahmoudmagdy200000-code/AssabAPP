@@ -1,5 +1,10 @@
 import '../../domain/entities/sales_channel_analysis_entity.dart';
 
+double? _optionalAmount(Map<String, dynamic> json, String key) {
+  if (!json.containsKey(key)) return 0.0;
+  return (json[key] as num?)?.toDouble();
+}
+
 class SalesChannelAnalysisSummaryModel
     extends SalesChannelAnalysisSummaryEntity {
   const SalesChannelAnalysisSummaryModel({
@@ -8,19 +13,22 @@ class SalesChannelAnalysisSummaryModel
     required super.totalProfitabilityPercentage,
     required super.netProfitPercentage,
     required super.profitMarginPercentage,
+    super.cogsStatus,
+    super.cogsUnavailableReason,
   });
 
   factory SalesChannelAnalysisSummaryModel.fromJson(Map<String, dynamic> json) {
     return SalesChannelAnalysisSummaryModel(
       totalSales: (json['total_sales'] as num?)?.toDouble() ?? 0.0,
-      totalProfitability:
-          (json['total_profitability'] as num?)?.toDouble() ?? 0.0,
-      totalProfitabilityPercentage:
-          (json['total_profitability_percentage'] as num?)?.toDouble() ?? 0.0,
-      netProfitPercentage:
-          (json['net_profit_percentage'] as num?)?.toDouble() ?? 0.0,
-      profitMarginPercentage:
-          (json['profit_margin_percentage'] as num?)?.toDouble() ?? 0.0,
+      totalProfitability: _optionalAmount(json, 'total_profitability'),
+      totalProfitabilityPercentage: _optionalAmount(
+        json,
+        'total_profitability_percentage',
+      ),
+      netProfitPercentage: _optionalAmount(json, 'net_profit_percentage'),
+      profitMarginPercentage: _optionalAmount(json, 'profit_margin_percentage'),
+      cogsStatus: json['cogs_status']?.toString(),
+      cogsUnavailableReason: json['cogs_unavailable_reason']?.toString(),
     );
   }
 }

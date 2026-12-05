@@ -1,5 +1,10 @@
 import '../../domain/entities/sales_channel_level2_entity.dart';
 
+double? _optionalAmount(Map<String, dynamic> json, String key) {
+  if (!json.containsKey(key)) return 0.0;
+  return (json[key] as num?)?.toDouble();
+}
+
 class SalesChannelLevel2ChartDataModel
     extends SalesChannelLevel2ChartDataEntity {
   const SalesChannelLevel2ChartDataModel({
@@ -44,8 +49,7 @@ class SalesChannelLevel2ItemModel extends SalesChannelLevel2ItemEntity {
       commissionAmount: (json['commission_amount'] as num?)?.toDouble() ?? 0.0,
       commissionPercentage:
           (json['commission_percentage'] as num?)?.toDouble() ?? 0.0,
-      profitabilityAmount:
-          (json['profitability_amount'] as num?)?.toDouble() ?? 0.0,
+      profitabilityAmount: _optionalAmount(json, 'profitability_amount'),
       profitabilityPercentage:
           (json['profitability_percentage'] as num?)?.toDouble() ?? 0.0,
       orderCount: (json['order_count'] as num?)?.toInt() ?? 0,

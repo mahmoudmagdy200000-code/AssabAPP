@@ -3,9 +3,11 @@ import 'package:equatable/equatable.dart';
 class ProfitAndLossSummaryEntity extends Equatable {
   final double totalRevenue;
   final double totalExpenses;
-  final double netProfit;
-  final double profitMarginPercentage;
+  final double? netProfit;
+  final double? profitMarginPercentage;
   final bool isProfit;
+  final String? cogsStatus;
+  final String? cogsUnavailableReason;
 
   const ProfitAndLossSummaryEntity({
     required this.totalRevenue,
@@ -13,27 +15,31 @@ class ProfitAndLossSummaryEntity extends Equatable {
     required this.netProfit,
     required this.profitMarginPercentage,
     required this.isProfit,
+    this.cogsStatus,
+    this.cogsUnavailableReason,
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     totalRevenue,
     totalExpenses,
     netProfit,
     profitMarginPercentage,
     isProfit,
+    cogsStatus,
+    cogsUnavailableReason,
   ];
 }
 
 class ProfitAndLossChartEntity extends Equatable {
   final double turnoverTotal;
-  final double directCostTotal;
-  final double grossProfit;
-  final double grandTotalCost;
-  final double profitabilityAmount;
+  final double? directCostTotal;
+  final double? grossProfit;
+  final double? grandTotalCost;
+  final double? profitabilityAmount;
   final double gAndAExpenses;
   final double otherIncomeExpenses;
-  final double netProfitAndLoss;
+  final double? netProfitAndLoss;
 
   const ProfitAndLossChartEntity({
     required this.turnoverTotal,
@@ -47,7 +53,7 @@ class ProfitAndLossChartEntity extends Equatable {
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     turnoverTotal,
     directCostTotal,
     grossProfit,

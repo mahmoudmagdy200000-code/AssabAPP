@@ -27,16 +27,27 @@ class BreakEvenAnalysisFixedCostsEntity extends Equatable {
   final double salaries;
   final double insuranceAndLicenses;
   final double totalFixed;
+  final bool isEstimated;
+  final String source;
 
   const BreakEvenAnalysisFixedCostsEntity({
     required this.rentAndUtilities,
     required this.salaries,
     required this.insuranceAndLicenses,
     required this.totalFixed,
+    this.isEstimated = false,
+    this.source = '',
   });
 
   @override
-  List<Object> get props => [rentAndUtilities, salaries, insuranceAndLicenses, totalFixed];
+  List<Object> get props => [
+    rentAndUtilities,
+    salaries,
+    insuranceAndLicenses,
+    totalFixed,
+    isEstimated,
+    source,
+  ];
 }
 
 class BreakEvenAnalysisContributionMarginEntity extends Equatable {
@@ -75,6 +86,8 @@ class BreakEvenAnalysisEntity extends Equatable {
   final String branchId;
   final String branchName;
   final String status;
+  final bool dataAvailable;
+  final String unavailableReason;
   final double currentPointPosition;
   final BreakEvenAnalysisMetricsEntity metrics;
   final BreakEvenAnalysisFixedCostsEntity fixedCosts;
@@ -89,6 +102,8 @@ class BreakEvenAnalysisEntity extends Equatable {
     required this.branchId,
     required this.branchName,
     required this.status,
+    this.dataAvailable = true,
+    this.unavailableReason = '',
     required this.currentPointPosition,
     required this.metrics,
     required this.fixedCosts,
@@ -105,6 +120,8 @@ class BreakEvenAnalysisEntity extends Equatable {
     branchId,
     branchName,
     status,
+    dataAvailable,
+    unavailableReason,
     currentPointPosition,
     metrics,
     fixedCosts,

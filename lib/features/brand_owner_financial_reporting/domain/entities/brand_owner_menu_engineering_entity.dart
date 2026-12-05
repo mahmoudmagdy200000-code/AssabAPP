@@ -64,6 +64,7 @@ class MenuEngineeringEntity extends Equatable {
   final String comparedMonthName;
   final String branchId;
   final String branchName;
+  final int estimatedCostItemsCount;
   final MenuEngineeringOverviewItemEntity puzzles;
   final MenuEngineeringOverviewItemEntity stars;
   final MenuEngineeringOverviewItemEntity dogs;
@@ -82,6 +83,7 @@ class MenuEngineeringEntity extends Equatable {
     required this.comparedMonthName,
     required this.branchId,
     required this.branchName,
+    required this.estimatedCostItemsCount,
     required this.puzzles,
     required this.stars,
     required this.dogs,
@@ -102,6 +104,7 @@ class MenuEngineeringEntity extends Equatable {
     comparedMonthName,
     branchId,
     branchName,
+    estimatedCostItemsCount,
     puzzles,
     stars,
     dogs,

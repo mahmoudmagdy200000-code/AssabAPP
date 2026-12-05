@@ -2028,9 +2028,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Escalation Requests",
     ),
     "estimated": MessageLookupByLibrary.simpleMessage("Estimated"),
+    "estimatedAllocation": MessageLookupByLibrary.simpleMessage(
+      "Estimated allocation",
+    ),
     "estimatedAmount": MessageLookupByLibrary.simpleMessage("Estimated Amount"),
     "estimatedDeliveryTime": MessageLookupByLibrary.simpleMessage(
       "Estimated delivery time",
+    ),
+    "estimatedRentUtilitiesAllocation": MessageLookupByLibrary.simpleMessage(
+      "Estimated rent & utilities allocation",
+    ),
+    "estimatedSalaryAllocation": MessageLookupByLibrary.simpleMessage(
+      "Estimated salary allocation",
     ),
     "every": MessageLookupByLibrary.simpleMessage("Every"),
     "everythingInYourCustodyAccountedFor": MessageLookupByLibrary.simpleMessage(
@@ -3491,6 +3500,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuEngineering": MessageLookupByLibrary.simpleMessage("Menu Engineering"),
     "menuEngineeringActions": MessageLookupByLibrary.simpleMessage(
       "Menu Engineering Actions",
+    ),
+    "menuEngineeringDataBasis": MessageLookupByLibrary.simpleMessage(
+      "Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy. Items with cost estimated at 40% of selling price: ",
     ),
     "menuImpact": MessageLookupByLibrary.simpleMessage("Menu impact"),
     "message": MessageLookupByLibrary.simpleMessage("Message"),
@@ -5321,6 +5333,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveScenario": MessageLookupByLibrary.simpleMessage("Save Scenario"),
     "saveToDraft": MessageLookupByLibrary.simpleMessage("Save to draft"),
     "savedDrafts": MessageLookupByLibrary.simpleMessage("Saved drafts:"),
+    "savedSalesQuantityBasisUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Historical sales quantity basis was not recorded",
+    ),
     "savedScenarioResult": MessageLookupByLibrary.simpleMessage(
       "Saved Scenario Result",
     ),
@@ -5787,6 +5802,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusType": MessageLookupByLibrary.simpleMessage("Status Type"),
     "status_column": MessageLookupByLibrary.simpleMessage("Status:"),
     "stockLevel": MessageLookupByLibrary.simpleMessage("Stock Level"),
+    "stockQuantityProxySalesLabel": MessageLookupByLibrary.simpleMessage(
+      "Stock quantity proxy; not recorded sales",
+    ),
     "stockTransferNoCost": MessageLookupByLibrary.simpleMessage(
       "Stock transfer - no cost",
     ),

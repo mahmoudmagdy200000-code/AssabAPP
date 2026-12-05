@@ -2,10 +2,12 @@ import 'package:equatable/equatable.dart';
 
 class SalesChannelAnalysisSummaryEntity extends Equatable {
   final double totalSales;
-  final double totalProfitability;
-  final double totalProfitabilityPercentage;
-  final double netProfitPercentage;
-  final double profitMarginPercentage;
+  final double? totalProfitability;
+  final double? totalProfitabilityPercentage;
+  final double? netProfitPercentage;
+  final double? profitMarginPercentage;
+  final String? cogsStatus;
+  final String? cogsUnavailableReason;
 
   const SalesChannelAnalysisSummaryEntity({
     required this.totalSales,
@@ -13,15 +15,19 @@ class SalesChannelAnalysisSummaryEntity extends Equatable {
     required this.totalProfitabilityPercentage,
     required this.netProfitPercentage,
     required this.profitMarginPercentage,
+    this.cogsStatus,
+    this.cogsUnavailableReason,
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     totalSales,
     totalProfitability,
     totalProfitabilityPercentage,
     netProfitPercentage,
     profitMarginPercentage,
+    cogsStatus,
+    cogsUnavailableReason,
   ];
 }
 

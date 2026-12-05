@@ -23,7 +23,7 @@ class SalesChannelLevel2ItemEntity extends Equatable {
   final String comparisonText;
   final double commissionAmount;
   final double commissionPercentage;
-  final double profitabilityAmount;
+  final double? profitabilityAmount;
   final double profitabilityPercentage;
   final int orderCount;
   final double averageOrderValue;
@@ -45,7 +45,7 @@ class SalesChannelLevel2ItemEntity extends Equatable {
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     id,
     name,
     image,

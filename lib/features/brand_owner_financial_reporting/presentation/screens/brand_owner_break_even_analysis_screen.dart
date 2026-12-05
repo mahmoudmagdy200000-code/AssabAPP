@@ -162,9 +162,13 @@ class _BrandOwnerBreakEvenAnalysisScreenState
                 15.verticalSpace,
                 _buildFinancialSafetyStatus(context, data),
                 15.verticalSpace,
-                _buildAutomaticCalculationDetails(context, data),
-                15.verticalSpace,
-                _buildScenarioAnalysisSection(context, data),
+                if (data.dataAvailable) ...[
+                  _buildAutomaticCalculationDetails(context, data),
+                  15.verticalSpace,
+                  _buildScenarioAnalysisSection(context, data),
+                ] else ...[
+                  _buildFixedCostsCard(context, data.fixedCosts),
+                ],
               ],
             ),
           ),
@@ -273,9 +277,21 @@ class _BrandOwnerBreakEvenAnalysisScreenState
             style: AppStyles.s16W500.copyWith(color: context.customColor.text1),
           ),
           10.verticalSpace,
-          BrandOwnerBreakEvenAnalysisStatusStrategy.fromString(
-            data.status,
-          ).buildStatus(context),
+          if (data.dataAvailable)
+            BrandOwnerBreakEvenAnalysisStatusStrategy.fromString(
+              data.status,
+            ).buildStatus(context)
+          else
+            Text(
+              data.unavailableReason.isEmpty
+                  ? (Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'تعذر حساب نقطة التعادل لأن تكلفة الاستهلاك المؤكد غير متاحة.'
+                        : 'Break-even is unavailable because confirmed consumption cost is missing.')
+                  : data.unavailableReason,
+              style: AppStyles.s13W400.copyWith(
+                color: context.customColor.text1,
+              ),
+            ),
         ],
       ),
     );
@@ -325,6 +341,18 @@ class _BrandOwnerBreakEvenAnalysisScreenState
       padding: EdgeInsets.all(12.r),
       child: Column(
         children: [
+          if (fixedCosts.isEstimated)
+            Padding(
+              padding: EdgeInsets.only(bottom: 8.r),
+              child: Text(
+                Localizations.localeOf(context).languageCode == 'ar'
+                    ? 'توزيع تقديري من المصروفات التشغيلية المعتمدة، ولا يمثل مبالغ مسجلة للإيجار أو الرواتب أو التأمين.'
+                    : 'Estimated allocation from approved operating expenses. It does not represent recorded rent, payroll, or insurance amounts.',
+                style: AppStyles.s12W400.copyWith(
+                  color: context.customColor.text3,
+                ),
+              ),
+            ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -38,7 +38,7 @@ class ProfitVsCashReconciliationAccruedSalariesDetailsBottomSheet
             ),
             5.verticalSpace,
             Text(
-              'Accrued Salaries Details — Breakdown',
+              '${S.of(context).estimatedAllocation}: ${data.reason}',
               style: AppStyles.s12W400.copyWith(
                 color: context.customColor.text3,
               ),

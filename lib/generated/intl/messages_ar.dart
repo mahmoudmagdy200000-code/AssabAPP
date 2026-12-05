@@ -1989,9 +1989,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "escalation": MessageLookupByLibrary.simpleMessage("التصعيد"),
     "escalationRequests": MessageLookupByLibrary.simpleMessage("طلبات التصعيد"),
     "estimated": MessageLookupByLibrary.simpleMessage("يقدر"),
+    "estimatedAllocation": MessageLookupByLibrary.simpleMessage("تخصيص تقديري"),
     "estimatedAmount": MessageLookupByLibrary.simpleMessage("المبلغ المقدر"),
     "estimatedDeliveryTime": MessageLookupByLibrary.simpleMessage(
       "وقت التسليم المقدر",
+    ),
+    "estimatedRentUtilitiesAllocation": MessageLookupByLibrary.simpleMessage(
+      "تخصيص تقديري للإيجار والمرافق",
+    ),
+    "estimatedSalaryAllocation": MessageLookupByLibrary.simpleMessage(
+      "تخصيص تقديري للرواتب",
     ),
     "every": MessageLookupByLibrary.simpleMessage("كل"),
     "everythingInYourCustodyAccountedFor": MessageLookupByLibrary.simpleMessage(
@@ -3420,6 +3427,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuEngineering": MessageLookupByLibrary.simpleMessage("هندسة القائمة"),
     "menuEngineeringActions": MessageLookupByLibrary.simpleMessage(
       "إجراءات هندسة القائمة",
+    ),
+    "menuEngineeringDataBasis": MessageLookupByLibrary.simpleMessage(
+      "تُستخدم كمية المخزون كمؤشر تقريبي للمبيعات. الربحية مبنية على هامش الوحدة التقريبي. عدد الأصناف التي قُدّرت تكلفتها بـ40% من سعر البيع: ",
     ),
     "menuImpact": MessageLookupByLibrary.simpleMessage("تأثير القائمة"),
     "message": MessageLookupByLibrary.simpleMessage("رسالة"),
@@ -5214,6 +5224,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveScenario": MessageLookupByLibrary.simpleMessage("حفظ السيناريو"),
     "saveToDraft": MessageLookupByLibrary.simpleMessage("حفظ للمسودة"),
     "savedDrafts": MessageLookupByLibrary.simpleMessage("المسودات المحفوظة:"),
+    "savedSalesQuantityBasisUnavailable": MessageLookupByLibrary.simpleMessage(
+      "لم يتم تسجيل مصدر كمية المبيعات التاريخية",
+    ),
     "savedScenarioResult": MessageLookupByLibrary.simpleMessage(
       "نتيجة السيناريو المحفوظة",
     ),
@@ -5668,6 +5681,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusType": MessageLookupByLibrary.simpleMessage("نوع الحالة"),
     "status_column": MessageLookupByLibrary.simpleMessage("الحالة:"),
     "stockLevel": MessageLookupByLibrary.simpleMessage("مستوى المخزون"),
+    "stockQuantityProxySalesLabel": MessageLookupByLibrary.simpleMessage(
+      "كمية المخزون مؤشر تقريبي وليست مبيعات مسجلة",
+    ),
     "stockTransferNoCost": MessageLookupByLibrary.simpleMessage(
       "نقل المخزون - بدون تكلفة",
     ),

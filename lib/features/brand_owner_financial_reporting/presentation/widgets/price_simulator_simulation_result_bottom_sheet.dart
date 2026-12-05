@@ -357,6 +357,25 @@ class PriceSimulatorSimulationResultBottomSheet extends StatelessWidget {
                                     '${result.productionCost.toStringAsFixed(1)}',
                                 showCurrency: true,
                               ),
+                              4.verticalSpace,
+                              Text(
+                                result.productionCostIsEstimated == true
+                                    ? (Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'تقدير بنسبة 40٪ من سعر البيع.'
+                                          : 'Estimated at 40% of the selling price.')
+                                    : (Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'تكلفة شراء مستلمة من طلب شراء مغلق.'
+                                          : 'Received purchase cost from a closed purchase order.'),
+                                style: AppStyles.s12W400.copyWith(
+                                  color: context.customColor.text3,
+                                ),
+                              ),
                               10.verticalSpace,
                               const CustomDivider(),
                               10.verticalSpace,
@@ -365,6 +384,12 @@ class PriceSimulatorSimulationResultBottomSheet extends StatelessWidget {
                                 title: S.of(context).currentMonthlySales,
                                 assetName: AppAssets.formula,
                                 value: '${result.currentMonthlySales} pieces',
+                              ),
+                              Text(
+                                S.of(context).stockQuantityProxySalesLabel,
+                                style: AppStyles.s12W400.copyWith(
+                                  color: context.customColor.text3,
+                                ),
                               ),
                               10.verticalSpace,
                               const CustomDivider(),

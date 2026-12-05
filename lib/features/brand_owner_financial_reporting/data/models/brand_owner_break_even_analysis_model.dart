@@ -25,6 +25,8 @@ class BreakEvenAnalysisFixedCostsModel
     required super.salaries,
     required super.insuranceAndLicenses,
     required super.totalFixed,
+    required super.isEstimated,
+    required super.source,
   });
 
   factory BreakEvenAnalysisFixedCostsModel.fromJson(Map<String, dynamic> json) {
@@ -34,6 +36,8 @@ class BreakEvenAnalysisFixedCostsModel
       insuranceAndLicenses:
           (json['insurance_and_licenses'] as num?)?.toDouble() ?? 0.0,
       totalFixed: (json['total_fixed'] as num?)?.toDouble() ?? 0.0,
+      isEstimated: json['is_estimated'] as bool? ?? false,
+      source: json['source']?.toString() ?? '',
     );
   }
 }
@@ -82,6 +86,8 @@ class BreakEvenAnalysisModel extends BreakEvenAnalysisEntity {
     required super.branchId,
     required super.branchName,
     required super.status,
+    required super.dataAvailable,
+    required super.unavailableReason,
     required super.currentPointPosition,
     required super.metrics,
     required super.fixedCosts,
@@ -100,6 +106,8 @@ class BreakEvenAnalysisModel extends BreakEvenAnalysisEntity {
       branchId: data['branch_id']?.toString() ?? '',
       branchName: data['branch_name']?.toString() ?? '',
       status: data['status']?.toString() ?? 'very_safe',
+      dataAvailable: data['data_available'] as bool? ?? true,
+      unavailableReason: data['unavailable_reason']?.toString() ?? '',
       currentPointPosition:
           (data['current_point_position'] as num?)?.toDouble() ?? 0,
       metrics: BreakEvenAnalysisMetricsModel.fromJson(
