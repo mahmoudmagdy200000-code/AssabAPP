@@ -353,8 +353,7 @@ class PriceSimulatorSimulationResultBottomSheet extends StatelessWidget {
                                 context: context,
                                 title: S.of(context).productionCost,
                                 assetName: AppAssets.expenseSvg,
-                                value:
-                                    '${result.productionCost.toStringAsFixed(1)}',
+                                value: result.productionCost.toStringAsFixed(2),
                                 showCurrency: true,
                               ),
                               4.verticalSpace,
@@ -366,12 +365,20 @@ class PriceSimulatorSimulationResultBottomSheet extends StatelessWidget {
                                               'ar'
                                           ? 'تقدير بنسبة 40٪ من سعر البيع.'
                                           : 'Estimated at 40% of the selling price.')
+                                    : result.productionCostSource ==
+                                          'latest_approved_invoice_cost'
+                                    ? (Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'تكلفة فاتورة معتمدة من طلب شراء مغلق.'
+                                          : 'Approved invoice cost from a closed purchase order.')
                                     : (Localizations.localeOf(
                                                 context,
                                               ).languageCode ==
                                               'ar'
-                                          ? 'تكلفة شراء مستلمة من طلب شراء مغلق.'
-                                          : 'Received purchase cost from a closed purchase order.'),
+                                          ? 'سعر طلب الشراء التقريبي من طلب مغلق (تكلفة الفاتورة النهائية غير متوفرة).'
+                                          : 'Purchase order unit price proxy from a closed order (final invoice cost unavailable).'),
                                 style: AppStyles.s12W400.copyWith(
                                   color: context.customColor.text3,
                                 ),

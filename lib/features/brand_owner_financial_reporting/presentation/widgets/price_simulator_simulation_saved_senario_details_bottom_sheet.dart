@@ -411,7 +411,7 @@ class PriceSimulatorSimulationSavedSenarioDetailsBottomSheet
             context: context,
             title: S.of(context).productionCost,
             assetName: AppAssets.expenseSvg,
-            value: result.productionCost.toStringAsFixed(1),
+            value: result.productionCost.toStringAsFixed(2),
             showCurrency: true,
           ),
           4.verticalSpace,

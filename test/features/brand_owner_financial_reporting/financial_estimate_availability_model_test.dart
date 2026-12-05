@@ -1,3 +1,5 @@
+import 'package:assab/features/brand_owner_financial_reporting/data/models/price_simulator_item_info_model.dart';
+import 'package:assab/features/brand_owner_financial_reporting/data/models/price_simulator_simulation_result_model.dart';
 import 'package:assab/features/brand_owner_financial_reporting/data/models/profit_and_loss_statement_model.dart';
 import 'package:assab/features/brand_owner_financial_reporting/data/models/sales_channel_analysis_model.dart';
 import 'package:assab/features/brand_owner_financial_reporting/data/models/sales_channel_level2_model.dart';
@@ -104,6 +106,51 @@ void main() {
       });
 
       expect(model.profitabilityAmount, isNull);
+    });
+
+    test('price simulator models preserve 47.25 cost, -1.25 loss, and invoice provenance', () {
+      final itemInfo = PriceSimulatorItemInfoModel.fromJson(const {
+        'item_id': 'item-1',
+        'item_name': 'Beef Burger',
+        'current_selling_price': 46.0,
+        'production_cost': 47.25,
+        'production_cost_is_estimated': false,
+        'production_cost_source': 'latest_approved_invoice_cost',
+        'current_monthly_sales': 10,
+        'current_monthly_sales_basis': 'branch_item_quantity_proxy',
+        'expected_growth_percentage': 5.0,
+      });
+
+      expect(itemInfo.currentSellingPrice, 46.0);
+      expect(itemInfo.productionCost, 47.25);
+      expect(itemInfo.productionCostIsEstimated, isFalse);
+      expect(itemInfo.productionCostSource, 'latest_approved_invoice_cost');
+
+      final sim = PriceSimulatorSimulationResultModel.fromJson(const {
+        'new_price': 46.0,
+        'expected_sales': 10,
+        'expected_sales_change_percentage': 0.0,
+        'new_unit_profit': -1.25,
+        'new_unit_profit_change_percentage': 0.0,
+        'new_monthly_profit': -12.5,
+        'profit_change': 0.0,
+        'profit_change_percentage': 0.0,
+        'date': '2026-12-06T00:00:00.000Z',
+        'branch_name': 'Riyadh Branch',
+        'item_name': 'Beef Burger',
+        'current_selling_price': 46.0,
+        'production_cost': 47.25,
+        'production_cost_is_estimated': false,
+        'production_cost_source': 'latest_approved_invoice_cost',
+        'current_monthly_sales': 10,
+        'current_monthly_sales_basis': 'branch_item_quantity_proxy',
+        'expected_growth_percentage': 0.0,
+      });
+
+      expect(sim.productionCost, 47.25);
+      expect(sim.newUnitProfit, -1.25);
+      expect(sim.newMonthlyProfit, -12.5);
+      expect(sim.productionCostSource, 'latest_approved_invoice_cost');
     });
   });
 }
