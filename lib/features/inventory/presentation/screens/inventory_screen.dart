@@ -292,7 +292,8 @@ class InventoryScreen extends StatelessWidget {
                                       children: [
                                         AppSvgButton(
                                           assetName: icons[index],
-                                          onTap: () {},
+                                          onTap: () =>
+                                              _onClickCoreTask(index, context),
                                           iconSize: 14.r,
                                         ),
                                         6.verticalSpace,
