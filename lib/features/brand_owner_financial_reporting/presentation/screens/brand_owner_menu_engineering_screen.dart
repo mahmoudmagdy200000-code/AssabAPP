@@ -145,12 +145,7 @@ class _BrandOwnerMenuEngineeringScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  '${S.of(context).menuEngineeringDataBasis}${data.estimatedCostItemsCount}',
-                  style: AppStyles.s13W400.copyWith(
-                    color: context.customColor.text3,
-                  ),
-                ),
+                _buildCostTransparencyDisclosure(context, data),
                 10.verticalSpace,
                 Text(
                   S.of(context).analysisSettings,
@@ -178,6 +173,89 @@ class _BrandOwnerMenuEngineeringScreenState
         20.verticalSpace,
         _buildExportSection(context, data),
       ],
+    );
+  }
+
+  Widget _buildCostTransparencyDisclosure(
+    BuildContext context,
+    MenuEngineeringEntity data,
+  ) {
+    final hasProvenanceCounts =
+        data.approvedInvoiceCostItemsCount != null ||
+        data.poProxyCostItemsCount != null;
+
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(12.r),
+      decoration: BoxDecoration(
+        border: Border.all(color: context.customColor.border),
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: !hasProvenanceCounts
+          ? Text(
+              '${S.of(context).menuEngineeringDataBasis}${data.estimatedCostItemsCount}',
+              style: AppStyles.s13W400.copyWith(
+                color: context.customColor.text3,
+              ),
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  S.of(context).menuEngineeringProxyBasisNote,
+                  style: AppStyles.s13W400.copyWith(
+                    color: context.customColor.text3,
+                  ),
+                ),
+                8.verticalSpace,
+                Wrap(
+                  spacing: 8.r,
+                  runSpacing: 8.r,
+                  children: [
+                    if (data.approvedInvoiceCostItemsCount != null)
+                      _buildProvenanceBadge(
+                        label: S
+                            .of(context)
+                            .menuEngineeringApprovedInvoiceCostsCount(
+                              data.approvedInvoiceCostItemsCount!,
+                            ),
+                        color: Colors.green.shade700,
+                      ),
+                    if (data.poProxyCostItemsCount != null)
+                      _buildProvenanceBadge(
+                        label: S.of(context).menuEngineeringPoProxyCostsCount(
+                          data.poProxyCostItemsCount!,
+                        ),
+                        color: Colors.orange.shade800,
+                      ),
+                    _buildProvenanceBadge(
+                      label: S.of(context).menuEngineeringEstimatedCostsCount(
+                        data.estimatedCostItemsCount,
+                      ),
+                      color: context.customColor.error,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+    );
+  }
+
+  Widget _buildProvenanceBadge({required String label, required Color color}) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.r, vertical: 6.r),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(8.r),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
+      ),
+      child: Text(
+        label,
+        style: AppStyles.s12W400.copyWith(
+          color: color,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
     );
   }
 

@@ -175,196 +175,203 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m67(managerName) => "تسليم ${managerName}";
 
-  static String m68(mins) => "(منذ دقائق ${mins})";
+  static String m68(count) => "تكاليف فواتير معتمدة: ${count}";
 
-  static String m69(minutes) => "يبدأ في ${minutes}m";
+  static String m69(count) => "تقديرات بنسبة 40% من سعر البيع: ${count}";
 
-  static String m70(count) => "المخزون الشهري (${count})";
+  static String m70(count) =>
+      "أسعار أوامر شراء تقريبية (الفاتورة غير متوفرة): ${count}";
 
-  static String m71(location) => "تم النقل إلى ${location}";
+  static String m71(mins) => "(منذ دقائق ${mins})";
 
-  static String m72(count) => "قوائم أعمالي (${count})";
+  static String m72(minutes) => "يبدأ في ${minutes}m";
 
-  static String m73(date) =>
+  static String m73(count) => "المخزون الشهري (${count})";
+
+  static String m74(location) => "تم النقل إلى ${location}";
+
+  static String m75(count) => "قوائم أعمالي (${count})";
+
+  static String m76(date) =>
       "لقد تمت الموافقة على ملحق ${date} الجديد بواسطتك. تم تحديث تاريخ تسليم الطلب";
 
-  static String m74(date, branchName) =>
+  static String m77(date, branchName) =>
       "تمت الموافقة على ملحق ${date} الجديد بواسطة ${branchName}. تم تحديث تاريخ تسليم الطلب";
 
-  static String m75(date) => "لقد رفضت تمديد ${date} الجديد وتم إلغاء الطلب.";
+  static String m78(date) => "لقد رفضت تمديد ${date} الجديد وتم إلغاء الطلب.";
 
-  static String m76(date, time) =>
+  static String m79(date, time) =>
       "سيتم إنشاء طلبك التالي تلقائيًا على ${date} على ${time}.";
 
-  static String m77(when) => "الجدول التالي: ${when}";
+  static String m80(when) => "الجدول التالي: ${when}";
 
-  static String m78(count) => "التشغيل المجدول التالي (${count})";
+  static String m81(count) => "التشغيل المجدول التالي (${count})";
 
-  static String m79(CashierName) =>
+  static String m82(CashierName) =>
       "لم يبدأ ${CashierName} أي وردية بعد. اختر «المعلقة» لعرض الورديات القادمة.";
 
-  static String m80(CashierName) => "لا يوجد لدى ${CashierName} مناوبات معلقة.";
+  static String m83(CashierName) => "لا يوجد لدى ${CashierName} مناوبات معلقة.";
 
-  static String m81(total) => "من ${total}";
+  static String m84(total) => "من ${total}";
 
-  static String m82(sourceName) => "اطلب من ${sourceName}";
+  static String m85(sourceName) => "اطلب من ${sourceName}";
 
-  static String m83(sourceName) => "اطلب من ${sourceName}";
+  static String m86(sourceName) => "اطلب من ${sourceName}";
 
-  static String m84(July) => "${July} انهيار الأداء العام";
+  static String m87(July) => "${July} انهيار الأداء العام";
 
-  static String m85(count) => "الجداول المتوقفة مؤقتًا (${count})";
+  static String m88(count) => "الجداول المتوقفة مؤقتًا (${count})";
 
-  static String m86(count) => "مجمعات الدفع (${count}).";
+  static String m89(count) => "مجمعات الدفع (${count}).";
 
-  static String m87(supplierName) =>
+  static String m90(supplierName) =>
       "في انتظار الموافقة من ${supplierName}، سيتم إعلامك عند الرد.";
 
-  static String m88(count) => "المنتجات المعلقة (${count})";
+  static String m91(count) => "المنتجات المعلقة (${count})";
 
-  static String m89(count) => "منتجات ${count}";
+  static String m92(count) => "منتجات ${count}";
 
-  static String m90(count) => "المنتجات التي تتطلب التوضيح (${count}):";
+  static String m93(count) => "المنتجات التي تتطلب التوضيح (${count}):";
 
-  static String m91(count) => "${count} تباين الكمية";
+  static String m94(count) => "${count} تباين الكمية";
 
-  static String m92(branchName) => "مصروفات سريعة لفرع ${branchName}";
+  static String m95(branchName) => "مصروفات سريعة لفرع ${branchName}";
 
-  static String m93(cashierName) =>
+  static String m96(cashierName) =>
       "تم إعادة تعيين هذا الوردية إلى موظفين آخرين بواسطة ${cashierName}";
 
-  static String m94(CashierName) =>
+  static String m97(CashierName) =>
       "لم تقم بإعادة تعيين أية ورديات إلى ${CashierName}";
 
-  static String m95(supplierName) => "تلقي ${supplierName}";
-
-  static String m96(name) =>
-      "قام ${name} (المستلم) بمراجعة عملية التسليم والتوقيع عليها.\nتأكيدك مطلوب الآن لإكمال العملية.";
-
-  static String m97(count) => "${count} سجل";
-
-  static String m98(area) => "الانتقال داخل ${area}";
+  static String m98(supplierName) => "تلقي ${supplierName}";
 
   static String m99(name) =>
+      "قام ${name} (المستلم) بمراجعة عملية التسليم والتوقيع عليها.\nتأكيدك مطلوب الآن لإكمال العملية.";
+
+  static String m100(count) => "${count} سجل";
+
+  static String m101(area) => "الانتقال داخل ${area}";
+
+  static String m102(name) =>
       "لقد تم إرسال تقريرك بنجاح بواسطة ${name} إلى الإدارة للمراجعة.";
 
-  static String m100(branchName) =>
+  static String m103(branchName) =>
       "قدمت ${branchName} تقريرًا عن النفايات والأضرار للمراجعة.";
 
-  static String m101(count) => "${count} طلب";
+  static String m104(count) => "${count} طلب";
 
-  static String m102(date) => "تم الحل في: ${date}";
+  static String m105(date) => "تم الحل في: ${date}";
 
-  static String m103(count) =>
+  static String m106(count) =>
       "راجع جميع مناطق ${count} وأكمل أي إجراءات مطلوبة قبل المتابعة.";
 
-  static String m104(name) => "${name} يتولى الأمر...";
+  static String m107(name) => "${name} يتولى الأمر...";
 
-  static String m105(count) => "السيناريوهات المحفوظة (${count})";
+  static String m108(count) => "السيناريوهات المحفوظة (${count})";
 
-  static String m106(count) => "الاختبارات المحفوظة (${count})";
+  static String m109(count) => "الاختبارات المحفوظة (${count})";
 
-  static String m107(managerName) =>
+  static String m110(managerName) =>
       "اطلع على تفاصيل توزيع تسليم ${managerName} أدناه:";
 
-  static String m108(count) => "المنتج المحدد (${count}):";
+  static String m111(count) => "المنتج المحدد (${count}):";
 
-  static String m109(count) =>
+  static String m112(count) =>
       "المنتجات المحددة لمخزون اليوم (منتجات ${count}):";
 
-  static String m110(count) => "الورديات اليوم (${count})";
+  static String m113(count) => "الورديات اليوم (${count})";
 
-  static String m111(cashierName) =>
+  static String m114(cashierName) =>
       "تسليمك النقدي الآن في انتظار موافقة ${cashierName}. سيتم إعلامك بمجرد تأكيد ذلك.";
 
-  static String m112(quantity, unit, value) =>
+  static String m115(quantity, unit, value) =>
       "قصير ${quantity} ${unit} (قيمة ${value} SAR)";
 
-  static String m113(count) => "عرض جميع صور ${count}";
+  static String m116(count) => "عرض جميع صور ${count}";
 
-  static String m114(hours) => "/ ${hours} ساعة";
+  static String m117(hours) => "/ ${hours} ساعة";
 
-  static String m115(branchName) => "مقدم من ${branchName}";
+  static String m118(branchName) => "مقدم من ${branchName}";
 
-  static String m116(count) => "ائتمان الموردين (${count})";
+  static String m119(count) => "ائتمان الموردين (${count})";
 
-  static String m117(date) =>
+  static String m120(date) =>
       "لقد طلب المورد تمديد التسليم ${date}. في انتظار موافقتك";
 
-  static String m118(date) =>
+  static String m121(date) =>
       "تم إلغاء طلب هذه الدورة يدويًا. يظل الجدول المتكرر نشطًا — سيتم إنشاء الطلب التالي على ${date}.";
 
-  static String m119(month) => "هذا الشهر حتى الآن (${month}):";
+  static String m122(month) => "هذا الشهر حتى الآن (${month}):";
 
-  static String m120(month) => "إنجازات هذا الشهر (${month}).";
+  static String m123(month) => "إنجازات هذا الشهر (${month}).";
 
-  static String m121(dates) =>
+  static String m124(dates) =>
       "سوف يتكرر هذا الطلب في كل: ${dates} من كل أسبوع.";
 
-  static String m122(dates) => "سوف يتكرر هذا الطلب في كل: ${dates} من كل شهر.";
+  static String m125(dates) => "سوف يتكرر هذا الطلب في كل: ${dates} من كل شهر.";
 
-  static String m123(cashierName, managerName) =>
+  static String m126(cashierName, managerName) =>
       "سيؤدي هذا إلى إرسال عملية التسليم مرة أخرى إلى ${cashierName} للحصول على التحديثات بناءً على تعليقات ${managerName}.";
 
-  static String m124(date) => "${date}، تقرير التناقض";
+  static String m127(date) => "${date}، تقرير التناقض";
 
-  static String m125(date) => "اليوم: ${date}";
+  static String m128(date) => "اليوم: ${date}";
 
-  static String m126(count) => "الأدوات والسجلات (${count})";
+  static String m129(count) => "الأدوات والسجلات (${count})";
 
-  static String m127(count) => "${count} =";
+  static String m130(count) => "${count} =";
 
-  static String m128(count) => "نقل جميع أصول ${count}";
+  static String m131(count) => "نقل جميع أصول ${count}";
 
-  static String m129(cashierName) =>
+  static String m132(cashierName) =>
       "لقد وافقت على التسليم وتجاوزت الرفض من ${cashierName}.";
 
-  static String m130(name) =>
+  static String m133(name) =>
       "لا يمكنك متابعة هذا الوردية لأنه تم إعادة تعيينه إلى آخر بواسطة ${name}";
 
-  static String m131(cashierName) =>
+  static String m134(cashierName) =>
       "ستتجاوز الرفض من ${cashierName}، وهذا الإجراء نهائي ولا يمكن التراجع عنه.";
 
-  static String m132(name) =>
+  static String m135(name) =>
       "لقد أدرجتك شركة ${name} كأحد أسباب التباين في الرصيد الختامي للوردية. ZZLINEبريكZZ ZZLINEبريكزز برجاء مراجعة التفاصيل واختيار الموافقة أو الرفض للجزء الخاص بك فيها.";
 
-  static String m133(count) => "النفايات والأضرار (${count})";
+  static String m136(count) => "النفايات والأضرار (${count})";
 
-  static String m134(pers) =>
+  static String m137(pers) =>
       "عندما تنخفض الكمية المتاحة للعنصر المحدد إلى ${pers}% من المستويات المعتادة، سيتم إنشاء طلب جديد تلقائيًا.";
 
-  static String m135(fromTime, toTime) => "ساعات العمل ${fromTime} - ${toTime}";
+  static String m138(fromTime, toTime) => "ساعات العمل ${fromTime} - ${toTime}";
 
-  static String m136(date) => "أمس: ${date}";
+  static String m139(date) => "أمس: ${date}";
 
-  static String m137(dateAndTime) => "لقد قبلت هذا التسليم في: ${dateAndTime}";
-
-  static String m138(dateAndTime) =>
-      "لقد قبلت دورك في التباين في: ${dateAndTime}";
-
-  static String m139(count) => "لديك حاليا ${count} مناطق مضافة";
-
-  static String m140(dateAndTime) => "لقد رفضت هذا التسليم في: ${dateAndTime}";
+  static String m140(dateAndTime) => "لقد قبلت هذا التسليم في: ${dateAndTime}";
 
   static String m141(dateAndTime) =>
-      "لقد رفضت الجزء الخاص بك في التباين بشأن: ${dateAndTime}";
+      "لقد قبلت دورك في التباين في: ${dateAndTime}";
 
-  static String m142(cashierName) =>
-      "لقد طلبت من ${cashierName} إجراء تصحيحات على عملية التسليم هذه.";
+  static String m142(count) => "لديك حاليا ${count} مناطق مضافة";
 
-  static String m143(cashierName) =>
-      "لقد طلبت من ${cashierName} إجراء تصحيحات على التباين المقدم.";
+  static String m143(dateAndTime) => "لقد رفضت هذا التسليم في: ${dateAndTime}";
 
   static String m144(dateAndTime) =>
-      "لقد قمت بحفظ هذا الطلب للمسودة في: ${dateAndTime}";
+      "لقد رفضت الجزء الخاص بك في التباين بشأن: ${dateAndTime}";
 
-  static String m145(date, branchName) =>
-      "لقد أرسلت تمديد التسليم ${date}. في انتظار الموافقة من ${branchName}";
+  static String m145(cashierName) =>
+      "لقد طلبت من ${cashierName} إجراء تصحيحات على عملية التسليم هذه.";
 
   static String m146(cashierName) =>
+      "لقد طلبت من ${cashierName} إجراء تصحيحات على التباين المقدم.";
+
+  static String m147(dateAndTime) =>
+      "لقد قمت بحفظ هذا الطلب للمسودة في: ${dateAndTime}";
+
+  static String m148(date, branchName) =>
+      "لقد أرسلت تمديد التسليم ${date}. في انتظار الموافقة من ${branchName}";
+
+  static String m149(cashierName) =>
       "لقد تم إرسال طلب التصحيح الخاص بك إلى ${cashierName}.";
 
-  static String m147(Amount) => "تم تحويل ${Amount} إلى عهدة الفرع بنجاح.";
+  static String m150(Amount) => "تم تحويل ${Amount} إلى عهدة الفرع بنجاح.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -3428,18 +3435,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuEngineeringActions": MessageLookupByLibrary.simpleMessage(
       "إجراءات هندسة القائمة",
     ),
+    "menuEngineeringApprovedInvoiceCostsCount": m68,
     "menuEngineeringDataBasis": MessageLookupByLibrary.simpleMessage(
       "تُستخدم كمية المخزون كمؤشر تقريبي للمبيعات. الربحية مبنية على هامش الوحدة التقريبي. عدد الأصناف التي قُدّرت تكلفتها بـ40% من سعر البيع: ",
+    ),
+    "menuEngineeringEstimatedCostsCount": m69,
+    "menuEngineeringPoProxyCostsCount": m70,
+    "menuEngineeringProxyBasisNote": MessageLookupByLibrary.simpleMessage(
+      "تُستخدم كمية المخزون كمؤشر تقريبي للمبيعات. الربحية مبنية على هامش الوحدة التقريبي.",
     ),
     "menuImpact": MessageLookupByLibrary.simpleMessage("تأثير القائمة"),
     "message": MessageLookupByLibrary.simpleMessage("رسالة"),
     "method": MessageLookupByLibrary.simpleMessage("الطريقة"),
     "min": MessageLookupByLibrary.simpleMessage("دقيقة"),
     "mins": MessageLookupByLibrary.simpleMessage("دقيقة"),
-    "minsAgo": m68,
+    "minsAgo": m71,
     "minute": MessageLookupByLibrary.simpleMessage("دقيقة"),
     "minutes": MessageLookupByLibrary.simpleMessage("دقائق"),
-    "minutesRemaining": m69,
+    "minutesRemaining": m72,
     "missing": MessageLookupByLibrary.simpleMessage("مفقود"),
     "missingDocuments": MessageLookupByLibrary.simpleMessage(
       "المستندات المفقودة (المسودات معلومات مفقودة)",
@@ -3509,7 +3522,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "التكاليف الثابتة الشهرية",
     ),
     "monthlyInventory": MessageLookupByLibrary.simpleMessage("الجرد الشهري"),
-    "monthlyInventoryCount": m70,
+    "monthlyInventoryCount": m73,
     "monthlyRegularInventory": MessageLookupByLibrary.simpleMessage(
       "الجرد المنتظم الشهري",
     ),
@@ -3524,7 +3537,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "morningBetween1200AM1159AM": MessageLookupByLibrary.simpleMessage(
       "صباحًا (بين الساعة 12:00 صباحًا – 11:59 صباحًا)",
     ),
-    "movedTo": m71,
+    "movedTo": m74,
     "mozzarellaCheeseAlmarai": MessageLookupByLibrary.simpleMessage(
       "جبنة موزاريلا - المراعي",
     ),
@@ -3545,7 +3558,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تفاصيل الوردية والتسليم (مدير الفرع)",
     ),
     "myShifts": MessageLookupByLibrary.simpleMessage("وردياتي"),
-    "myWorkLists": m72,
+    "myWorkLists": m75,
     "nakheelMainBranchNorth": MessageLookupByLibrary.simpleMessage(
       "فرع النخيل الرئيسي شمال",
     ),
@@ -3585,9 +3598,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "أمين الصندوق الجديد:",
     ),
     "newDate": MessageLookupByLibrary.simpleMessage("تاريخ جديد"),
-    "newDateTimeExtensionApproved": m73,
-    "newDateTimeExtensionApprovedByBranchName": m74,
-    "newDateTimeExtensionRejected": m75,
+    "newDateTimeExtensionApproved": m76,
+    "newDateTimeExtensionApprovedByBranchName": m77,
+    "newDateTimeExtensionRejected": m78,
     "newDeliveryDate": MessageLookupByLibrary.simpleMessage(
       "تاريخ التسليم الجديد",
     ),
@@ -3621,12 +3634,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextOrderWeeklyRepeat": MessageLookupByLibrary.simpleMessage(
       "الطلب التالي – تكرار أسبوعي",
     ),
-    "nextOrderWillBeGeneratedOn": m76,
+    "nextOrderWillBeGeneratedOn": m79,
     "nextReviewAssets": MessageLookupByLibrary.simpleMessage(
       "التالي: مراجعة الأصول",
     ),
-    "nextSchedule": m77,
-    "nextScheduledRun": m78,
+    "nextSchedule": m80,
+    "nextScheduledRun": m81,
     "nextSteps": MessageLookupByLibrary.simpleMessage("الخطوات التالية:"),
     "nextSupply": MessageLookupByLibrary.simpleMessage("العرض التالي"),
     "next_cashier": MessageLookupByLibrary.simpleMessage("الكاشير التالي:"),
@@ -3851,12 +3864,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_cashiers_desc": MessageLookupByLibrary.simpleMessage(
       "لإدارة مناوبات أمين الصندوق، ستحتاج إلى إضافة أمين صندوق واحد على الأقل إلى هذا الفرع.\n\nبمجرد الإضافة، يمكنك تعيين الورديات ومراقبة عمليات التسليم وتتبع نشاط المبيعات اليومي.",
     ),
-    "no_inProgress_cashiers_desc": m79,
+    "no_inProgress_cashiers_desc": m82,
     "no_inProgress_cashiers_title": MessageLookupByLibrary.simpleMessage(
       "لا توجد ورديات قيد التنفيذ",
     ),
     "no_name": MessageLookupByLibrary.simpleMessage("لا يوجد اسم"),
-    "no_pending_cashiers_desc": m80,
+    "no_pending_cashiers_desc": m83,
     "no_pending_cashiers_title": MessageLookupByLibrary.simpleMessage(
       "لا يوجد صرافون معلقون",
     ),
@@ -3921,7 +3934,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الالتزامات لم تُسدد بعد",
     ),
     "ofEveryMonth": MessageLookupByLibrary.simpleMessage("من كل شهر"),
-    "ofTotal": m81,
+    "ofTotal": m84,
     "officeEquipments": MessageLookupByLibrary.simpleMessage(
       "المعدات المكتبية",
     ),
@@ -4035,8 +4048,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "تم الانتهاء من تفاصيل الطلب، ويتم التسليم حاليًا.",
         ),
-    "orderFromSourceName": m82,
-    "orderFromSourcename": m83,
+    "orderFromSourceName": m85,
+    "orderFromSourcename": m86,
     "orderModifiedDesc": MessageLookupByLibrary.simpleMessage(
       "تم تعديل الطلب. راجع التغييرات في \"التفاصيل\"",
     ),
@@ -4130,7 +4143,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الإجراءات الشاملة/الشاملة",
     ),
     "overallPerformance": MessageLookupByLibrary.simpleMessage("الأداء العام:"),
-    "overallPerformanceBreakdown": m84,
+    "overallPerformanceBreakdown": m87,
     "overviewMatrix": MessageLookupByLibrary.simpleMessage(
       "نظرة عامة - مصفوفة",
     ),
@@ -4203,9 +4216,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "جدول الإيقاف المؤقت",
     ),
     "paused": MessageLookupByLibrary.simpleMessage("متوقف مؤقتًا"),
-    "pausedSchedules": m85,
+    "pausedSchedules": m88,
     "payment": MessageLookupByLibrary.simpleMessage("الدفع"),
-    "paymentAggregtors": m86,
+    "paymentAggregtors": m89,
     "paymentDetailsView": MessageLookupByLibrary.simpleMessage(
       "عرض تفاصيل الدفع",
     ),
@@ -4224,7 +4237,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pendingApproval": MessageLookupByLibrary.simpleMessage(
       "في انتظار الموافقة",
     ),
-    "pendingApprovalFromSupplierYouWillBeNotifiedWhenTheyRespond": m87,
+    "pendingApprovalFromSupplierYouWillBeNotifiedWhenTheyRespond": m90,
     "pendingConfirmation": MessageLookupByLibrary.simpleMessage(
       "في انتظار التأكيد",
     ),
@@ -4255,7 +4268,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pendingOwnerApproval": MessageLookupByLibrary.simpleMessage(
       "في انتظار التأكيد من المالك",
     ),
-    "pendingProducts": m88,
+    "pendingProducts": m91,
     "pendingResolution": MessageLookupByLibrary.simpleMessage(
       "في انتظار القرار",
     ),
@@ -4452,7 +4465,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الإنتاجية لكل موظف",
     ),
     "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
-    "productsCount": m89,
+    "productsCount": m92,
     "productsCountValue": MessageLookupByLibrary.simpleMessage("1,247 منتج"),
     "productsDamagedDueToExternalFactors": MessageLookupByLibrary.simpleMessage(
       "المنتجات المتضررة بسبب عوامل خارجية:",
@@ -4472,7 +4485,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "productsRequiringClarification": MessageLookupByLibrary.simpleMessage(
       "المنتجات التي تتطلب التوضيح",
     ),
-    "productsRequiringClarificationCount": m90,
+    "productsRequiringClarificationCount": m93,
     "productsThatCannotBeUsedDueTo": MessageLookupByLibrary.simpleMessage(
       "المنتجات التي لا يمكن استخدامها للأسباب التالية:",
     ),
@@ -4551,7 +4564,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "الكميات دقيقة ومراجعتها",
     ),
     "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),
-    "quantityVarianceCount": m91,
+    "quantityVarianceCount": m94,
     "quantityWasted": MessageLookupByLibrary.simpleMessage("الكمية المهدرة:"),
     "quarterlyReview": MessageLookupByLibrary.simpleMessage("مراجعة ربع سنوية"),
     "quickAccessToProfileInfo": MessageLookupByLibrary.simpleMessage(
@@ -4563,7 +4576,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quickCashExpenseDesc": MessageLookupByLibrary.simpleMessage(
       "(نفقات صغيرة وسريعة ≤ 500 ريال سعودي، على سبيل المثال، سيارة أجرة ووجبة للموظفين)",
     ),
-    "quickExpenseForBranch": m92,
+    "quickExpenseForBranch": m95,
     "quickExpensesReportTitle": MessageLookupByLibrary.simpleMessage(
       "تقرير المصروفات السريعة",
     ),
@@ -4623,11 +4636,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "reassigned_by": MessageLookupByLibrary.simpleMessage(
       "تم إعادة التعيين بواسطة:",
     ),
-    "reassigned_by_another_cashier": m93,
+    "reassigned_by_another_cashier": m96,
     "reassigned_by_u": MessageLookupByLibrary.simpleMessage(
       "لقد قمت بإعادة تعيين هذا الوردية إلى موظف آخر.",
     ),
-    "reassigned_cashiers_desc": m94,
+    "reassigned_cashiers_desc": m97,
     "reassigned_cashiers_title": MessageLookupByLibrary.simpleMessage(
       "لا يوجد وردية معاد تعيينها",
     ),
@@ -4671,7 +4684,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "receiveOrderSummary": MessageLookupByLibrary.simpleMessage(
       "تلقي ملخص الطلب",
     ),
-    "receiveSuppliername": m95,
+    "receiveSuppliername": m98,
     "receiveThisOrder": MessageLookupByLibrary.simpleMessage("تلقي هذا الطلب"),
     "receiveWithoutPriorOrder": MessageLookupByLibrary.simpleMessage(
       "الاستلام بدون طلب مسبق",
@@ -4703,7 +4716,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "recipientIsHereInPerson": MessageLookupByLibrary.simpleMessage(
       "المتلقي هنا شخصيا",
     ),
-    "recipientSignedHandover": m96,
+    "recipientSignedHandover": m99,
     "record": MessageLookupByLibrary.simpleMessage("سجل"),
     "recordWasteDamage": MessageLookupByLibrary.simpleMessage(
       "سجل النفايات/الأضرار",
@@ -4725,7 +4738,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "❌تسجيل \"استهلاك الموظفين\" كهدر أو تلف",
         ),
     "recordingTime": MessageLookupByLibrary.simpleMessage("وقت التسجيل"),
-    "recordsCount": m97,
+    "recordsCount": m100,
     "recurringOrderScheduled": MessageLookupByLibrary.simpleMessage(
       "أمر متكرر مجدولة",
     ),
@@ -4828,7 +4841,7 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "rejectionEscalated": MessageLookupByLibrary.simpleMessage("تصاعد الرفض"),
     "relatedOrder": MessageLookupByLibrary.simpleMessage("الطلب ذو الصلة"),
-    "relocateWithin": m98,
+    "relocateWithin": m101,
     "remaining": MessageLookupByLibrary.simpleMessage("المتبقي"),
     "remainingAmount": MessageLookupByLibrary.simpleMessage("المتبقي"),
     "remainingBalanceAutoCalculated": MessageLookupByLibrary.simpleMessage(
@@ -4881,8 +4894,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم إرسال التقرير إلى البريد الإلكتروني بنجاح",
     ),
     "reportSubmitted": MessageLookupByLibrary.simpleMessage("تم تقديم التقرير"),
-    "reportSubmittedDesc": m99,
-    "reportSubmittedForReview": m100,
+    "reportSubmittedDesc": m102,
+    "reportSubmittedForReview": m103,
     "reportSummary": MessageLookupByLibrary.simpleMessage("ملخص التقرير"),
     "reportType": MessageLookupByLibrary.simpleMessage("نوع التقرير"),
     "reports": MessageLookupByLibrary.simpleMessage("التقارير"),
@@ -4943,7 +4956,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "requestedBy": MessageLookupByLibrary.simpleMessage("طلب بواسطة"),
     "requestedQty": MessageLookupByLibrary.simpleMessage("الكمية المطلوبة"),
     "requests": MessageLookupByLibrary.simpleMessage("الطلبات"),
-    "requestsCount": m101,
+    "requestsCount": m104,
     "requiredAction": MessageLookupByLibrary.simpleMessage("الإجراء المطلوب"),
     "requiredActions": MessageLookupByLibrary.simpleMessage(
       "الإجراءات المطلوبة",
@@ -4981,7 +4994,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "resolvedByBrandManager": MessageLookupByLibrary.simpleMessage(
       "تم الحل بواسطة مدير العلامة التجارية",
     ),
-    "resolvedOnDate": m102,
+    "resolvedOnDate": m105,
     "resolvedRefundReceived": MessageLookupByLibrary.simpleMessage(
       "تم الحل – تم استلام المبلغ المسترد",
     ),
@@ -5167,7 +5180,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reviewWillBeSentToManager": MessageLookupByLibrary.simpleMessage(
       "سيتم إرسالها للمدير للموافقة",
     ),
-    "reviewZonesDesc": m103,
+    "reviewZonesDesc": m106,
     "risk": MessageLookupByLibrary.simpleMessage("خطر"),
     "riskAnalysisAndFinancialSafety": MessageLookupByLibrary.simpleMessage(
       "تحليل المخاطر والسلامة المالية",
@@ -5204,7 +5217,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "salesPersintage": MessageLookupByLibrary.simpleMessage("نسبة المبيعات"),
     "sar": MessageLookupByLibrary.simpleMessage("ريال سعودي"),
     "sara": MessageLookupByLibrary.simpleMessage("سارة"),
-    "saraIsHandlingIt": m104,
+    "saraIsHandlingIt": m107,
     "sat": MessageLookupByLibrary.simpleMessage("جلس"),
     "save": MessageLookupByLibrary.simpleMessage("حفظ"),
     "save600Sar3Sarkg": MessageLookupByLibrary.simpleMessage(
@@ -5230,11 +5243,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "savedScenarioResult": MessageLookupByLibrary.simpleMessage(
       "نتيجة السيناريو المحفوظة",
     ),
-    "savedScenariosCount": m105,
+    "savedScenariosCount": m108,
     "savedTestResult": MessageLookupByLibrary.simpleMessage(
       "نتيجة الاختبار المحفوظة",
     ),
-    "savedTestsCount": m106,
+    "savedTestsCount": m109,
     "savings": MessageLookupByLibrary.simpleMessage("الادخار"),
     "scanCode": MessageLookupByLibrary.simpleMessage("رمز المسح"),
     "scenarioAnalysisInteractiveChart": MessageLookupByLibrary.simpleMessage(
@@ -5328,7 +5341,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "انظر تفاصيل التسليم",
     ),
     "seeDetails": MessageLookupByLibrary.simpleMessage("انظر التفاصيل"),
-    "seeDetailsOfManagerHandover": m107,
+    "seeDetailsOfManagerHandover": m110,
     "seeDifferenceThisMonthVsLastMonthInventory":
         MessageLookupByLibrary.simpleMessage(
           "شاهد الفرق بين مخزون هذا الشهر ومخزون الشهر الماضي:",
@@ -5395,8 +5408,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectedAssetsAreAllReady": MessageLookupByLibrary.simpleMessage(
       "الأصول المختارة كلها جاهزة للتسليم",
     ),
-    "selectedProductCount": m108,
-    "selectedProductsForTodaysInventory": m109,
+    "selectedProductCount": m111,
+    "selectedProductsForTodaysInventory": m112,
     "selection": MessageLookupByLibrary.simpleMessage("التحديد"),
     "sell": MessageLookupByLibrary.simpleMessage("بيع"),
     "send": MessageLookupByLibrary.simpleMessage("إرسال"),
@@ -5460,11 +5473,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "shiftCompleted": MessageLookupByLibrary.simpleMessage("اكتمل الوردية"),
     "shiftCounts": MessageLookupByLibrary.simpleMessage("عدد الورديات"),
-    "shiftCountsDaily": m110,
+    "shiftCountsDaily": m113,
     "shiftDateTitle": MessageLookupByLibrary.simpleMessage("تاريخ الوردية:"),
     "shiftDetails": MessageLookupByLibrary.simpleMessage("تفاصيل الوردية"),
     "shiftEnded": MessageLookupByLibrary.simpleMessage("انتهى الوردية"),
-    "shiftEndedDesc": m111,
+    "shiftEndedDesc": m114,
     "shiftEndedPendingHandover": MessageLookupByLibrary.simpleMessage(
       "انتهى الوردية، في انتظار التسليم النقدي",
     ),
@@ -5484,7 +5497,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shifts": MessageLookupByLibrary.simpleMessage("الورديات"),
     "shopOwner": MessageLookupByLibrary.simpleMessage("صاحب المحل"),
     "short": MessageLookupByLibrary.simpleMessage("قصير"),
-    "shortQuantityValue": m112,
+    "shortQuantityValue": m115,
     "shortTextMessageQuickAlert": MessageLookupByLibrary.simpleMessage(
       "تنبيه سريع برسالة نصية قصيرة",
     ),
@@ -5505,7 +5518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shortageToAllocate": MessageLookupByLibrary.simpleMessage(
       "العجز المطلوب توزيعه:",
     ),
-    "showAllPhotos": m113,
+    "showAllPhotos": m116,
     "showBranchesWithAtLeast80OfRequestedItems":
         MessageLookupByLibrary.simpleMessage(
           "إظهار الفروع التي تحتوي على 80% على الأقل من العناصر المطلوبة",
@@ -5566,7 +5579,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "تخطي التأكيد، تم الاتفاق عليه بالفعل مع المتلقي",
         ),
-    "slashWithTotalHrs": m114,
+    "slashWithTotalHrs": m117,
     "slideToPercentageOfPartialContainer": MessageLookupByLibrary.simpleMessage(
       "انتقل إلى النسبة المئوية للحاوية الجزئية",
     ),
@@ -5731,7 +5744,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "submitUpdate": MessageLookupByLibrary.simpleMessage("إرسال التحديث"),
     "submitted": MessageLookupByLibrary.simpleMessage("تم الإرسال"),
     "submittedByMe": MessageLookupByLibrary.simpleMessage("مقدم مني"),
-    "submittedFromBranchName": m115,
+    "submittedFromBranchName": m118,
     "submittingDailyClose": MessageLookupByLibrary.simpleMessage(
       "جارٍ إرسال اليومية...",
     ),
@@ -5760,12 +5773,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "supplierAvgResponseTime": MessageLookupByLibrary.simpleMessage(
       "متوسط وقت الاستجابة للمورد",
     ),
-    "supplierCredit": m116,
+    "supplierCredit": m119,
     "supplierCredit2": MessageLookupByLibrary.simpleMessage("ائتمان المورد/"),
     "supplierDeliveryIssue": MessageLookupByLibrary.simpleMessage(
       "مشكلة المورد/التسليم",
     ),
-    "supplierHasRequestedADeliveryDateTimeExtensionPendingYourApproval": m117,
+    "supplierHasRequestedADeliveryDateTimeExtensionPendingYourApproval": m120,
     "supplierInvoices": MessageLookupByLibrary.simpleMessage(
       "فواتير الموردين:",
     ),
@@ -5954,7 +5967,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "قد يكون هذا هو مالك المتجر التالي أو مدير العلامة التجارية أو رصيد عهدة الفرع.",
         ),
-    "thisCycleOrderCanceled": m118,
+    "thisCycleOrderCanceled": m121,
     "thisDecisionIsFinalAndCannotBeUndone":
         MessageLookupByLibrary.simpleMessage(
           "وهذا القرار نهائي ولا يمكن التراجع عنه.",
@@ -5973,18 +5986,18 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "thisMeansThe": MessageLookupByLibrary.simpleMessage("وهذا يعني"),
     "thisMonth": MessageLookupByLibrary.simpleMessage("هذا الشهر"),
-    "thisMonthSoFarMonth": m119,
-    "thisMonthsAchievements": m120,
-    "thisOrderWillRepeatOnEvery": m121,
-    "thisOrderWillRepeatOnEveryOfEveryMonth": m122,
+    "thisMonthSoFarMonth": m122,
+    "thisMonthsAchievements": m123,
+    "thisOrderWillRepeatOnEvery": m124,
+    "thisOrderWillRepeatOnEveryOfEveryMonth": m125,
     "thisRequestWillBeRejectedWhenYouClickConfirm":
         MessageLookupByLibrary.simpleMessage(
           "سيتم رفض هذا الطلب عند النقر فوق",
         ),
-    "thisWillSendTheHandoverBackToCashierBasedOnManagerFeedBack": m123,
+    "thisWillSendTheHandoverBackToCashierBasedOnManagerFeedBack": m126,
     "thu": MessageLookupByLibrary.simpleMessage("الخميس"),
     "time": MessageLookupByLibrary.simpleMessage("الوقت"),
-    "timeDiscrepancyReport": m124,
+    "timeDiscrepancyReport": m127,
     "timeLimit24Hours": MessageLookupByLibrary.simpleMessage(
       "الحد الزمني: 24 ساعة",
     ),
@@ -6012,14 +6025,14 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "toStart": MessageLookupByLibrary.simpleMessage("(للبدء)"),
     "today": MessageLookupByLibrary.simpleMessage("اليوم"),
-    "todayWithDate": m125,
+    "todayWithDate": m128,
     "todaysInventoryNotCompletedYet": MessageLookupByLibrary.simpleMessage(
       "مخزون اليوم لم يكتمل بعد",
     ),
     "todaysReceipt": MessageLookupByLibrary.simpleMessage("استلام اليوم"),
     "todaysSummary": MessageLookupByLibrary.simpleMessage("ملخص اليوم"),
     "tools": MessageLookupByLibrary.simpleMessage("أدوات"),
-    "toolsAndRecordsCount": m126,
+    "toolsAndRecordsCount": m129,
     "top10RecentExpenses": MessageLookupByLibrary.simpleMessage(
       "أعلى 10 نفقات حديثة",
     ),
@@ -6098,7 +6111,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "totalProfitability": MessageLookupByLibrary.simpleMessage(
       "الربحية الإجمالية",
     ),
-    "totalQuickExpenseCount": m127,
+    "totalQuickExpenseCount": m130,
     "totalQuickExpenseRequests": MessageLookupByLibrary.simpleMessage(
       "إجمالي طلبات المصروفات السريعة",
     ),
@@ -6146,7 +6159,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "transactions": MessageLookupByLibrary.simpleMessage("المعاملات"),
     "transfer": MessageLookupByLibrary.simpleMessage("نقل"),
     "transferAll": MessageLookupByLibrary.simpleMessage("نقل الكل"),
-    "transferAllAssets": m128,
+    "transferAllAssets": m131,
     "transferAmount": MessageLookupByLibrary.simpleMessage("مبلغ التحويل"),
     "transferAsset": MessageLookupByLibrary.simpleMessage("نقل الأصول"),
     "transferAssetDesc": MessageLookupByLibrary.simpleMessage(
@@ -6238,12 +6251,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "type": MessageLookupByLibrary.simpleMessage("اكتب"),
     "typeOfAsset": MessageLookupByLibrary.simpleMessage("نوع الأصل"),
-    "uApprovedTheHandoverFromCashier": m129,
+    "uApprovedTheHandoverFromCashier": m132,
     "uAreMakingCorrectionsToTheFinalShiftSubmission":
         MessageLookupByLibrary.simpleMessage(
           "أنت تقوم بإجراء تصحيحات على إرسال الوردية النهائية بناءً على طلب المحاسب.",
         ),
-    "uCantContinueThisShiftBecauseItHasBeenReassignedToAnother": m130,
+    "uCantContinueThisShiftBecauseItHasBeenReassignedToAnother": m133,
     "uCantTakeThisShift": MessageLookupByLibrary.simpleMessage(
       "لا يمكنك أن تأخذ هذا الوردية",
     ),
@@ -6257,7 +6270,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "uNeedToBeginTheShift": MessageLookupByLibrary.simpleMessage(
       "ستحتاج إلى بدء مناوبتك قبل أن تتمكن من إكمال التسليم النهائي.",
     ),
-    "uWillOverrideTheRejectionForm": m131,
+    "uWillOverrideTheRejectionForm": m134,
     "unauthorized": MessageLookupByLibrary.simpleMessage("غير مصرح به"),
     "unauthorizedDesc": MessageLookupByLibrary.simpleMessage(
       "انتهت صلاحية جلستك أو تم تسجيل خروجك. الرجاء تسجيل الدخول مرة أخرى للمتابعة.",
@@ -6345,7 +6358,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "varianceOrderIfAny": MessageLookupByLibrary.simpleMessage(
       "التباين (الطلب، إن وجد)",
     ),
-    "variancePendingApprovalDesc": m132,
+    "variancePendingApprovalDesc": m135,
     "varianceReasonWasAddedDuringHandover":
         MessageLookupByLibrary.simpleMessage(
           "تمت إضافة سبب التباين أثناء التسليم. انقر للعرض.",
@@ -6472,7 +6485,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wasteAndDamageRegistration": MessageLookupByLibrary.simpleMessage(
       "تسجيل النفايات والأضرار",
     ),
-    "wasteAndDamages": m133,
+    "wasteAndDamages": m136,
     "wasteColon": MessageLookupByLibrary.simpleMessage("النفايات:"),
     "wasteDamageDetailsColon": MessageLookupByLibrary.simpleMessage(
       "تفاصيل النفايات/الأضرار:",
@@ -6539,7 +6552,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "متى من المتوقع أن يتم دفع الرصيد المتبقي؟",
         ),
     "whenSelectedItemAvailableQuantityDropsToPersOfUsualLevelsNewOrderCreatedAutomatically":
-        m134,
+        m137,
     "whenWasThisInvoiceIssued": MessageLookupByLibrary.simpleMessage(
       "متى صدرت هذه الفاتورة",
     ),
@@ -6566,7 +6579,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "إدارة يوم العمل",
     ),
     "workDays": MessageLookupByLibrary.simpleMessage("أيام العمل:"),
-    "workHoursFrom_t0": m135,
+    "workHoursFrom_t0": m138,
     "workdaysLabel": MessageLookupByLibrary.simpleMessage("أيام العمل:"),
     "workhorses": MessageLookupByLibrary.simpleMessage("🐎 خيول العمل"),
     "workingShift": MessageLookupByLibrary.simpleMessage("وردية العمل"),
@@ -6577,14 +6590,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "أنت توافق على هذا التسليم من أمين الصندوق. سيتم قفل جميع السجلات ووضع علامة عليها كمكتملة.",
     ),
     "yearlyFilter": MessageLookupByLibrary.simpleMessage("سنوي"),
-    "yesterdayWithDate": m136,
+    "yesterdayWithDate": m139,
     "yesterdaysReport": MessageLookupByLibrary.simpleMessage("تقرير الأمس"),
     "you": MessageLookupByLibrary.simpleMessage("(أنت)"),
     "youAcceptedTheReassignedShift": MessageLookupByLibrary.simpleMessage(
       "لقد قبلت الوردية المعاد تعيينها. تم الآن نقل جميع السجلات والمسؤوليات إليك، وسيتم تتبع نشاطك من الآن فصاعدًا.",
     ),
-    "youAcceptedThisHandover": m137,
-    "youAcceptedYourPartAt": m138,
+    "youAcceptedThisHandover": m140,
+    "youAcceptedYourPartAt": m141,
     "youAcceptedYourResponsibility": MessageLookupByLibrary.simpleMessage(
       "لقد قبلت المسؤولية",
     ),
@@ -6631,7 +6644,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "يمكنك الاطلاع على الطلب الأصلي والتعديل الجديد بالضغط على زر \"التعديلات والتتبع\".",
         ),
-    "youCurrentlyHaveNZonesAdded": m139,
+    "youCurrentlyHaveNZonesAdded": m142,
     "youHaveApprovedThisHandover": MessageLookupByLibrary.simpleMessage(
       "لقد وافقت على هذا التسليم",
     ),
@@ -6700,18 +6713,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "youRejectedResponsibility": MessageLookupByLibrary.simpleMessage(
       "لقد رفضت المسؤولية",
     ),
-    "youRejectedThisHandover": m140,
-    "youRejectedYourPartAt": m141,
-    "youRequestedCashierToMakeCorrections": m142,
-    "youRequestedEmployeeToCorrect": m143,
+    "youRejectedThisHandover": m143,
+    "youRejectedYourPartAt": m144,
+    "youRequestedCashierToMakeCorrections": m145,
+    "youRequestedEmployeeToCorrect": m146,
     "youReviewAndConfirm": MessageLookupByLibrary.simpleMessage(
       "2. تقوم بالمراجعة والتأكيد",
     ),
     "youSavedThisExpenseToDraftOn": MessageLookupByLibrary.simpleMessage(
       "لقد قمت بحفظ هذه النفقات للمسودة على:",
     ),
-    "youSavedThisRequestToDraftOn": m144,
-    "youSubmittedADeliveryDateTimeExtensionPendingApprovalFromBranchName": m145,
+    "youSavedThisRequestToDraftOn": m147,
+    "youSubmittedADeliveryDateTimeExtensionPendingApprovalFromBranchName": m148,
     "youSubmittedThisRequest": MessageLookupByLibrary.simpleMessage(
       "لقد قدمت هذا الطلب",
     ),
@@ -6729,7 +6742,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تم إرسال تحديث حالة الأصل الخاص بك إلى الإدارة للموافقة عليه.",
     ),
     "yourComment": MessageLookupByLibrary.simpleMessage("تعليقك"),
-    "yourCorrectionRequestHasBeenSentToCashier": m146,
+    "yourCorrectionRequestHasBeenSentToCashier": m149,
     "yourCurrentCash": MessageLookupByLibrary.simpleMessage(
       "النقدية الحالية الخاصة بك",
     ),
@@ -6799,7 +6812,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "لقد نجحت في تصعيد رفض الإرجاع. سيقوم مدير العلامة التجارية أو الفريق المالي بمراجعة الأمر والرد عليك.",
         ),
-    "youveSuccessfullyTransferredAmountToBranchCustody": m147,
+    "youveSuccessfullyTransferredAmountToBranchCustody": m150,
     "zakattaxes": MessageLookupByLibrary.simpleMessage("الزكاة/الضرائب:"),
     "zone": MessageLookupByLibrary.simpleMessage("المنطقة"),
     "zoneApproved": MessageLookupByLibrary.simpleMessage(

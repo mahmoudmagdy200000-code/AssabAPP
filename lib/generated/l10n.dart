@@ -27936,6 +27936,46 @@ class S {
       args: [],
     );
   }
+
+  /// `Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy.`
+  String get menuEngineeringProxyBasisNote {
+    return Intl.message(
+      'Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy.',
+      name: 'menuEngineeringProxyBasisNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved invoice costs: {count}`
+  String menuEngineeringApprovedInvoiceCostsCount(int count) {
+    return Intl.message(
+      'Approved invoice costs: $count',
+      name: 'menuEngineeringApprovedInvoiceCostsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `PO price proxies (invoice unavailable): {count}`
+  String menuEngineeringPoProxyCostsCount(int count) {
+    return Intl.message(
+      'PO price proxies (invoice unavailable): $count',
+      name: 'menuEngineeringPoProxyCostsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `40% selling-price estimates: {count}`
+  String menuEngineeringEstimatedCostsCount(int count) {
+    return Intl.message(
+      '40% selling-price estimates: $count',
+      name: 'menuEngineeringEstimatedCostsCount',
+      desc: '',
+      args: [count],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

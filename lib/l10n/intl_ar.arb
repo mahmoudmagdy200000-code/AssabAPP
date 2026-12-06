@@ -3726,5 +3726,30 @@
   "approveLiabilityDialogBody": "تأكيد اعتماد المدير لتوزيع مسؤولية عجز الوردية حتى يمكن إرسال الإغلاق اليومي.",
   "approveLiabilitySelfShareNote": "يتضمن هذا التوزيع حصة مسؤولية مسندة إليك كمدير فرع. أكّد للاعتماد الصريح على حصتك.",
   "liabilityApprovedSuccess": "تم اعتماد مسؤولية العجز بنجاح. يمكنك الآن إرسال الإغلاق اليومي النهائي.",
-  "approveLiabilityAction": "اعتماد"
+  "approveLiabilityAction": "اعتماد",
+  "menuEngineeringProxyBasisNote": "تُستخدم كمية المخزون كمؤشر تقريبي للمبيعات. الربحية مبنية على هامش الوحدة التقريبي.",
+  "menuEngineeringApprovedInvoiceCostsCount": "تكاليف فواتير معتمدة: {count}",
+  "@menuEngineeringApprovedInvoiceCostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "menuEngineeringPoProxyCostsCount": "أسعار أوامر شراء تقريبية (الفاتورة غير متوفرة): {count}",
+  "@menuEngineeringPoProxyCostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "menuEngineeringEstimatedCostsCount": "تقديرات بنسبة 40% من سعر البيع: {count}",
+  "@menuEngineeringEstimatedCostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

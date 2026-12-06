@@ -65,6 +65,8 @@ class MenuEngineeringEntity extends Equatable {
   final String branchId;
   final String branchName;
   final int estimatedCostItemsCount;
+  final int? poProxyCostItemsCount;
+  final int? approvedInvoiceCostItemsCount;
   final MenuEngineeringOverviewItemEntity puzzles;
   final MenuEngineeringOverviewItemEntity stars;
   final MenuEngineeringOverviewItemEntity dogs;
@@ -84,6 +86,8 @@ class MenuEngineeringEntity extends Equatable {
     required this.branchId,
     required this.branchName,
     required this.estimatedCostItemsCount,
+    this.poProxyCostItemsCount,
+    this.approvedInvoiceCostItemsCount,
     required this.puzzles,
     required this.stars,
     required this.dogs,
@@ -95,7 +99,7 @@ class MenuEngineeringEntity extends Equatable {
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     year,
     month,
     monthName,
@@ -105,6 +109,8 @@ class MenuEngineeringEntity extends Equatable {
     branchId,
     branchName,
     estimatedCostItemsCount,
+    poProxyCostItemsCount,
+    approvedInvoiceCostItemsCount,
     puzzles,
     stars,
     dogs,
