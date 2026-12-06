@@ -203,7 +203,9 @@ void main() {
           'variance_amount': 0,
           'cash_from': 'Cashier Two',
           'responsibility_reviewed_at': null,
+          'updated_at': '2026-12-06T01:00:00Z',
         });
+        expect(withNullTimestamp.displayReviewedAt, isNull);
 
         await tester.pumpWidget(
           _buildTestApp(
@@ -216,6 +218,10 @@ void main() {
         expect(
           find.textContaining('You Accepted this handover on: Dec 5th, 2026'),
           findsOneWidget,
+        );
+        expect(
+          find.textContaining('Dec 6th, 2026'),
+          findsNothing,
         );
         expect(
           find.text('You Accepted this handover'),

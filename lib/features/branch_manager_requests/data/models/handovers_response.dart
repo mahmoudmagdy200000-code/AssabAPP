@@ -66,7 +66,6 @@ class HandoversResponseItem {
       responsibilityReviewedAt,
       acceptedAt,
       respondedAt,
-      updatedAt,
     ]) {
       if (candidate != null && candidate.trim().isNotEmpty) {
         return candidate.trim();
