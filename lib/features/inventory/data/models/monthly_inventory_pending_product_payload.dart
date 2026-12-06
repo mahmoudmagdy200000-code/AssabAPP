@@ -1,4 +1,5 @@
 import 'monthly_inventory_pending_products_response.dart';
+import 'monthly_inventory_quantity_parser.dart';
 
 class MonthlyInventoryPendingProductPayload {
   final String id;
@@ -6,7 +7,7 @@ class MonthlyInventoryPendingProductPayload {
   final String? purchaseOrderItemId;
   final String itemName;
   final String unit;
-  final double quantityInventory;
+  final double? quantityInventory;
   final String unitPrice;
   final String category;
   final String subcategory;
@@ -48,7 +49,9 @@ class MonthlyInventoryPendingProductPayload {
       purchaseOrderItemId: product['purchase_order_item_id'],
       itemName: product['item_name'],
       unit: product['unit'] as String,
-      quantityInventory: double.parse(product['quantity_inventory']),
+      quantityInventory: parseMonthlyInventoryQuantity(
+        product['quantity_inventory'],
+      ),
       unitPrice: (product['unit_price'] as String),
       category: product['category'],
       subcategory: product['subcategory'],
@@ -73,7 +76,7 @@ class MonthlyInventoryPendingProductPayload {
       purchaseOrderItemId: purchaseOrderItemId,
       itemName: itemName,
       unit: unit,
-      quantityInventory: quantityInventory.toInt(),
+      quantityInventory: quantityInventory,
       unitPrice: double.tryParse(unitPrice) ?? 0,
       category: category,
       subcategory: subcategory,

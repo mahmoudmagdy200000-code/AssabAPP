@@ -43,9 +43,7 @@ class _UpdateQtyMonthlyInventoryPendingProductsWidgetState
   void initState() {
     super.initState();
     _qtyController = TextEditingController(
-      text: widget.product.quantityInventory == 0
-          ? null
-          : widget.product.quantityInventory.toString(),
+      text: widget.product.quantityInventory?.toString() ?? '',
     );
   }
 
@@ -228,8 +226,15 @@ class _UpdateQtyMonthlyInventoryPendingProductsWidgetState
                                           child: CustomTextField(
                                             controller: _qtyController,
                                             hintText: '0',
-                                            keyboardType: TextInputType.number,
+                                            keyboardType:
+                                                const TextInputType.numberWithOptions(
+                                                  decimal: true,
+                                                ),
                                             onChanged: (value) {
+                                              final quantity = double.tryParse(
+                                                value,
+                                              );
+                                              if (quantity == null) return;
                                               context
                                                   .read<
                                                     UpdateQtyMonthlyInventoryBloc
@@ -242,11 +247,7 @@ class _UpdateQtyMonthlyInventoryPendingProductsWidgetState
                                                           widget.product.id,
                                                       request:
                                                           UpdateQtyMonthlyInventoryRequest(
-                                                            quantity:
-                                                                int.tryParse(
-                                                                  value,
-                                                                ) ??
-                                                                0,
+                                                            quantity: quantity,
                                                           ),
                                                     ),
                                                   );

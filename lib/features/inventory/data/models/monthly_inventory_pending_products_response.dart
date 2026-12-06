@@ -1,6 +1,8 @@
 import 'package:assab/core/di/dependency_injection.dart';
 import 'package:assab/core/helpers/shared_preferences_helper.dart';
 
+import 'monthly_inventory_quantity_parser.dart';
+
 class MonthlyInventoryPendingProductsResponse {
   final Map<String, MonthlyInventoryPendingProduct> productsMap;
 
@@ -36,7 +38,7 @@ class MonthlyInventoryPendingProduct {
   final String? purchaseOrderItemId;
   final String itemName;
   final String unit;
-  final int quantityInventory;
+  final double? quantityInventory;
   final double unitPrice;
   final String category;
   final String subcategory;
@@ -72,7 +74,9 @@ class MonthlyInventoryPendingProduct {
       purchaseOrderItemId: json['purchase_order_item_id'],
       itemName: json['item_name'],
       unit: json['unit'],
-      quantityInventory: json['quantity_inventory'],
+      quantityInventory: parseMonthlyInventoryQuantity(
+        json['quantity_inventory'],
+      ),
       unitPrice: (json['unit_price'] as num).toDouble(),
       category: json['category'],
       subcategory: json['subcategory'],

@@ -22,6 +22,16 @@ class MonthlyInventoryDetailsViewDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final totalInventoryValue =
+        details.products.isEmpty ||
+            details.products.any((product) => product.quantityInventory == null)
+        ? null
+        : details.products.fold<double>(
+            0,
+            (total, product) =>
+                total + product.unitPrice * product.quantityInventory!,
+          );
+
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,7 +222,9 @@ class MonthlyInventoryDetailsViewDetailsScreen extends StatelessWidget {
                             icon: AppAssets.box,
                             label: '${context.tr.quantity}:',
                             value: Text(
-                              '${details.products[index].quantityInventory.toInt()} ${details.products[index].unit}',
+                              details.products[index].quantityInventory == null
+                                  ? context.tr.unavailable
+                                  : '${details.products[index].quantityInventory} ${details.products[index].unit}',
                               style: AppStyles.s13W500.copyWith(
                                 color: context.customColor.text1,
                               ),
@@ -243,9 +255,9 @@ class MonthlyInventoryDetailsViewDetailsScreen extends StatelessWidget {
                         children: [
                           const SaudiRiyalSvgWidget(),
                           Text(
-                            details.products.isNotEmpty
-                                ? '${details.products.map((e) => e.unitPrice * e.quantityInventory).reduce((a, b) => a + b).toStringAsFixed(2)} ${context.tr.sar}'
-                                : '0',
+                            totalInventoryValue == null
+                                ? context.tr.unavailable
+                                : '${totalInventoryValue.toStringAsFixed(2)} ${context.tr.sar}',
                             style: AppStyles.s20W600.copyWith(
                               color: context.customColor.text1,
                             ),
