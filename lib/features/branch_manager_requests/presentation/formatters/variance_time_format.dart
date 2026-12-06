@@ -1,10 +1,13 @@
 import 'package:intl/intl.dart';
 
 String formatDateWithTime(String? date) {
-  if (date == null || date.isEmpty) {
+  if (date == null || date.trim().isEmpty) {
     return '';
   }
-  final parsedDate = DateTime.parse(date);
+  final parsedDate = DateTime.tryParse(date.trim())?.toLocal();
+  if (parsedDate == null) {
+    return date.trim();
+  }
 
   final day = parsedDate.day;
   final suffix = _getDaySuffix(day);

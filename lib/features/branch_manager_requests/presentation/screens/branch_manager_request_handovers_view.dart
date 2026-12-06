@@ -12,6 +12,7 @@ import 'package:assab/core/widgets/saudi_riyal_svg_widget.dart';
 import 'package:assab/features/branch_manager_requests/data/models/handovers_response.dart';
 import 'package:assab/features/shift_module_features/shift_management/data/mapper/shift/shift_details/handover_status_ui_mapper.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/cubits/validation/validation_cubit.dart';
 import '../../../../core/di/dependency_injection.dart';
@@ -158,6 +159,7 @@ class _BranchManagerRequestHandoversViewState
                               ? 'Receipt ID'
                               : 'رقم الإيصال',
                           value: orders[index].receiptId!,
+                          copyable: true,
                         ),
                       if (orders[index].status != HandoverStatus.pending)
                         Container(
@@ -171,7 +173,7 @@ class _BranchManagerRequestHandoversViewState
                           child: Text(
                             orders[index].status.handoverRequestsTextDesc(
                               formatDateWithTime(
-                                orders[index].responsibilityReviewedAt,
+                                orders[index].displayReviewedAt,
                               ),
                             ),
                             style: AppStyles.s14W400.copyWith(
@@ -250,17 +252,20 @@ class _BranchManagerRequestHandoversViewState
                             ],
                           )
                         else if (_effectiveRole == UserType.branchManager)
-                          Padding(
-                            padding: EdgeInsets.symmetric(vertical: 8.h),
-                            child: Text(
-                              Localizations.localeOf(context)
-                                      .languageCode
-                                      .startsWith('en')
-                                  ? 'Awaiting confirmation from designated recipient'
-                                  : 'بانتظار اعتماد المستلم المحدد',
-                              textAlign: TextAlign.center,
-                              style: AppStyles.s13W500.copyWith(
-                                color: context.customColor.text2,
+                          SizedBox(
+                            width: double.infinity,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 8.h),
+                              child: Text(
+                                Localizations.localeOf(context)
+                                        .languageCode
+                                        .startsWith('en')
+                                    ? 'Awaiting confirmation from designated recipient'
+                                    : 'بانتظار اعتماد المستلم المحدد',
+                                textAlign: TextAlign.center,
+                                style: AppStyles.s13W500.copyWith(
+                                  color: context.customColor.text3,
+                                ),
                               ),
                             ),
                           ),
@@ -293,14 +298,43 @@ class _BranchManagerRequestHandoversViewState
       ),
     );
   }
+  void _copyReceiptId(BuildContext context, String receiptId) {
+    Clipboard.setData(ClipboardData(text: receiptId));
+    final isEnglish =
+        Localizations.localeOf(context).languageCode.startsWith('en');
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            isEnglish ? 'Receipt ID copied' : 'تم نسخ رقم الإيصال',
+          ),
+          duration: const Duration(seconds: 2),
+        ),
+      );
+  }
+
   Widget _buildRowItem({
     required BuildContext context,
     required String asset,
     required String title,
     required String value,
     bool isCurrancy = false,
+    bool copyable = false,
   }) {
+    final isEnglish =
+        Localizations.localeOf(context).languageCode.startsWith('en');
+
+    final valueWidget = Text(
+      value,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      textAlign: TextAlign.end,
+      style: AppStyles.s13W500.copyWith(color: context.customColor.text1),
+    );
+
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         AppSvg(
           assetName: asset,
@@ -312,17 +346,51 @@ class _BranchManagerRequestHandoversViewState
         ),
         8.horizontalSpace,
         Flexible(
+          flex: 4,
+          fit: FlexFit.loose,
           child: Text(
             title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: AppStyles.s13W400.copyWith(color: context.customColor.text3),
           ),
         ),
         8.horizontalSpace,
-        if (isCurrancy) const SaudiRiyalSvgWidget(),
-        Text(
-          value,
-          style: AppStyles.s13W500.copyWith(color: context.customColor.text1),
+        if (isCurrancy) ...[
+          const SaudiRiyalSvgWidget(),
+          4.horizontalSpace,
+        ],
+        Expanded(
+          flex: 5,
+          child: copyable
+              ? Tooltip(
+                  message: value,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(4.r),
+                    onTap: () => _copyReceiptId(context, value),
+                    child: valueWidget,
+                  ),
+                )
+              : valueWidget,
         ),
+        if (copyable) ...[
+          4.horizontalSpace,
+          Tooltip(
+            message: isEnglish ? 'Copy Receipt ID' : 'نسخ رقم الإيصال',
+            child: InkWell(
+              borderRadius: BorderRadius.circular(6.r),
+              onTap: () => _copyReceiptId(context, value),
+              child: Padding(
+                padding: EdgeInsets.all(4.r),
+                child: Icon(
+                  Icons.copy_rounded,
+                  size: 16.r,
+                  color: context.customColor.text3,
+                ),
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

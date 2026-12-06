@@ -41,14 +41,27 @@ extension HandoverStatusUIMapper on HandoverStatus {
   }
 
   String handoverRequestsTextDesc(String? dateAndTime) {
+    final trimmed = dateAndTime?.trim() ?? '';
     switch (this) {
       case HandoverStatus.pending:
-        return S.current.handoverPendingDesc(dateAndTime ?? '');
+        return S.current.handoverPendingDesc(trimmed);
       case HandoverStatus.accepted:
-        return S.current.youAcceptedThisHandover(dateAndTime ?? '');
+        if (trimmed.isEmpty) {
+          return S.current
+              .youAcceptedThisHandover('')
+              .replaceFirst(RegExp(r'\s+(on|في):\s*$'), '')
+              .trim();
+        }
+        return S.current.youAcceptedThisHandover(trimmed);
       case HandoverStatus.rejected:
       case HandoverStatus.rejectedFinal:
-        return S.current.youRejectedThisHandover(dateAndTime ?? '');
+        if (trimmed.isEmpty) {
+          return S.current
+              .youRejectedThisHandover('')
+              .replaceFirst(RegExp(r'\s+(on|في):\s*$'), '')
+              .trim();
+        }
+        return S.current.youRejectedThisHandover(trimmed);
       case HandoverStatus.notSubmitted:
         return S.current.noHandoverSubmittedYet;
     }
