@@ -31,14 +31,18 @@ class ProfitVsCashReconciliationSupplierObligationsDetailsBottomSheet
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              S.of(context).supplierObligationsDetails,
+              Localizations.localeOf(context).languageCode == 'ar'
+                  ? 'تفاصيل فواتير الموردين المعلقة'
+                  : 'Pending Supplier Invoices',
               style: AppStyles.s16W500.copyWith(
                 color: context.customColor.text1,
               ),
             ),
             5.verticalSpace,
             Text(
-              'Supplier Obligations Details — Breakdown',
+              Localizations.localeOf(context).languageCode == 'ar'
+                  ? 'حالة السداد تُتابع في النظام المحاسبي الخارجي.'
+                  : 'Payment status is tracked in the external accounting system.',
               style: AppStyles.s12W400.copyWith(
                 color: context.customColor.text3,
               ),
@@ -134,7 +138,9 @@ class ProfitVsCashReconciliationSupplierObligationsDetailsBottomSheet
             ContainerCustomTextField(
               borderColor: Colors.transparent,
               child: Text(
-                data.reason,
+                Localizations.localeOf(context).languageCode == 'ar'
+                    ? 'الفواتير المعلقة المسجلة في عصب لا تؤكد حالة السداد. تُتابع حالة السداد في النظام المحاسبي الخارجي.'
+                    : 'Pending invoices recorded in Assab do not confirm payment status. Payment is tracked in the external accounting system.',
                 style: AppStyles.s14W500.copyWith(
                   color: context.customColor.text1,
                 ),

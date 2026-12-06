@@ -38,17 +38,19 @@ class PendingSalesEntity extends Equatable {
 
 class RentPaidEntity extends Equatable {
   final double amount;
-  final double paidAmount;
-  final double shownInProfits;
+  final double? paidAmount;
+  final double? shownInProfits;
+  final String reason;
 
   const RentPaidEntity({
     required this.amount,
     required this.paidAmount,
     required this.shownInProfits,
+    required this.reason,
   });
 
   @override
-  List<Object> get props => [amount, paidAmount, shownInProfits];
+  List<Object?> get props => [amount, paidAmount, shownInProfits, reason];
 }
 
 class PreviousExpenseReconciliationEntity extends Equatable {
@@ -163,10 +165,7 @@ class AccruedSalaryItemEntity extends Equatable {
   final String name;
   final double amount;
 
-  const AccruedSalaryItemEntity({
-    required this.name,
-    required this.amount,
-  });
+  const AccruedSalaryItemEntity({required this.name, required this.amount});
 
   @override
   List<Object> get props => [name, amount];
@@ -175,16 +174,20 @@ class AccruedSalaryItemEntity extends Equatable {
 class AccruedSalariesEntity extends Equatable {
   final double total;
   final String reason;
+  final bool isEstimated;
+  final String source;
   final List<AccruedSalaryItemEntity> items;
 
   const AccruedSalariesEntity({
     required this.total,
     required this.reason,
+    required this.isEstimated,
+    required this.source,
     required this.items,
   });
 
   @override
-  List<Object> get props => [total, reason, items];
+  List<Object> get props => [total, reason, isEstimated, source, items];
 }
 
 class FinalResultInfoEntity extends Equatable {
@@ -198,9 +201,11 @@ class FinalResultInfoEntity extends Equatable {
 
 class ProfitVsCashReconciliationEntity extends Equatable {
   final String dateRangeLabel;
-  final double monthlyProfits;
+  final double? monthlyProfits;
   final double currentCash;
-  final double difference;
+  final double? difference;
+  final String cogsStatus;
+  final String cogsUnavailableReason;
   final PendingSalesEntity pendingSales;
   final RentPaidEntity rentPaid;
   final PreviousExpenseReconciliationEntity previousExpenseReconciliation;
@@ -218,6 +223,8 @@ class ProfitVsCashReconciliationEntity extends Equatable {
     required this.monthlyProfits,
     required this.currentCash,
     required this.difference,
+    required this.cogsStatus,
+    required this.cogsUnavailableReason,
     required this.pendingSales,
     required this.rentPaid,
     required this.previousExpenseReconciliation,
@@ -232,11 +239,13 @@ class ProfitVsCashReconciliationEntity extends Equatable {
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     dateRangeLabel,
     monthlyProfits,
     currentCash,
     difference,
+    cogsStatus,
+    cogsUnavailableReason,
     pendingSales,
     rentPaid,
     previousExpenseReconciliation,

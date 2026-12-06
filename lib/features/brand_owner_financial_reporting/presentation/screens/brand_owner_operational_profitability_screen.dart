@@ -226,7 +226,9 @@ class _BrandOwnerOperationalProfitabilityScreenState
               _buildRow(
                 context: context,
                 title: S.of(context).operatingProfit,
-                value: NumberFormat('#,###').format(core.operatingProfit),
+                value: core.operatingProfit == null
+                    ? S.current.unavailable
+                    : NumberFormat('#,###').format(core.operatingProfit),
                 icon: AppAssets.target,
                 anotherWidget: _buildChangeIndicator(
                   context: context,
@@ -238,7 +240,9 @@ class _BrandOwnerOperationalProfitabilityScreenState
               _buildRow(
                 context: context,
                 title: S.of(context).ebitda,
-                value: NumberFormat('#,###').format(core.ebitda),
+                value: core.ebitda == null
+                    ? S.current.unavailable
+                    : NumberFormat('#,###').format(core.ebitda),
                 icon: AppAssets.viewReports,
                 anotherWidget: _buildChangeIndicator(
                   context: context,
@@ -250,7 +254,9 @@ class _BrandOwnerOperationalProfitabilityScreenState
               _buildRow(
                 context: context,
                 title: S.of(context).grossProfitMargin,
-                value: NumberFormat('#,###').format(core.grossProfitMargin),
+                value: core.grossProfitMargin == null
+                    ? S.current.unavailable
+                    : NumberFormat('#,###').format(core.grossProfitMargin),
                 icon: AppAssets.chart,
                 anotherWidget: _buildChangeIndicator(
                   context: context,
@@ -262,7 +268,9 @@ class _BrandOwnerOperationalProfitabilityScreenState
               _buildRow(
                 context: context,
                 title: S.of(context).returnOnSales,
-                value: '${core.returnOnSales.toStringAsFixed(1)}%',
+                value: core.returnOnSales == null
+                    ? S.current.unavailable
+                    : '${core.returnOnSales!.toStringAsFixed(1)}%',
                 showCurrency: false,
                 icon: AppAssets.viewReports,
                 anotherWidget: Text(
@@ -315,7 +323,8 @@ class _BrandOwnerOperationalProfitabilityScreenState
               _buildRow(
                 context: context,
                 title: S.of(context).laborCost,
-                value: '${efficiency.laborCost.toStringAsFixed(1)}%',
+                value:
+                    '${efficiency.laborCost.toStringAsFixed(1)}% (${S.current.estimatedAllocation})',
                 showCurrency: false,
                 icon: AppAssets.over,
                 anotherWidget: Text(
@@ -329,8 +338,9 @@ class _BrandOwnerOperationalProfitabilityScreenState
               _buildRow(
                 context: context,
                 title: S.of(context).inventoryTurnover,
-                value:
-                    '${efficiency.inventoryTurnover.toStringAsFixed(0)} ${efficiency.inventoryTurnoverUnit}',
+                value: efficiency.inventoryTurnover == null
+                    ? S.current.unavailable
+                    : '${efficiency.inventoryTurnover!.toStringAsFixed(0)} ${efficiency.inventoryTurnoverUnit}',
                 showCurrency: false,
                 icon: AppAssets.recurringOrders,
               ),
@@ -381,8 +391,9 @@ class _BrandOwnerOperationalProfitabilityScreenState
                 context: context,
                 icon: AppAssets.chart,
                 title: S.of(context).profitMargin,
-                yourValue:
-                    '${benchmark.profitMarginYourRestaurant.toStringAsFixed(1)}%',
+                yourValue: benchmark.profitMarginYourRestaurant == null
+                    ? S.current.unavailable
+                    : '${benchmark.profitMarginYourRestaurant!.toStringAsFixed(1)}%',
                 industryValue:
                     '${benchmark.profitMarginIndustry.toStringAsFixed(1)}%',
               ),
@@ -391,7 +402,7 @@ class _BrandOwnerOperationalProfitabilityScreenState
                 icon: AppAssets.power,
                 title: S.of(context).laborCost,
                 yourValue:
-                    '${benchmark.laborCostYourRestaurant.toStringAsFixed(1)}%',
+                    '${benchmark.laborCostYourRestaurant.toStringAsFixed(1)}% (${S.current.estimatedAllocation})',
                 industryValue:
                     '${benchmark.laborCostIndustry.toStringAsFixed(1)}%',
               ),
@@ -399,8 +410,10 @@ class _BrandOwnerOperationalProfitabilityScreenState
                 context: context,
                 icon: AppAssets.box,
                 title: S.of(context).inventoryTurnover,
-                yourValue: benchmark.inventoryTurnoverYourRestaurant
-                    .toStringAsFixed(0),
+                yourValue: benchmark.inventoryTurnoverYourRestaurant == null
+                    ? S.current.unavailable
+                    : benchmark.inventoryTurnoverYourRestaurant!
+                          .toStringAsFixed(0),
                 industryValue: benchmark.inventoryTurnoverIndustry
                     .toStringAsFixed(0),
               ),
@@ -479,9 +492,15 @@ class _BrandOwnerOperationalProfitabilityScreenState
 
   Widget _buildChangeIndicator({
     required BuildContext context,
-    required double value,
-    required bool isPositive,
+    required double? value,
+    required bool? isPositive,
   }) {
+    if (value == null || isPositive == null) {
+      return Text(
+        S.current.unavailable,
+        style: AppStyles.s13W500.copyWith(color: context.customColor.text3),
+      );
+    }
     return Row(
       spacing: 5.r,
       mainAxisSize: MainAxisSize.min,

@@ -3281,6 +3281,12 @@
   "noncashExpenses": "Non-Cash Expenses",
   "supplierInvoices": "Supplier invoices:",
   "accruedSalaries": "Accrued salaries:",
+  "estimatedRentUtilitiesAllocation": "Estimated rent & utilities allocation",
+  "estimatedSalaryAllocation": "Estimated salary allocation",
+  "estimatedAllocation": "Estimated allocation",
+  "menuEngineeringDataBasis": "Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy. Items with cost estimated at 40% of selling price: ",
+  "stockQuantityProxySalesLabel": "Stock quantity proxy; not recorded sales",
+  "savedSalesQuantityBasisUnavailable": "Historical sales quantity basis was not recorded",
   "obligationsNotYetPaid": "Obligations Not Yet Paid",
   "finalResult": "Final Result",
   "yourExpectedCash": "Your Expected Cash",
@@ -3715,5 +3721,30 @@
   "approveLiabilityDialogBody": "Confirm manager approval of the shift shortage responsibility allocation so daily close can proceed.",
   "approveLiabilitySelfShareNote": "This allocation includes a responsibility share assigned to you as Branch Manager. Confirm to approve your share explicitly.",
   "liabilityApprovedSuccess": "Shortage liability approved. You can now submit the final daily close.",
-  "approveLiabilityAction": "Approve"
+  "approveLiabilityAction": "Approve",
+  "menuEngineeringProxyBasisNote": "Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy.",
+  "menuEngineeringApprovedInvoiceCostsCount": "Approved invoice costs: {count}",
+  "@menuEngineeringApprovedInvoiceCostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "menuEngineeringPoProxyCostsCount": "PO price proxies (invoice unavailable): {count}",
+  "@menuEngineeringPoProxyCostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "menuEngineeringEstimatedCostsCount": "40% selling-price estimates: {count}",
+  "@menuEngineeringEstimatedCostsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

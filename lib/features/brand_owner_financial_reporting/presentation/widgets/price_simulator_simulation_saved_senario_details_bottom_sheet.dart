@@ -42,7 +42,10 @@ class PriceSimulatorSimulationSavedSenarioDetailsBottomSheet
     >(
       listener: (context, state) {
         if (state is PriceSimulatorScenarioDetailsExportSuccess) {
-          AppSnackBar.showSuccess(context, S.current.followupReportExportedSuccessfully);
+          AppSnackBar.showSuccess(
+            context,
+            S.current.followupReportExportedSuccessfully,
+          );
           getIt<DownloadService>().downloadFile(
             url: state.fileUrl,
             fileName: state.fileUrl.split('/').last,
@@ -408,8 +411,15 @@ class PriceSimulatorSimulationSavedSenarioDetailsBottomSheet
             context: context,
             title: S.of(context).productionCost,
             assetName: AppAssets.expenseSvg,
-            value: result.productionCost.toStringAsFixed(1),
+            value: result.productionCost.toStringAsFixed(2),
             showCurrency: true,
+          ),
+          4.verticalSpace,
+          Text(
+            Localizations.localeOf(context).languageCode == 'ar'
+                ? 'مصدر التكلفة غير محفوظ في السيناريو. استخدم الرقم كمدخل تقديري للمحاكاة فقط.'
+                : 'The saved scenario does not retain cost provenance. Treat this as a simulation input only.',
+            style: AppStyles.s12W400.copyWith(color: context.customColor.text3),
           ),
           10.verticalSpace,
           const CustomDivider(),
@@ -419,6 +429,12 @@ class PriceSimulatorSimulationSavedSenarioDetailsBottomSheet
             title: S.of(context).currentMonthlySales,
             assetName: AppAssets.formula,
             value: '${result.currentMonthlySales} pieces',
+          ),
+          Text(
+            result.currentMonthlySalesBasis == 'not_recorded_for_saved_scenario'
+                ? S.of(context).savedSalesQuantityBasisUnavailable
+                : S.of(context).stockQuantityProxySalesLabel,
+            style: AppStyles.s12W400.copyWith(color: context.customColor.text3),
           ),
           10.verticalSpace,
           const CustomDivider(),

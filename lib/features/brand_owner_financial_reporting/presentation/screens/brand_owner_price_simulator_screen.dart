@@ -703,9 +703,29 @@ class _BrandOwnerPriceSimulatorScreenState
             context: context,
             title: S.of(context).productionCost,
             assetName: AppAssets.expenseSvg,
-            value: itemInfo.productionCost.toStringAsFixed(1),
+            value: itemInfo.productionCost.toStringAsFixed(2),
             showCurrency: true,
           ),
+          if (itemInfo.productionCostIsEstimated != null) ...[
+            4.verticalSpace,
+            Text(
+              itemInfo.productionCostIsEstimated == true
+                  ? (Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'تقدير بنسبة 40٪ من سعر البيع لعدم توفر تكلفة شراء مستلمة.'
+                        : 'Estimated at 40% of selling price because no received purchase cost is available.')
+                  : itemInfo.productionCostSource ==
+                        'latest_approved_invoice_cost'
+                  ? (Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'تكلفة فاتورة معتمدة من طلب شراء مغلق.'
+                        : 'Approved invoice cost from a closed purchase order.')
+                  : (Localizations.localeOf(context).languageCode == 'ar'
+                        ? 'سعر طلب الشراء التقريبي من طلب مغلق (تكلفة الفاتورة النهائية غير متوفرة).'
+                        : 'Purchase order unit price proxy from a closed order (final invoice cost unavailable).'),
+              style: AppStyles.s12W400.copyWith(
+                color: context.customColor.text3,
+              ),
+            ),
+          ],
           10.verticalSpace,
           const CustomDivider(),
           10.verticalSpace,
@@ -714,6 +734,10 @@ class _BrandOwnerPriceSimulatorScreenState
             title: S.of(context).currentMonthlySales,
             assetName: AppAssets.custody,
             value: '${itemInfo.currentMonthlySales} Pieces',
+          ),
+          Text(
+            S.of(context).stockQuantityProxySalesLabel,
+            style: AppStyles.s12W400.copyWith(color: context.customColor.text3),
           ),
           10.verticalSpace,
           const CustomDivider(),

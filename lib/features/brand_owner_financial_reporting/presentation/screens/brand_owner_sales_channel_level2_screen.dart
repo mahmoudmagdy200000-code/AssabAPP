@@ -306,10 +306,14 @@ class _BrandOwnerSalesChannelLevel2ScreenState
                               _buildDetailRow(
                                 context,
                                 label: S.of(context).profitability,
-                                amount: item.profitabilityAmount
-                                    .toStringAsFixed(0),
-                                percentage:
-                                    '${item.profitabilityPercentage.toStringAsFixed(0)}%',
+                                amount:
+                                    item.profitabilityAmount?.toStringAsFixed(
+                                      0,
+                                    ) ??
+                                    S.of(context).unavailable,
+                                percentage: item.profitabilityAmount == null
+                                    ? S.of(context).unavailable
+                                    : '${item.profitabilityPercentage.toStringAsFixed(0)}%',
                               ),
                               15.verticalSpace,
                               Row(

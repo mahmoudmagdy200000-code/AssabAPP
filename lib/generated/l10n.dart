@@ -23902,6 +23902,66 @@ class S {
     );
   }
 
+  /// `Estimated rent & utilities allocation`
+  String get estimatedRentUtilitiesAllocation {
+    return Intl.message(
+      'Estimated rent & utilities allocation',
+      name: 'estimatedRentUtilitiesAllocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Estimated salary allocation`
+  String get estimatedSalaryAllocation {
+    return Intl.message(
+      'Estimated salary allocation',
+      name: 'estimatedSalaryAllocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Estimated allocation`
+  String get estimatedAllocation {
+    return Intl.message(
+      'Estimated allocation',
+      name: 'estimatedAllocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy. Items with cost estimated at 40% of selling price: `
+  String get menuEngineeringDataBasis {
+    return Intl.message(
+      'Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy. Items with cost estimated at 40% of selling price: ',
+      name: 'menuEngineeringDataBasis',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Stock quantity proxy; not recorded sales`
+  String get stockQuantityProxySalesLabel {
+    return Intl.message(
+      'Stock quantity proxy; not recorded sales',
+      name: 'stockQuantityProxySalesLabel',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Historical sales quantity basis was not recorded`
+  String get savedSalesQuantityBasisUnavailable {
+    return Intl.message(
+      'Historical sales quantity basis was not recorded',
+      name: 'savedSalesQuantityBasisUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Obligations Not Yet Paid`
   String get obligationsNotYetPaid {
     return Intl.message(
@@ -27874,6 +27934,46 @@ class S {
       name: 'approveLiabilityAction',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy.`
+  String get menuEngineeringProxyBasisNote {
+    return Intl.message(
+      'Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy.',
+      name: 'menuEngineeringProxyBasisNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Approved invoice costs: {count}`
+  String menuEngineeringApprovedInvoiceCostsCount(int count) {
+    return Intl.message(
+      'Approved invoice costs: $count',
+      name: 'menuEngineeringApprovedInvoiceCostsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `PO price proxies (invoice unavailable): {count}`
+  String menuEngineeringPoProxyCostsCount(int count) {
+    return Intl.message(
+      'PO price proxies (invoice unavailable): $count',
+      name: 'menuEngineeringPoProxyCostsCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `40% selling-price estimates: {count}`
+  String menuEngineeringEstimatedCostsCount(int count) {
+    return Intl.message(
+      '40% selling-price estimates: $count',
+      name: 'menuEngineeringEstimatedCostsCount',
+      desc: '',
+      args: [count],
     );
   }
 }

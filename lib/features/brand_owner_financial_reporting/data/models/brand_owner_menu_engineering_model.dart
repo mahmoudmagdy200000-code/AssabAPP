@@ -72,6 +72,9 @@ class MenuEngineeringModel extends MenuEngineeringEntity {
     required super.comparedMonthName,
     required super.branchId,
     required super.branchName,
+    required super.estimatedCostItemsCount,
+    super.poProxyCostItemsCount,
+    super.approvedInvoiceCostItemsCount,
     required super.puzzles,
     required super.stars,
     required super.dogs,
@@ -94,6 +97,12 @@ class MenuEngineeringModel extends MenuEngineeringEntity {
       comparedMonthName: data['compared_month_name']?.toString() ?? '',
       branchId: data['branch_id']?.toString() ?? '',
       branchName: data['branch_name']?.toString() ?? '',
+      estimatedCostItemsCount:
+          (data['estimated_cost_items_count'] as num?)?.toInt() ?? 0,
+      poProxyCostItemsCount:
+          (data['po_proxy_cost_items_count'] as num?)?.toInt(),
+      approvedInvoiceCostItemsCount:
+          (data['approved_invoice_cost_items_count'] as num?)?.toInt(),
       puzzles: MenuEngineeringOverviewItemModel.fromJson(
         data['puzzles'] as Map<String, dynamic>? ?? {},
       ),

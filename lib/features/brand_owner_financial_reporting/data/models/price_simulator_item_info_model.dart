@@ -6,7 +6,10 @@ class PriceSimulatorItemInfoModel extends PriceSimulatorItemInfoEntity {
     required super.itemName,
     required super.currentSellingPrice,
     required super.productionCost,
+    required super.productionCostIsEstimated,
+    required super.productionCostSource,
     required super.currentMonthlySales,
+    required super.currentMonthlySalesBasis,
     required super.expectedGrowthPercentage,
   });
 
@@ -21,9 +24,13 @@ class PriceSimulatorItemInfoModel extends PriceSimulatorItemInfoEntity {
               .toDouble(),
       productionCost: (data['production_cost'] ?? data['productionCost'] ?? 0)
           .toDouble(),
+      productionCostIsEstimated: data['production_cost_is_estimated'] as bool?,
+      productionCostSource: data['production_cost_source']?.toString() ?? '',
       currentMonthlySales:
           (data['current_monthly_sales'] ?? data['currentMonthlySales'] ?? 0)
               .toInt(),
+      currentMonthlySalesBasis:
+          data['current_monthly_sales_basis']?.toString() ?? '',
       expectedGrowthPercentage:
           (data['expected_growth_percentage'] ??
                   data['expectedGrowthPercentage'] ??
@@ -37,7 +44,10 @@ class PriceSimulatorItemInfoModel extends PriceSimulatorItemInfoEntity {
     'item_name': itemName,
     'current_selling_price': currentSellingPrice,
     'production_cost': productionCost,
+    'production_cost_is_estimated': productionCostIsEstimated,
+    'production_cost_source': productionCostSource,
     'current_monthly_sales': currentMonthlySales,
+    'current_monthly_sales_basis': currentMonthlySalesBasis,
     'expected_growth_percentage': expectedGrowthPercentage,
   };
 }

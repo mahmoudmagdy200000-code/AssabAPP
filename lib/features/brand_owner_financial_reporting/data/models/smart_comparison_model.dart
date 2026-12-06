@@ -1,6 +1,11 @@
 import '../../domain/entities/smart_comparison_entity.dart';
 import '../../domain/enums/brand_owner_smart_compare_type_enum.dart';
 
+double? _optionalAmount(Map<String, dynamic> json, String key) {
+  if (!json.containsKey(key)) return 0.0;
+  return (json[key] as num?)?.toDouble();
+}
+
 class SmartComparisonSummaryModel extends SmartComparisonSummaryEntity {
   const SmartComparisonSummaryModel({
     required super.totalSales,
@@ -8,19 +13,22 @@ class SmartComparisonSummaryModel extends SmartComparisonSummaryEntity {
     required super.totalProfitabilityPercentage,
     required super.netProfitPercentage,
     required super.profitMarginPercentage,
+    super.cogsStatus,
+    super.cogsUnavailableReason,
   });
 
   factory SmartComparisonSummaryModel.fromJson(Map<String, dynamic> json) {
     return SmartComparisonSummaryModel(
       totalSales: (json['total_sales'] as num?)?.toDouble() ?? 0.0,
-      totalProfitability:
-      (json['total_profitability'] as num?)?.toDouble() ?? 0.0,
-      totalProfitabilityPercentage:
-      (json['total_profitability_percentage'] as num?)?.toDouble() ?? 0.0,
-      netProfitPercentage:
-      (json['net_profit_percentage'] as num?)?.toDouble() ?? 0.0,
-      profitMarginPercentage:
-      (json['profit_margin_percentage'] as num?)?.toDouble() ?? 0.0,
+      totalProfitability: _optionalAmount(json, 'total_profitability'),
+      totalProfitabilityPercentage: _optionalAmount(
+        json,
+        'total_profitability_percentage',
+      ),
+      netProfitPercentage: _optionalAmount(json, 'net_profit_percentage'),
+      profitMarginPercentage: _optionalAmount(json, 'profit_margin_percentage'),
+      cogsStatus: json['cogs_status']?.toString(),
+      cogsUnavailableReason: json['cogs_unavailable_reason']?.toString(),
     );
   }
 }
@@ -70,18 +78,10 @@ class SmartComparisonModel extends SmartComparisonEntity {
     final summaryJson = data['summary'] as Map<String, dynamic>?;
 
     return SmartComparisonModel(
-      year: data['year'] as int? ?? DateTime
-          .now()
-          .year,
-      month: data['month'] as int? ?? DateTime
-          .now()
-          .month,
-      comparedYear: data['compared_year'] as int? ?? DateTime
-          .now()
-          .year,
-      comparedMonth: data['compared_month'] as int? ?? DateTime
-          .now()
-          .month - 1,
+      year: data['year'] as int? ?? DateTime.now().year,
+      month: data['month'] as int? ?? DateTime.now().month,
+      comparedYear: data['compared_year'] as int? ?? DateTime.now().year,
+      comparedMonth: data['compared_month'] as int? ?? DateTime.now().month - 1,
       monthName: data['month_name']?.toString() ?? '',
       comparedMonthName: data['compared_month_name']?.toString() ?? '',
       type: BrandOwnerSmartCompareTypeEnum.fromValue(
@@ -94,12 +94,12 @@ class SmartComparisonModel extends SmartComparisonEntity {
       summary: summaryJson != null
           ? SmartComparisonSummaryModel.fromJson(summaryJson)
           : const SmartComparisonSummaryModel(
-        totalSales: 0,
-        totalProfitability: 0,
-        totalProfitabilityPercentage: 0,
-        netProfitPercentage: 0,
-        profitMarginPercentage: 0,
-      ),
+              totalSales: 0,
+              totalProfitability: 0,
+              totalProfitabilityPercentage: 0,
+              netProfitPercentage: 0,
+              profitMarginPercentage: 0,
+            ),
       chartData: SmartComparisonChartDataModel.fromJson(
         data['chart_data'] as Map<String, dynamic>? ?? {},
       ),

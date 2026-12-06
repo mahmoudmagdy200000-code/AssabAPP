@@ -33,7 +33,7 @@ import '../widgets/profit_and_loss_statement_filter_bottom_sheet.dart';
 
 class _ChartItem {
   final String label;
-  final double amount;
+  final double? amount;
   final Color color;
 
   const _ChartItem({
@@ -179,6 +179,8 @@ class _BrandOwnerProfitAndLossStatementScreenState
   ) {
     final summary = data.summary;
     final chart = data.chart;
+    final cogsUnavailable =
+        summary.cogsStatus == 'unavailable' || chart.directCostTotal == null;
 
     final chartItems = [
       _ChartItem(
@@ -193,17 +195,17 @@ class _BrandOwnerProfitAndLossStatementScreenState
       ),
       _ChartItem(
         label: S.of(context).grossProfit,
-        amount: chart.grossProfit,
+        amount: cogsUnavailable ? null : chart.grossProfit,
         color: AppColors.lightGreen,
       ),
       _ChartItem(
         label: S.of(context).grandTotalCost,
-        amount: chart.grandTotalCost,
+        amount: cogsUnavailable ? null : chart.grandTotalCost,
         color: AppColors.red,
       ),
       _ChartItem(
         label: S.of(context).profitabilityAmount,
-        amount: chart.profitabilityAmount,
+        amount: cogsUnavailable ? null : chart.profitabilityAmount,
         color: AppColors.lightGreen,
       ),
       _ChartItem(
@@ -218,7 +220,7 @@ class _BrandOwnerProfitAndLossStatementScreenState
       ),
       _ChartItem(
         label: S.of(context).netProfitLoss,
-        amount: chart.netProfitAndLoss,
+        amount: cogsUnavailable ? null : chart.netProfitAndLoss,
         color: AppColors.lightGreen,
       ),
     ];
@@ -370,6 +372,15 @@ class _BrandOwnerProfitAndLossStatementScreenState
                           color: context.customColor.text1,
                         ),
                       ),
+                      if (cogsUnavailable) ...[
+                        8.verticalSpace,
+                        Text(
+                          S.of(context).unavailable,
+                          style: AppStyles.s13W400.copyWith(
+                            color: context.customColor.text3,
+                          ),
+                        ),
+                      ],
                       10.verticalSpace,
                       _buildSummaryRow(
                         context,
@@ -389,11 +400,17 @@ class _BrandOwnerProfitAndLossStatementScreenState
                         context,
                         icon: AppAssets.over,
                         label: S.of(context).netProfit,
-                        amount: summary.netProfit.toStringAsFixed(0),
-                        showPercentage: true,
-                        percentage:
-                            '${summary.profitMarginPercentage.toStringAsFixed(1)}%',
-                        percentageColor: summary.isProfit
+                        amount: cogsUnavailable
+                            ? S.of(context).unavailable
+                            : summary.netProfit?.toStringAsFixed(0) ??
+                                  S.of(context).unavailable,
+                        showPercentage: !cogsUnavailable,
+                        percentage: cogsUnavailable
+                            ? ''
+                            : '${summary.profitMarginPercentage?.toStringAsFixed(1) ?? S.of(context).unavailable}%',
+                        percentageColor: cogsUnavailable
+                            ? context.customColor.text3
+                            : summary.isProfit
                             ? AppColors.lightGreen
                             : AppColors.red,
                       ),
@@ -402,8 +419,9 @@ class _BrandOwnerProfitAndLossStatementScreenState
                         context,
                         icon: AppAssets.chart,
                         label: S.of(context).profitMargin,
-                        amount:
-                            '${summary.profitMarginPercentage.toStringAsFixed(1)}%',
+                        amount: cogsUnavailable
+                            ? S.of(context).unavailable
+                            : '${summary.profitMarginPercentage?.toStringAsFixed(1) ?? S.of(context).unavailable}%',
                         showPercentage: false,
                       ),
                       10.verticalSpace,
@@ -462,7 +480,9 @@ class _BrandOwnerProfitAndLossStatementScreenState
                         color: item.color,
                         height: height,
                         title: item.label,
-                        amount: item.amount.toStringAsFixed(0),
+                        amount:
+                            item.amount?.toStringAsFixed(0) ??
+                            S.of(context).unavailable,
                       );
                     }).toList(),
                   ),

@@ -4,10 +4,12 @@ import '../enums/brand_owner_smart_compare_type_enum.dart';
 
 class SmartComparisonSummaryEntity extends Equatable {
   final double totalSales;
-  final double totalProfitability;
-  final double totalProfitabilityPercentage;
-  final double netProfitPercentage;
-  final double profitMarginPercentage;
+  final double? totalProfitability;
+  final double? totalProfitabilityPercentage;
+  final double? netProfitPercentage;
+  final double? profitMarginPercentage;
+  final String? cogsStatus;
+  final String? cogsUnavailableReason;
 
   const SmartComparisonSummaryEntity({
     required this.totalSales,
@@ -15,15 +17,19 @@ class SmartComparisonSummaryEntity extends Equatable {
     required this.totalProfitabilityPercentage,
     required this.netProfitPercentage,
     required this.profitMarginPercentage,
+    this.cogsStatus,
+    this.cogsUnavailableReason,
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     totalSales,
     totalProfitability,
     totalProfitabilityPercentage,
     netProfitPercentage,
     profitMarginPercentage,
+    cogsStatus,
+    cogsUnavailableReason,
   ];
 }
 

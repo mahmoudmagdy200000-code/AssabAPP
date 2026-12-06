@@ -73,12 +73,18 @@ class PriceSimulatorSavedScenarioModel
             ((details['production_cost'] ?? details['productionCost'] ?? 0)
                     as num)
                 .toDouble(),
+        productionCostIsEstimated:
+            details['production_cost_is_estimated'] as bool?,
+        productionCostSource:
+            details['production_cost_source']?.toString() ?? '',
         currentMonthlySales:
             ((details['current_monthly_sales'] ??
                         details['currentMonthlySales'] ??
                         0)
                     as num)
                 .toInt(),
+        currentMonthlySalesBasis:
+            details['current_monthly_sales_basis']?.toString() ?? '',
         expectedGrowthPercentage:
             ((details['expected_growth_percentage'] ??
                         details['expectedGrowthPercentage'] ??

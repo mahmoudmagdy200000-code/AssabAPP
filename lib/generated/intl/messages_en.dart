@@ -178,200 +178,207 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m67(managerName) => "${managerName}’s Handover";
 
-  static String m68(mins) => "(${mins} Mins ago)";
+  static String m68(count) => "Approved invoice costs: ${count}";
 
-  static String m69(minutes) => "Starts in ${minutes}m";
+  static String m69(count) => "40% selling-price estimates: ${count}";
 
-  static String m70(count) => "Monthly Inventory (${count})";
+  static String m70(count) =>
+      "PO price proxies (invoice unavailable): ${count}";
 
-  static String m71(location) => "Moved to ${location}";
+  static String m71(mins) => "(${mins} Mins ago)";
 
-  static String m72(count) => "My Work Lists (${count})";
+  static String m72(minutes) => "Starts in ${minutes}m";
 
-  static String m73(date) =>
+  static String m73(count) => "Monthly Inventory (${count})";
+
+  static String m74(location) => "Moved to ${location}";
+
+  static String m75(count) => "My Work Lists (${count})";
+
+  static String m76(date) =>
       "New ${date} extension has been approved by you. Order delivery date has been updated";
 
-  static String m74(date, branchName) =>
+  static String m77(date, branchName) =>
       "New ${date} extension has been approved by ${branchName}. Order delivery date has been updated";
 
-  static String m75(date) =>
+  static String m78(date) =>
       "You have rejected New ${date} extension and Order has been canceled.";
 
-  static String m76(date, time) =>
+  static String m79(date, time) =>
       "Your next order will be automatically generated on ${date} at ${time}.";
 
-  static String m77(when) => "Next Schedule: ${when}";
+  static String m80(when) => "Next Schedule: ${when}";
 
-  static String m78(count) => "Next scheduled run (${count})";
+  static String m81(count) => "Next scheduled run (${count})";
 
-  static String m79(CashierName) =>
+  static String m82(CashierName) =>
       "${CashierName} has not started any shift yet. Check “Pending” to see a list of upcoming shifts";
 
-  static String m80(CashierName) => "${CashierName} has no pending shifts.";
+  static String m83(CashierName) => "${CashierName} has no pending shifts.";
 
-  static String m81(total) => "of ${total}";
+  static String m84(total) => "of ${total}";
 
-  static String m82(sourceName) => "Order From ${sourceName}";
+  static String m85(sourceName) => "Order From ${sourceName}";
 
-  static String m83(sourceName) => "Order From ${sourceName}";
+  static String m86(sourceName) => "Order From ${sourceName}";
 
-  static String m84(July) => "${July} Overall Performance breakdown";
+  static String m87(July) => "${July} Overall Performance breakdown";
 
-  static String m85(count) => "Paused Schedules (${count})";
+  static String m88(count) => "Paused Schedules (${count})";
 
-  static String m86(count) => "Payment Aggregators (${count}).";
+  static String m89(count) => "Payment Aggregators (${count}).";
 
-  static String m87(supplierName) =>
+  static String m90(supplierName) =>
       "Pending approval from ${supplierName}, you will be notified when they respond.";
 
-  static String m88(count) => "Pending Products (${count})";
+  static String m91(count) => "Pending Products (${count})";
 
-  static String m89(count) => "${count} Products";
+  static String m92(count) => "${count} Products";
 
-  static String m90(count) => "Products requiring clarification (${count}):";
+  static String m93(count) => "Products requiring clarification (${count}):";
 
-  static String m91(count) => "${count} Quantity Variance";
+  static String m94(count) => "${count} Quantity Variance";
 
-  static String m92(branchName) => "Quick Expense For ${branchName}";
+  static String m95(branchName) => "Quick Expense For ${branchName}";
 
-  static String m93(cashierName) =>
+  static String m96(cashierName) =>
       "This shift has been reassigned to another staff by ${cashierName}";
 
-  static String m94(CashierName) =>
+  static String m97(CashierName) =>
       "You have not reassigned any shifts to ${CashierName}";
 
-  static String m95(supplierName) => "Receive ${supplierName}";
-
-  static String m96(name) =>
-      "${name} (Recipient) has reviewed and signed the handover.\nYour confirmation is now required to complete the process.";
-
-  static String m97(count) => "${count} Records";
-
-  static String m98(area) => "Relocate Within ${area}";
+  static String m98(supplierName) => "Receive ${supplierName}";
 
   static String m99(name) =>
+      "${name} (Recipient) has reviewed and signed the handover.\nYour confirmation is now required to complete the process.";
+
+  static String m100(count) => "${count} Records";
+
+  static String m101(area) => "Relocate Within ${area}";
+
+  static String m102(name) =>
       "Your report has been successfully submitted by ${name} to management for review.";
 
-  static String m100(branchName) =>
+  static String m103(branchName) =>
       "${branchName} has submitted a Waste & Damage Report for review.";
 
-  static String m101(count) => "${count} Requests";
+  static String m104(count) => "${count} Requests";
 
-  static String m102(date) => "Resolved on: ${date}";
+  static String m105(date) => "Resolved on: ${date}";
 
-  static String m103(count) =>
+  static String m106(count) =>
       "Review all ${count} zones and complete any required actions before continuing.";
 
-  static String m104(name) => "${name} is handling it...";
+  static String m107(name) => "${name} is handling it...";
 
-  static String m105(count) => "Saved scenarios (${count})";
+  static String m108(count) => "Saved scenarios (${count})";
 
-  static String m106(count) => "Saved Tests (${count})";
+  static String m109(count) => "Saved Tests (${count})";
 
-  static String m107(managerName) =>
+  static String m110(managerName) =>
       "See the details of ${managerName}’s handover breakdown below:";
 
-  static String m108(count) => "Selected Product (${count}):";
+  static String m111(count) => "Selected Product (${count}):";
 
-  static String m109(count) =>
+  static String m112(count) =>
       "Selected Products for Today\'s Inventory (${count} products): ";
 
-  static String m110(count) => "${count} Shifts today";
+  static String m113(count) => "${count} Shifts today";
 
-  static String m111(cashierName) =>
+  static String m114(cashierName) =>
       "Your cash handover is now pending approval from ${cashierName}. You’ll be notified once they confirm it.";
 
-  static String m112(quantity, unit, value) =>
+  static String m115(quantity, unit, value) =>
       "Short ${quantity} ${unit} (${value} SAR value)";
 
-  static String m113(count) => "Show All ${count} Photos";
+  static String m116(count) => "Show All ${count} Photos";
 
-  static String m114(hours) => " / ${hours} hrs";
+  static String m117(hours) => " / ${hours} hrs";
 
-  static String m115(branchName) => "Submitted From ${branchName}";
+  static String m118(branchName) => "Submitted From ${branchName}";
 
-  static String m116(count) => "Supplier Credit (${count})";
+  static String m119(count) => "Supplier Credit (${count})";
 
-  static String m117(date) =>
+  static String m120(date) =>
       "Supplier has requested a delivery ${date} extension. Pending your approval";
 
-  static String m118(date) =>
+  static String m121(date) =>
       "This cycle’s order was manually canceled. The recurring schedule remains active — next order will generate on ${date}.";
 
-  static String m119(month) => "This month so far (${month}):";
+  static String m122(month) => "This month so far (${month}):";
 
-  static String m120(month) => "This Month\'s (${month}) Achievements";
+  static String m123(month) => "This Month\'s (${month}) Achievements";
 
-  static String m121(dates) =>
+  static String m124(dates) =>
       "This order will repeat on every: ${dates} of every week.";
 
-  static String m122(dates) =>
+  static String m125(dates) =>
       "This order will repeat on every: ${dates} of every month.";
 
-  static String m123(cashierName, managerName) =>
+  static String m126(cashierName, managerName) =>
       "This will send the handover back to ${cashierName} for updates based on ${managerName}’s feedback.";
 
-  static String m124(date) => "${date}, Discrepancy Report";
+  static String m127(date) => "${date}, Discrepancy Report";
 
-  static String m125(date) => "Today: ${date}";
+  static String m128(date) => "Today: ${date}";
 
-  static String m126(count) => "Tools & Records (${count})";
+  static String m129(count) => "Tools & Records (${count})";
 
-  static String m127(count) => "${count} =";
+  static String m130(count) => "${count} =";
 
-  static String m128(count) => "Transfer All ${count} Assets";
+  static String m131(count) => "Transfer All ${count} Assets";
 
-  static String m129(cashierName) =>
+  static String m132(cashierName) =>
       "You’ve approved the handover and overridden the rejection from ${cashierName}.";
 
-  static String m130(name) =>
+  static String m133(name) =>
       "You can’t continue this shift because it’s been reassigned to another by ${name}";
 
-  static String m131(cashierName) =>
+  static String m134(cashierName) =>
       "You’ll be overriding the rejection from ${cashierName}, and this action is final and cannot be undone.";
 
-  static String m132(name) =>
+  static String m135(name) =>
       "${name} listed you as one of the reasons for the variance in their shift’s closing balance.\n\nPlease review the details and choose to approve or reject your part in it.";
 
-  static String m133(count) => "Waste & Damages (${count})";
+  static String m136(count) => "Waste & Damages (${count})";
 
-  static String m134(pers) =>
+  static String m137(pers) =>
       "When selected item’s available quantity drops to ${pers}% of usual levels, a new order will be created automatically.";
 
-  static String m135(fromTime, toTime) => "Work Hours ${fromTime} - ${toTime}";
+  static String m138(fromTime, toTime) => "Work Hours ${fromTime} - ${toTime}";
 
-  static String m136(date) => "Yesterday: ${date}";
-
-  static String m137(dateAndTime) =>
-      "You Accepted this handover on: ${dateAndTime}";
-
-  static String m138(dateAndTime) =>
-      "You accepted your part in the variance on: ${dateAndTime}";
-
-  static String m139(count) => "You currently have ${count} zones added";
+  static String m139(date) => "Yesterday: ${date}";
 
   static String m140(dateAndTime) =>
-      "You rejected this handover on: ${dateAndTime}";
+      "You Accepted this handover on: ${dateAndTime}";
 
   static String m141(dateAndTime) =>
-      "You rejected your part in the variance on: ${dateAndTime}";
+      "You accepted your part in the variance on: ${dateAndTime}";
 
-  static String m142(cashierName) =>
-      "You’ve requested ${cashierName} to make corrections to this handover.";
+  static String m142(count) => "You currently have ${count} zones added";
 
-  static String m143(cashierName) =>
-      "You’ve requested ${cashierName} to make corrections to the submitted variance.";
+  static String m143(dateAndTime) =>
+      "You rejected this handover on: ${dateAndTime}";
 
   static String m144(dateAndTime) =>
-      "You saved this request to draft on: ${dateAndTime}";
+      "You rejected your part in the variance on: ${dateAndTime}";
 
-  static String m145(date, branchName) =>
-      "You submitted a delivery ${date} extension. Pending approval from ${branchName}";
+  static String m145(cashierName) =>
+      "You’ve requested ${cashierName} to make corrections to this handover.";
 
   static String m146(cashierName) =>
+      "You’ve requested ${cashierName} to make corrections to the submitted variance.";
+
+  static String m147(dateAndTime) =>
+      "You saved this request to draft on: ${dateAndTime}";
+
+  static String m148(date, branchName) =>
+      "You submitted a delivery ${date} extension. Pending approval from ${branchName}";
+
+  static String m149(cashierName) =>
       "Your correction request has been sent to ${cashierName}.";
 
-  static String m147(Amount) =>
+  static String m150(Amount) =>
       "You’ve successfully transferred ${Amount} to Branch Custody.";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -2028,9 +2035,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Escalation Requests",
     ),
     "estimated": MessageLookupByLibrary.simpleMessage("Estimated"),
+    "estimatedAllocation": MessageLookupByLibrary.simpleMessage(
+      "Estimated allocation",
+    ),
     "estimatedAmount": MessageLookupByLibrary.simpleMessage("Estimated Amount"),
     "estimatedDeliveryTime": MessageLookupByLibrary.simpleMessage(
       "Estimated delivery time",
+    ),
+    "estimatedRentUtilitiesAllocation": MessageLookupByLibrary.simpleMessage(
+      "Estimated rent & utilities allocation",
+    ),
+    "estimatedSalaryAllocation": MessageLookupByLibrary.simpleMessage(
+      "Estimated salary allocation",
     ),
     "every": MessageLookupByLibrary.simpleMessage("Every"),
     "everythingInYourCustodyAccountedFor": MessageLookupByLibrary.simpleMessage(
@@ -3492,15 +3508,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "menuEngineeringActions": MessageLookupByLibrary.simpleMessage(
       "Menu Engineering Actions",
     ),
+    "menuEngineeringApprovedInvoiceCostsCount": m68,
+    "menuEngineeringDataBasis": MessageLookupByLibrary.simpleMessage(
+      "Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy. Items with cost estimated at 40% of selling price: ",
+    ),
+    "menuEngineeringEstimatedCostsCount": m69,
+    "menuEngineeringPoProxyCostsCount": m70,
+    "menuEngineeringProxyBasisNote": MessageLookupByLibrary.simpleMessage(
+      "Popularity uses stock quantity as a proxy for units sold. Profitability uses unit margin as a proxy.",
+    ),
     "menuImpact": MessageLookupByLibrary.simpleMessage("Menu impact"),
     "message": MessageLookupByLibrary.simpleMessage("Message"),
     "method": MessageLookupByLibrary.simpleMessage("Method"),
     "min": MessageLookupByLibrary.simpleMessage("Min"),
     "mins": MessageLookupByLibrary.simpleMessage("Mins"),
-    "minsAgo": m68,
+    "minsAgo": m71,
     "minute": MessageLookupByLibrary.simpleMessage("Minute"),
     "minutes": MessageLookupByLibrary.simpleMessage("minutes"),
-    "minutesRemaining": m69,
+    "minutesRemaining": m72,
     "missing": MessageLookupByLibrary.simpleMessage("Missing"),
     "missingDocuments": MessageLookupByLibrary.simpleMessage(
       "Missing Documents (Drafts missing info)",
@@ -3574,7 +3599,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "monthlyInventory": MessageLookupByLibrary.simpleMessage(
       "Monthly Inventory",
     ),
-    "monthlyInventoryCount": m70,
+    "monthlyInventoryCount": m73,
     "monthlyRegularInventory": MessageLookupByLibrary.simpleMessage(
       "Monthly Regular Inventory",
     ),
@@ -3589,7 +3614,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "morningBetween1200AM1159AM": MessageLookupByLibrary.simpleMessage(
       "Morning (between 12:00 AM – 11:59 AM)",
     ),
-    "movedTo": m71,
+    "movedTo": m74,
     "mozzarellaCheeseAlmarai": MessageLookupByLibrary.simpleMessage(
       "Mozzarella Cheese - Almarai",
     ),
@@ -3612,7 +3637,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "My shift & Handoff details (Branch Manager)",
     ),
     "myShifts": MessageLookupByLibrary.simpleMessage("My Shifts"),
-    "myWorkLists": m72,
+    "myWorkLists": m75,
     "nakheelMainBranchNorth": MessageLookupByLibrary.simpleMessage(
       "Nakheel Main Branch North",
     ),
@@ -3646,9 +3671,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "newAssignments": MessageLookupByLibrary.simpleMessage("New Assignments"),
     "newCasherTitle": MessageLookupByLibrary.simpleMessage("New Cashier:"),
     "newDate": MessageLookupByLibrary.simpleMessage("New Date"),
-    "newDateTimeExtensionApproved": m73,
-    "newDateTimeExtensionApprovedByBranchName": m74,
-    "newDateTimeExtensionRejected": m75,
+    "newDateTimeExtensionApproved": m76,
+    "newDateTimeExtensionApprovedByBranchName": m77,
+    "newDateTimeExtensionRejected": m78,
     "newDeliveryDate": MessageLookupByLibrary.simpleMessage(
       "New Delivery Date",
     ),
@@ -3686,12 +3711,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "nextOrderWeeklyRepeat": MessageLookupByLibrary.simpleMessage(
       "Next Order – Weekly Repeat",
     ),
-    "nextOrderWillBeGeneratedOn": m76,
+    "nextOrderWillBeGeneratedOn": m79,
     "nextReviewAssets": MessageLookupByLibrary.simpleMessage(
       "Next: Review Assets",
     ),
-    "nextSchedule": m77,
-    "nextScheduledRun": m78,
+    "nextSchedule": m80,
+    "nextScheduledRun": m81,
     "nextSteps": MessageLookupByLibrary.simpleMessage("Next Steps:"),
     "nextSupply": MessageLookupByLibrary.simpleMessage("Next Supply"),
     "next_cashier": MessageLookupByLibrary.simpleMessage("Next Cashier:"),
@@ -3900,12 +3925,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_cashiers_desc": MessageLookupByLibrary.simpleMessage(
       "To manage cashier shifts, you’ll need to add at least one cashier to this branch.\n\nOnce added, you can assign shifts, monitor handovers, and track daily sales activity.",
     ),
-    "no_inProgress_cashiers_desc": m79,
+    "no_inProgress_cashiers_desc": m82,
     "no_inProgress_cashiers_title": MessageLookupByLibrary.simpleMessage(
       "No shifts are in progress",
     ),
     "no_name": MessageLookupByLibrary.simpleMessage("No Name"),
-    "no_pending_cashiers_desc": m80,
+    "no_pending_cashiers_desc": m83,
     "no_pending_cashiers_title": MessageLookupByLibrary.simpleMessage(
       "No Pending Cashiers",
     ),
@@ -3974,7 +3999,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Obligations Not Yet Paid",
     ),
     "ofEveryMonth": MessageLookupByLibrary.simpleMessage("Of Every Month"),
-    "ofTotal": m81,
+    "ofTotal": m84,
     "officeEquipments": MessageLookupByLibrary.simpleMessage(
       "Office Equipments",
     ),
@@ -4084,8 +4109,8 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Order details have been finalized, and the delivery is currently en route.",
         ),
-    "orderFromSourceName": m82,
-    "orderFromSourcename": m83,
+    "orderFromSourceName": m85,
+    "orderFromSourcename": m86,
     "orderModifiedDesc": MessageLookupByLibrary.simpleMessage(
       "Order modified. Review the changes in “Details”",
     ),
@@ -4185,7 +4210,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "overallPerformance": MessageLookupByLibrary.simpleMessage(
       "Overall Performance:",
     ),
-    "overallPerformanceBreakdown": m84,
+    "overallPerformanceBreakdown": m87,
     "overviewMatrix": MessageLookupByLibrary.simpleMessage("Overview - Matrix"),
     "owner": MessageLookupByLibrary.simpleMessage("Owner"),
     "ownerApprovalSettings": MessageLookupByLibrary.simpleMessage(
@@ -4254,9 +4279,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pause": MessageLookupByLibrary.simpleMessage("Pause"),
     "pauseSchedule": MessageLookupByLibrary.simpleMessage("Pause Schedule"),
     "paused": MessageLookupByLibrary.simpleMessage("Paused"),
-    "pausedSchedules": m85,
+    "pausedSchedules": m88,
     "payment": MessageLookupByLibrary.simpleMessage("Payment"),
-    "paymentAggregtors": m86,
+    "paymentAggregtors": m89,
     "paymentDetailsView": MessageLookupByLibrary.simpleMessage(
       "Payment Details View",
     ),
@@ -4275,7 +4300,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "paymentTerms": MessageLookupByLibrary.simpleMessage("Payment Terms"),
     "pending": MessageLookupByLibrary.simpleMessage("Pending"),
     "pendingApproval": MessageLookupByLibrary.simpleMessage("Pending Approval"),
-    "pendingApprovalFromSupplierYouWillBeNotifiedWhenTheyRespond": m87,
+    "pendingApprovalFromSupplierYouWillBeNotifiedWhenTheyRespond": m90,
     "pendingConfirmation": MessageLookupByLibrary.simpleMessage(
       "Pending Confirmation",
     ),
@@ -4306,7 +4331,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pendingOwnerApproval": MessageLookupByLibrary.simpleMessage(
       "Pending confirmation from Owner",
     ),
-    "pendingProducts": m88,
+    "pendingProducts": m91,
     "pendingResolution": MessageLookupByLibrary.simpleMessage(
       "Pending Resolution",
     ),
@@ -4525,7 +4550,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Productivity Per Employee",
     ),
     "products": MessageLookupByLibrary.simpleMessage("products"),
-    "productsCount": m89,
+    "productsCount": m92,
     "productsCountValue": MessageLookupByLibrary.simpleMessage(
       "1,247 products",
     ),
@@ -4547,7 +4572,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "productsRequiringClarification": MessageLookupByLibrary.simpleMessage(
       "Products requiring clarification",
     ),
-    "productsRequiringClarificationCount": m90,
+    "productsRequiringClarificationCount": m93,
     "productsThatCannotBeUsedDueTo": MessageLookupByLibrary.simpleMessage(
       "Products that cannot be used due to:",
     ),
@@ -4634,7 +4659,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Quantities accurate and reviewed",
     ),
     "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
-    "quantityVarianceCount": m91,
+    "quantityVarianceCount": m94,
     "quantityWasted": MessageLookupByLibrary.simpleMessage("Quantity wasted:"),
     "quarterlyReview": MessageLookupByLibrary.simpleMessage("Quarterly Review"),
     "quickAccessToProfileInfo": MessageLookupByLibrary.simpleMessage(
@@ -4648,7 +4673,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quickCashExpenseDesc": MessageLookupByLibrary.simpleMessage(
       "(Small, fast expense ≤ 500 SAR e.g., taxi, staff meal)",
     ),
-    "quickExpenseForBranch": m92,
+    "quickExpenseForBranch": m95,
     "quickExpensesReportTitle": MessageLookupByLibrary.simpleMessage(
       "Quick Expenses Report",
     ),
@@ -4714,11 +4739,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Reassigned to you while the shift was active.",
     ),
     "reassigned_by": MessageLookupByLibrary.simpleMessage("Reassigned By:"),
-    "reassigned_by_another_cashier": m93,
+    "reassigned_by_another_cashier": m96,
     "reassigned_by_u": MessageLookupByLibrary.simpleMessage(
       "This shift has been reassigned to another staff by you.",
     ),
-    "reassigned_cashiers_desc": m94,
+    "reassigned_cashiers_desc": m97,
     "reassigned_cashiers_title": MessageLookupByLibrary.simpleMessage(
       "No Reassigned shift",
     ),
@@ -4758,7 +4783,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "receiveOrderSummary": MessageLookupByLibrary.simpleMessage(
       "Receive Order Summary",
     ),
-    "receiveSuppliername": m95,
+    "receiveSuppliername": m98,
     "receiveThisOrder": MessageLookupByLibrary.simpleMessage(
       "Receive This Order",
     ),
@@ -4796,7 +4821,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "recipientIsHereInPerson": MessageLookupByLibrary.simpleMessage(
       "Recipient is here in person",
     ),
-    "recipientSignedHandover": m96,
+    "recipientSignedHandover": m99,
     "record": MessageLookupByLibrary.simpleMessage("Record"),
     "recordWasteDamage": MessageLookupByLibrary.simpleMessage(
       "Record Waste/Damage",
@@ -4818,7 +4843,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "❌ Recording \"staff consumption\" as waste or damage",
         ),
     "recordingTime": MessageLookupByLibrary.simpleMessage("Recording Time"),
-    "recordsCount": m97,
+    "recordsCount": m100,
     "recurringOrderScheduled": MessageLookupByLibrary.simpleMessage(
       "Recurring Order Scheduled",
     ),
@@ -4931,7 +4956,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Rejection escalated",
     ),
     "relatedOrder": MessageLookupByLibrary.simpleMessage("Related Order"),
-    "relocateWithin": m98,
+    "relocateWithin": m101,
     "remaining": MessageLookupByLibrary.simpleMessage("Remaining"),
     "remainingAmount": MessageLookupByLibrary.simpleMessage("Remaining"),
     "remainingBalanceAutoCalculated": MessageLookupByLibrary.simpleMessage(
@@ -4982,8 +5007,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Report sent to email successfully",
     ),
     "reportSubmitted": MessageLookupByLibrary.simpleMessage("Report Submitted"),
-    "reportSubmittedDesc": m99,
-    "reportSubmittedForReview": m100,
+    "reportSubmittedDesc": m102,
+    "reportSubmittedForReview": m103,
     "reportSummary": MessageLookupByLibrary.simpleMessage("Report Summary"),
     "reportType": MessageLookupByLibrary.simpleMessage("Report Type"),
     "reports": MessageLookupByLibrary.simpleMessage("Reports"),
@@ -5048,7 +5073,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "requestedBy": MessageLookupByLibrary.simpleMessage("Requested by"),
     "requestedQty": MessageLookupByLibrary.simpleMessage("Requested Qty"),
     "requests": MessageLookupByLibrary.simpleMessage("Requests"),
-    "requestsCount": m101,
+    "requestsCount": m104,
     "requiredAction": MessageLookupByLibrary.simpleMessage("Required Action"),
     "requiredActions": MessageLookupByLibrary.simpleMessage("Required Actions"),
     "requiredDelivery": MessageLookupByLibrary.simpleMessage(
@@ -5078,7 +5103,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "resolvedByBrandManager": MessageLookupByLibrary.simpleMessage(
       "Resolved by Brand Manager",
     ),
-    "resolvedOnDate": m102,
+    "resolvedOnDate": m105,
     "resolvedRefundReceived": MessageLookupByLibrary.simpleMessage(
       "Resolved – Refund Received",
     ),
@@ -5262,7 +5287,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reviewWillBeSentToManager": MessageLookupByLibrary.simpleMessage(
       "Will be sent to manager for approval",
     ),
-    "reviewZonesDesc": m103,
+    "reviewZonesDesc": m106,
     "risk": MessageLookupByLibrary.simpleMessage("Risk"),
     "riskAnalysisAndFinancialSafety": MessageLookupByLibrary.simpleMessage(
       "Risk Analysis and Financial Safety",
@@ -5299,7 +5324,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "salesPersintage": MessageLookupByLibrary.simpleMessage("Sales%"),
     "sar": MessageLookupByLibrary.simpleMessage("SAR"),
     "sara": MessageLookupByLibrary.simpleMessage("Sara"),
-    "saraIsHandlingIt": m104,
+    "saraIsHandlingIt": m107,
     "sat": MessageLookupByLibrary.simpleMessage("Sat"),
     "save": MessageLookupByLibrary.simpleMessage("Save"),
     "save600Sar3Sarkg": MessageLookupByLibrary.simpleMessage(
@@ -5321,14 +5346,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveScenario": MessageLookupByLibrary.simpleMessage("Save Scenario"),
     "saveToDraft": MessageLookupByLibrary.simpleMessage("Save to draft"),
     "savedDrafts": MessageLookupByLibrary.simpleMessage("Saved drafts:"),
+    "savedSalesQuantityBasisUnavailable": MessageLookupByLibrary.simpleMessage(
+      "Historical sales quantity basis was not recorded",
+    ),
     "savedScenarioResult": MessageLookupByLibrary.simpleMessage(
       "Saved Scenario Result",
     ),
-    "savedScenariosCount": m105,
+    "savedScenariosCount": m108,
     "savedTestResult": MessageLookupByLibrary.simpleMessage(
       "Saved Test Result",
     ),
-    "savedTestsCount": m106,
+    "savedTestsCount": m109,
     "savings": MessageLookupByLibrary.simpleMessage("Savings"),
     "scanCode": MessageLookupByLibrary.simpleMessage("Scan Code"),
     "scenarioAnalysisInteractiveChart": MessageLookupByLibrary.simpleMessage(
@@ -5420,7 +5448,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "See delivery details",
     ),
     "seeDetails": MessageLookupByLibrary.simpleMessage("See Details"),
-    "seeDetailsOfManagerHandover": m107,
+    "seeDetailsOfManagerHandover": m110,
     "seeDifferenceThisMonthVsLastMonthInventory":
         MessageLookupByLibrary.simpleMessage(
           "See the difference between this month\'s inventory against last month\'s inventory:",
@@ -5489,8 +5517,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectedAssetsAreAllReady": MessageLookupByLibrary.simpleMessage(
       "Selected assets are all ready for handover",
     ),
-    "selectedProductCount": m108,
-    "selectedProductsForTodaysInventory": m109,
+    "selectedProductCount": m111,
+    "selectedProductsForTodaysInventory": m112,
     "selection": MessageLookupByLibrary.simpleMessage("Selection"),
     "sell": MessageLookupByLibrary.simpleMessage("Sell"),
     "send": MessageLookupByLibrary.simpleMessage("Send"),
@@ -5556,11 +5584,11 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "shiftCompleted": MessageLookupByLibrary.simpleMessage("Shift Completed"),
     "shiftCounts": MessageLookupByLibrary.simpleMessage("Shift Counts"),
-    "shiftCountsDaily": m110,
+    "shiftCountsDaily": m113,
     "shiftDateTitle": MessageLookupByLibrary.simpleMessage("Shift Date:"),
     "shiftDetails": MessageLookupByLibrary.simpleMessage("Shift Details"),
     "shiftEnded": MessageLookupByLibrary.simpleMessage("Shift Ended"),
-    "shiftEndedDesc": m111,
+    "shiftEndedDesc": m114,
     "shiftEndedPendingHandover": MessageLookupByLibrary.simpleMessage(
       "Shift Ended, Pending Cash Handover",
     ),
@@ -5580,7 +5608,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shifts": MessageLookupByLibrary.simpleMessage("Shifts"),
     "shopOwner": MessageLookupByLibrary.simpleMessage("Shop Owner"),
     "short": MessageLookupByLibrary.simpleMessage("Short"),
-    "shortQuantityValue": m112,
+    "shortQuantityValue": m115,
     "shortTextMessageQuickAlert": MessageLookupByLibrary.simpleMessage(
       "Short text message quick alert",
     ),
@@ -5601,7 +5629,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "shortageToAllocate": MessageLookupByLibrary.simpleMessage(
       "Shortage to Allocate:",
     ),
-    "showAllPhotos": m113,
+    "showAllPhotos": m116,
     "showBranchesWithAtLeast80OfRequestedItems":
         MessageLookupByLibrary.simpleMessage(
           "Show branches with at least 80% of requested items",
@@ -5664,7 +5692,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Skip confirmation, already agreed with receiver",
         ),
-    "slashWithTotalHrs": m114,
+    "slashWithTotalHrs": m117,
     "slideToPercentageOfPartialContainer": MessageLookupByLibrary.simpleMessage(
       "Slide to the percentage of the partial container",
     ),
@@ -5787,6 +5815,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "statusType": MessageLookupByLibrary.simpleMessage("Status Type"),
     "status_column": MessageLookupByLibrary.simpleMessage("Status:"),
     "stockLevel": MessageLookupByLibrary.simpleMessage("Stock Level"),
+    "stockQuantityProxySalesLabel": MessageLookupByLibrary.simpleMessage(
+      "Stock quantity proxy; not recorded sales",
+    ),
     "stockTransferNoCost": MessageLookupByLibrary.simpleMessage(
       "Stock transfer - no cost",
     ),
@@ -5836,7 +5867,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "submitUpdate": MessageLookupByLibrary.simpleMessage("Submit Update"),
     "submitted": MessageLookupByLibrary.simpleMessage("Submitted"),
     "submittedByMe": MessageLookupByLibrary.simpleMessage("Submitted By Me"),
-    "submittedFromBranchName": m115,
+    "submittedFromBranchName": m118,
     "submittingDailyClose": MessageLookupByLibrary.simpleMessage(
       "Submitting daily close...",
     ),
@@ -5865,12 +5896,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "supplierAvgResponseTime": MessageLookupByLibrary.simpleMessage(
       "Supplier Avg Response Time",
     ),
-    "supplierCredit": m116,
+    "supplierCredit": m119,
     "supplierCredit2": MessageLookupByLibrary.simpleMessage("Supplier Credit/"),
     "supplierDeliveryIssue": MessageLookupByLibrary.simpleMessage(
       "Supplier/Delivery Issue",
     ),
-    "supplierHasRequestedADeliveryDateTimeExtensionPendingYourApproval": m117,
+    "supplierHasRequestedADeliveryDateTimeExtensionPendingYourApproval": m120,
     "supplierInvoices": MessageLookupByLibrary.simpleMessage(
       "Supplier invoices:",
     ),
@@ -6063,7 +6094,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "This could be the next Store Owner, Brand Manager or Branch Custody Balance.",
         ),
-    "thisCycleOrderCanceled": m118,
+    "thisCycleOrderCanceled": m121,
     "thisDecisionIsFinalAndCannotBeUndone":
         MessageLookupByLibrary.simpleMessage(
           "This decision is final and cannot be undone.",
@@ -6084,18 +6115,18 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "thisMeansThe": MessageLookupByLibrary.simpleMessage("This means the "),
     "thisMonth": MessageLookupByLibrary.simpleMessage("This Month"),
-    "thisMonthSoFarMonth": m119,
-    "thisMonthsAchievements": m120,
-    "thisOrderWillRepeatOnEvery": m121,
-    "thisOrderWillRepeatOnEveryOfEveryMonth": m122,
+    "thisMonthSoFarMonth": m122,
+    "thisMonthsAchievements": m123,
+    "thisOrderWillRepeatOnEvery": m124,
+    "thisOrderWillRepeatOnEveryOfEveryMonth": m125,
     "thisRequestWillBeRejectedWhenYouClickConfirm":
         MessageLookupByLibrary.simpleMessage(
           "This request will be rejected when you click ",
         ),
-    "thisWillSendTheHandoverBackToCashierBasedOnManagerFeedBack": m123,
+    "thisWillSendTheHandoverBackToCashierBasedOnManagerFeedBack": m126,
     "thu": MessageLookupByLibrary.simpleMessage("Thu"),
     "time": MessageLookupByLibrary.simpleMessage("Time"),
-    "timeDiscrepancyReport": m124,
+    "timeDiscrepancyReport": m127,
     "timeLimit24Hours": MessageLookupByLibrary.simpleMessage(
       "Time Limit: 24 hours",
     ),
@@ -6123,14 +6154,14 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "toStart": MessageLookupByLibrary.simpleMessage("(To Start)"),
     "today": MessageLookupByLibrary.simpleMessage("Today"),
-    "todayWithDate": m125,
+    "todayWithDate": m128,
     "todaysInventoryNotCompletedYet": MessageLookupByLibrary.simpleMessage(
       "Today\'s inventory not completed yet",
     ),
     "todaysReceipt": MessageLookupByLibrary.simpleMessage("Today’s Receipt"),
     "todaysSummary": MessageLookupByLibrary.simpleMessage("Today’s Summary"),
     "tools": MessageLookupByLibrary.simpleMessage("Tools"),
-    "toolsAndRecordsCount": m126,
+    "toolsAndRecordsCount": m129,
     "top10RecentExpenses": MessageLookupByLibrary.simpleMessage(
       "Top 10 Recent Expenses",
     ),
@@ -6211,7 +6242,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "totalProfitability": MessageLookupByLibrary.simpleMessage(
       "Total Profitability",
     ),
-    "totalQuickExpenseCount": m127,
+    "totalQuickExpenseCount": m130,
     "totalQuickExpenseRequests": MessageLookupByLibrary.simpleMessage(
       "Total Quick Expense Requests",
     ),
@@ -6259,7 +6290,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "transactions": MessageLookupByLibrary.simpleMessage("Transactions"),
     "transfer": MessageLookupByLibrary.simpleMessage("Transfer"),
     "transferAll": MessageLookupByLibrary.simpleMessage("Transfer All"),
-    "transferAllAssets": m128,
+    "transferAllAssets": m131,
     "transferAmount": MessageLookupByLibrary.simpleMessage("Transfer Amount"),
     "transferAsset": MessageLookupByLibrary.simpleMessage("Transfer Asset"),
     "transferAssetDesc": MessageLookupByLibrary.simpleMessage(
@@ -6359,12 +6390,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "turnoverTotal": MessageLookupByLibrary.simpleMessage("Turnover Total"),
     "type": MessageLookupByLibrary.simpleMessage("Type"),
     "typeOfAsset": MessageLookupByLibrary.simpleMessage("Type of Asset"),
-    "uApprovedTheHandoverFromCashier": m129,
+    "uApprovedTheHandoverFromCashier": m132,
     "uAreMakingCorrectionsToTheFinalShiftSubmission":
         MessageLookupByLibrary.simpleMessage(
           "You’re making corrections to the final shift submission as requested by the accountant.",
         ),
-    "uCantContinueThisShiftBecauseItHasBeenReassignedToAnother": m130,
+    "uCantContinueThisShiftBecauseItHasBeenReassignedToAnother": m133,
     "uCantTakeThisShift": MessageLookupByLibrary.simpleMessage(
       "You Can\'t Take This Shift",
     ),
@@ -6378,7 +6409,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "uNeedToBeginTheShift": MessageLookupByLibrary.simpleMessage(
       "You’ll need to begin your shift before you can complete a final handover.",
     ),
-    "uWillOverrideTheRejectionForm": m131,
+    "uWillOverrideTheRejectionForm": m134,
     "unauthorized": MessageLookupByLibrary.simpleMessage("Unauthorized"),
     "unauthorizedDesc": MessageLookupByLibrary.simpleMessage(
       "Your session has expired or you have been logged out. Please log in again to continue.",
@@ -6474,7 +6505,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "varianceOrderIfAny": MessageLookupByLibrary.simpleMessage(
       "Variance (Order, If Any)",
     ),
-    "variancePendingApprovalDesc": m132,
+    "variancePendingApprovalDesc": m135,
     "varianceReasonWasAddedDuringHandover":
         MessageLookupByLibrary.simpleMessage(
           "A variance reason was added during handover. Tap to view.",
@@ -6597,7 +6628,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wasteAndDamageRegistration": MessageLookupByLibrary.simpleMessage(
       "Waste & Damage Registration",
     ),
-    "wasteAndDamages": m133,
+    "wasteAndDamages": m136,
     "wasteColon": MessageLookupByLibrary.simpleMessage("Waste:"),
     "wasteDamageDetailsColon": MessageLookupByLibrary.simpleMessage(
       "Waste/Damage Details:",
@@ -6662,7 +6693,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "When is the remaining balance expected to be paid?",
         ),
     "whenSelectedItemAvailableQuantityDropsToPersOfUsualLevelsNewOrderCreatedAutomatically":
-        m134,
+        m137,
     "whenWasThisInvoiceIssued": MessageLookupByLibrary.simpleMessage(
       "When was this invoice issued",
     ),
@@ -6693,7 +6724,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Workday Management",
     ),
     "workDays": MessageLookupByLibrary.simpleMessage("Work Days:"),
-    "workHoursFrom_t0": m135,
+    "workHoursFrom_t0": m138,
     "workdaysLabel": MessageLookupByLibrary.simpleMessage("Workdays:"),
     "workhorses": MessageLookupByLibrary.simpleMessage("🐎 Workhorses"),
     "workingShift": MessageLookupByLibrary.simpleMessage("Working Shift"),
@@ -6704,7 +6735,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "You’re approving this handover from the cashier. All records will be locked and marked as complete.",
     ),
     "yearlyFilter": MessageLookupByLibrary.simpleMessage("Yearly"),
-    "yesterdayWithDate": m136,
+    "yesterdayWithDate": m139,
     "yesterdaysReport": MessageLookupByLibrary.simpleMessage(
       "Yesterday\'s report",
     ),
@@ -6712,8 +6743,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "youAcceptedTheReassignedShift": MessageLookupByLibrary.simpleMessage(
       "You’ve accepted the reassigned shift.All records and responsibilities have now been transferred to you, your activity will be tracked from this point forward.",
     ),
-    "youAcceptedThisHandover": m137,
-    "youAcceptedYourPartAt": m138,
+    "youAcceptedThisHandover": m140,
+    "youAcceptedYourPartAt": m141,
     "youAcceptedYourResponsibility": MessageLookupByLibrary.simpleMessage(
       "You Accepted Responsibility",
     ),
@@ -6759,7 +6790,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "You can view the original request and the new modification by clicking the “Modifications & Tracking” button.",
         ),
-    "youCurrentlyHaveNZonesAdded": m139,
+    "youCurrentlyHaveNZonesAdded": m142,
     "youHaveApprovedThisHandover": MessageLookupByLibrary.simpleMessage(
       "You have approved this Handover",
     ),
@@ -6828,18 +6859,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "youRejectedResponsibility": MessageLookupByLibrary.simpleMessage(
       "You Rejected Responsibility",
     ),
-    "youRejectedThisHandover": m140,
-    "youRejectedYourPartAt": m141,
-    "youRequestedCashierToMakeCorrections": m142,
-    "youRequestedEmployeeToCorrect": m143,
+    "youRejectedThisHandover": m143,
+    "youRejectedYourPartAt": m144,
+    "youRequestedCashierToMakeCorrections": m145,
+    "youRequestedEmployeeToCorrect": m146,
     "youReviewAndConfirm": MessageLookupByLibrary.simpleMessage(
       "2. You review and confirm",
     ),
     "youSavedThisExpenseToDraftOn": MessageLookupByLibrary.simpleMessage(
       "You saved this expense to draft on:",
     ),
-    "youSavedThisRequestToDraftOn": m144,
-    "youSubmittedADeliveryDateTimeExtensionPendingApprovalFromBranchName": m145,
+    "youSavedThisRequestToDraftOn": m147,
+    "youSubmittedADeliveryDateTimeExtensionPendingApprovalFromBranchName": m148,
     "youSubmittedThisRequest": MessageLookupByLibrary.simpleMessage(
       "You submitted this request",
     ),
@@ -6859,7 +6890,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Your asset status update has been sent to the responsible party for review and action. You will receive a notification once they respond.",
     ),
     "yourComment": MessageLookupByLibrary.simpleMessage("Your Comment"),
-    "yourCorrectionRequestHasBeenSentToCashier": m146,
+    "yourCorrectionRequestHasBeenSentToCashier": m149,
     "yourCurrentCash": MessageLookupByLibrary.simpleMessage(
       "Your Current Cash",
     ),
@@ -6935,7 +6966,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "You’ve successfully escalated the return rejection. The brand manager or finance team will review and get back to you.",
         ),
-    "youveSuccessfullyTransferredAmountToBranchCustody": m147,
+    "youveSuccessfullyTransferredAmountToBranchCustody": m150,
     "zakattaxes": MessageLookupByLibrary.simpleMessage("Zakat/Taxes:"),
     "zone": MessageLookupByLibrary.simpleMessage("Zone"),
     "zoneApproved": MessageLookupByLibrary.simpleMessage("Zone approved"),

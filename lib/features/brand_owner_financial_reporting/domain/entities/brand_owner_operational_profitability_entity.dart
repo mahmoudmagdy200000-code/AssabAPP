@@ -16,17 +16,19 @@ class OperationalProfitabilityMetricsEntity extends Equatable {
 }
 
 class OperationalProfitabilityCoreIndicatorsEntity extends Equatable {
-  final double operatingProfit;
-  final double operatingProfitChange;
-  final bool operatingProfitIsPositive;
-  final double ebitda;
-  final double ebitdaChange;
-  final bool ebitdaIsPositive;
-  final double grossProfitMargin;
-  final double grossProfitMarginChange;
-  final bool grossProfitMarginIsPositive;
-  final double returnOnSales;
+  final double? operatingProfit;
+  final double? operatingProfitChange;
+  final bool? operatingProfitIsPositive;
+  final double? ebitda;
+  final double? ebitdaChange;
+  final bool? ebitdaIsPositive;
+  final double? grossProfitMargin;
+  final double? grossProfitMarginChange;
+  final bool? grossProfitMarginIsPositive;
+  final double? returnOnSales;
   final String returnOnSalesLabel;
+  final String cogsStatus;
+  final String cogsUnavailableReason;
 
   const OperationalProfitabilityCoreIndicatorsEntity({
     required this.operatingProfit,
@@ -40,10 +42,12 @@ class OperationalProfitabilityCoreIndicatorsEntity extends Equatable {
     required this.grossProfitMarginIsPositive,
     required this.returnOnSales,
     required this.returnOnSalesLabel,
+    required this.cogsStatus,
+    required this.cogsUnavailableReason,
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     operatingProfit,
     operatingProfitChange,
     operatingProfitIsPositive,
@@ -55,6 +59,8 @@ class OperationalProfitabilityCoreIndicatorsEntity extends Equatable {
     grossProfitMarginIsPositive,
     returnOnSales,
     returnOnSalesLabel,
+    cogsStatus,
+    cogsUnavailableReason,
   ];
 }
 
@@ -64,8 +70,10 @@ class OperationalProfitabilityEfficiencyEntity extends Equatable {
   final bool productivityIsPositive;
   final double laborCost;
   final String laborCostLabel;
-  final double inventoryTurnover;
+  final double? inventoryTurnover;
   final String inventoryTurnoverUnit;
+  final bool laborCostIsEstimated;
+  final String laborCostSource;
   final double averageTransactionValue;
   final double spaceEfficiency;
   final String spaceEfficiencyUnit;
@@ -78,13 +86,15 @@ class OperationalProfitabilityEfficiencyEntity extends Equatable {
     required this.laborCostLabel,
     required this.inventoryTurnover,
     required this.inventoryTurnoverUnit,
+    required this.laborCostIsEstimated,
+    required this.laborCostSource,
     required this.averageTransactionValue,
     required this.spaceEfficiency,
     required this.spaceEfficiencyUnit,
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     productivityPerEmployee,
     productivityPerEmployeeChange,
     productivityIsPositive,
@@ -92,6 +102,8 @@ class OperationalProfitabilityEfficiencyEntity extends Equatable {
     laborCostLabel,
     inventoryTurnover,
     inventoryTurnoverUnit,
+    laborCostIsEstimated,
+    laborCostSource,
     averageTransactionValue,
     spaceEfficiency,
     spaceEfficiencyUnit,
@@ -99,11 +111,11 @@ class OperationalProfitabilityEfficiencyEntity extends Equatable {
 }
 
 class OperationalProfitabilityBenchmarkEntity extends Equatable {
-  final double profitMarginYourRestaurant;
+  final double? profitMarginYourRestaurant;
   final double profitMarginIndustry;
   final double laborCostYourRestaurant;
   final double laborCostIndustry;
-  final double inventoryTurnoverYourRestaurant;
+  final double? inventoryTurnoverYourRestaurant;
   final double inventoryTurnoverIndustry;
 
   const OperationalProfitabilityBenchmarkEntity({
@@ -116,7 +128,7 @@ class OperationalProfitabilityBenchmarkEntity extends Equatable {
   });
 
   @override
-  List<Object> get props => [
+  List<Object?> get props => [
     profitMarginYourRestaurant,
     profitMarginIndustry,
     laborCostYourRestaurant,

@@ -51,13 +51,15 @@ class RentPaidModel extends RentPaidEntity {
     required super.amount,
     required super.paidAmount,
     required super.shownInProfits,
+    required super.reason,
   });
 
   factory RentPaidModel.fromJson(Map<String, dynamic> json) {
     return RentPaidModel(
       amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
-      paidAmount: (json['paid_amount'] as num?)?.toDouble() ?? 0.0,
-      shownInProfits: (json['shown_in_profits'] as num?)?.toDouble() ?? 0.0,
+      paidAmount: (json['paid_amount'] as num?)?.toDouble(),
+      shownInProfits: (json['shown_in_profits'] as num?)?.toDouble(),
+      reason: json['reason']?.toString() ?? '',
     );
   }
 }
@@ -212,6 +214,8 @@ class AccruedSalariesModel extends AccruedSalariesEntity {
   const AccruedSalariesModel({
     required super.total,
     required super.reason,
+    required super.isEstimated,
+    required super.source,
     required super.items,
   });
 
@@ -227,6 +231,8 @@ class AccruedSalariesModel extends AccruedSalariesEntity {
     return AccruedSalariesModel(
       total: (json['total'] as num?)?.toDouble() ?? 0.0,
       reason: json['reason']?.toString() ?? '',
+      isEstimated: json['is_estimated'] as bool? ?? false,
+      source: json['source']?.toString() ?? '',
       items: itemsList,
     );
   }
@@ -248,6 +254,8 @@ class ProfitVsCashReconciliationModel extends ProfitVsCashReconciliationEntity {
     required super.monthlyProfits,
     required super.currentCash,
     required super.difference,
+    required super.cogsStatus,
+    required super.cogsUnavailableReason,
     required super.pendingSales,
     required super.rentPaid,
     required super.previousExpenseReconciliation,
@@ -274,9 +282,11 @@ class ProfitVsCashReconciliationModel extends ProfitVsCashReconciliationEntity {
 
     return ProfitVsCashReconciliationModel(
       dateRangeLabel: data['date_range_label']?.toString() ?? '',
-      monthlyProfits: (data['monthly_profits'] as num?)?.toDouble() ?? 0.0,
+      monthlyProfits: (data['monthly_profits'] as num?)?.toDouble(),
       currentCash: (data['current_cash'] as num?)?.toDouble() ?? 0.0,
-      difference: (data['difference'] as num?)?.toDouble() ?? 0.0,
+      difference: (data['difference'] as num?)?.toDouble(),
+      cogsStatus: data['cogs_status']?.toString() ?? 'unavailable',
+      cogsUnavailableReason: data['cogs_unavailable_reason']?.toString() ?? '',
       pendingSales: PendingSalesModel.fromJson(
         data['pending_sales'] as Map<String, dynamic>? ?? {},
       ),

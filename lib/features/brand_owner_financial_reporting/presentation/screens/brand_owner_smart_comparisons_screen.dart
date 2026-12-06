@@ -430,6 +430,8 @@ class _BrandOwnerSmartComparisonsScreenState
 
   Widget _buildMonthSummary(BuildContext context, SmartComparisonEntity data) {
     final s = data.summary;
+    final profitabilityUnavailable =
+        s.cogsStatus == 'unavailable' || s.totalProfitability == null;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -444,6 +446,15 @@ class _BrandOwnerSmartComparisonsScreenState
             S.of(context).profitabilitySummary,
             style: AppStyles.s16W500.copyWith(color: context.customColor.text1),
           ),
+          if (profitabilityUnavailable) ...[
+            8.verticalSpace,
+            Text(
+              S.of(context).unavailable,
+              style: AppStyles.s13W400.copyWith(
+                color: context.customColor.text3,
+              ),
+            ),
+          ],
           10.verticalSpace,
           _buildSummaryRow(
             context,
@@ -456,9 +467,12 @@ class _BrandOwnerSmartComparisonsScreenState
             context,
             icon: AppAssets.expenseSvg,
             label: S.of(context).totalProfitability,
-            amount: s.totalProfitability.toStringAsFixed(0),
-            percentage:
-                '(${s.totalProfitabilityPercentage.toStringAsFixed(1)}%)',
+            amount: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : s.totalProfitability!.toStringAsFixed(0),
+            percentage: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : '(${s.totalProfitabilityPercentage?.toStringAsFixed(1) ?? S.of(context).unavailable}%)',
             showPercentage: true,
             percentageColor: context.customColor.text3,
           ),
@@ -468,7 +482,9 @@ class _BrandOwnerSmartComparisonsScreenState
             icon: AppAssets.over,
             label: S.of(context).netProfit,
             amount: context.tr.directSales,
-            percentage: '(${s.netProfitPercentage.toStringAsFixed(1)}%)',
+            percentage: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : '(${s.netProfitPercentage?.toStringAsFixed(1) ?? S.of(context).unavailable}%)',
             showPercentage: true,
             percentageColor: context.customColor.text3,
             showCurrency: false,
@@ -479,7 +495,9 @@ class _BrandOwnerSmartComparisonsScreenState
             icon: AppAssets.chart,
             label: S.of(context).profitMargin,
             amount: context.tr.otherApps,
-            percentage: '(${s.profitMarginPercentage.toStringAsFixed(1)}%)',
+            percentage: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : '(${s.profitMarginPercentage?.toStringAsFixed(1) ?? S.of(context).unavailable}%)',
             showPercentage: true,
             percentageColor: context.customColor.text3,
             showCurrency: false,
@@ -511,6 +529,8 @@ class _BrandOwnerSmartComparisonsScreenState
 
   Widget _buildBranchSummary(BuildContext context, SmartComparisonEntity data) {
     final s = data.summary;
+    final profitabilityUnavailable =
+        s.cogsStatus == 'unavailable' || s.totalProfitability == null;
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -546,16 +566,26 @@ class _BrandOwnerSmartComparisonsScreenState
           _buildBranchCard(
             context,
             branchName: data.branchName,
-            amount: data.chartData.mainValue.toStringAsFixed(0),
-            percentage: s.totalProfitabilityPercentage.toStringAsFixed(1),
+            amount: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : data.chartData.mainValue.toStringAsFixed(0),
+            percentage: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : s.totalProfitabilityPercentage?.toStringAsFixed(1) ??
+                      S.of(context).unavailable,
             label: '${S.of(context).profitability} ${data.monthName}',
           ),
           10.verticalSpace,
           _buildBranchCard(
             context,
             branchName: data.comparedBranchName!,
-            amount: data.chartData.comparedValue.toStringAsFixed(0),
-            percentage: s.netProfitPercentage.toStringAsFixed(1),
+            amount: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : data.chartData.comparedValue.toStringAsFixed(0),
+            percentage: profitabilityUnavailable
+                ? S.of(context).unavailable
+                : s.netProfitPercentage?.toStringAsFixed(1) ??
+                      S.of(context).unavailable,
             label: '${S.of(context).profitability} ${data.monthName}',
           ),
           10.verticalSpace,

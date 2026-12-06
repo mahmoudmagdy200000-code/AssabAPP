@@ -353,9 +353,35 @@ class PriceSimulatorSimulationResultBottomSheet extends StatelessWidget {
                                 context: context,
                                 title: S.of(context).productionCost,
                                 assetName: AppAssets.expenseSvg,
-                                value:
-                                    '${result.productionCost.toStringAsFixed(1)}',
+                                value: result.productionCost.toStringAsFixed(2),
                                 showCurrency: true,
+                              ),
+                              4.verticalSpace,
+                              Text(
+                                result.productionCostIsEstimated == true
+                                    ? (Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'تقدير بنسبة 40٪ من سعر البيع.'
+                                          : 'Estimated at 40% of the selling price.')
+                                    : result.productionCostSource ==
+                                          'latest_approved_invoice_cost'
+                                    ? (Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'تكلفة فاتورة معتمدة من طلب شراء مغلق.'
+                                          : 'Approved invoice cost from a closed purchase order.')
+                                    : (Localizations.localeOf(
+                                                context,
+                                              ).languageCode ==
+                                              'ar'
+                                          ? 'سعر طلب الشراء التقريبي من طلب مغلق (تكلفة الفاتورة النهائية غير متوفرة).'
+                                          : 'Purchase order unit price proxy from a closed order (final invoice cost unavailable).'),
+                                style: AppStyles.s12W400.copyWith(
+                                  color: context.customColor.text3,
+                                ),
                               ),
                               10.verticalSpace,
                               const CustomDivider(),
@@ -365,6 +391,12 @@ class PriceSimulatorSimulationResultBottomSheet extends StatelessWidget {
                                 title: S.of(context).currentMonthlySales,
                                 assetName: AppAssets.formula,
                                 value: '${result.currentMonthlySales} pieces',
+                              ),
+                              Text(
+                                S.of(context).stockQuantityProxySalesLabel,
+                                style: AppStyles.s12W400.copyWith(
+                                  color: context.customColor.text3,
+                                ),
                               ),
                               10.verticalSpace,
                               const CustomDivider(),
