@@ -32,6 +32,9 @@ class HandoversResponseItem {
   final String? receiptId;
   final String? acceptanceMessage;
   final String? responsibilityReviewedAt;
+  final String? acceptedAt;
+  final String? respondedAt;
+  final String? updatedAt;
   final bool? isIncoming;
   final bool? isOutgoing;
   final bool? canBeAccepted;
@@ -50,10 +53,26 @@ class HandoversResponseItem {
     this.receiptId,
     required this.acceptanceMessage,
     this.responsibilityReviewedAt,
+    this.acceptedAt,
+    this.respondedAt,
+    this.updatedAt,
     this.isIncoming,
     this.isOutgoing,
     this.canBeAccepted,
   });
+
+  String? get displayReviewedAt {
+    for (final candidate in [
+      responsibilityReviewedAt,
+      acceptedAt,
+      respondedAt,
+    ]) {
+      if (candidate != null && candidate.trim().isNotEmpty) {
+        return candidate.trim();
+      }
+    }
+    return null;
+  }
 
   factory HandoversResponseItem.fromJson(Map<String, dynamic> json) {
     return HandoversResponseItem(
@@ -62,7 +81,10 @@ class HandoversResponseItem {
       shiftDateIso: (json['shift_date_iso'] as String?) ?? '',
       status: handoverStatusFromJson(json['status'] as String?),
       cashGiven: json['cash_given'] is num ? (json['cash_given'] as num) : num.tryParse(json['cash_given']?.toString() ?? ''),
-      responsibilityReviewedAt: json['responsibility_reviewed_at'] as String?,
+      responsibilityReviewedAt: json['responsibility_reviewed_at']?.toString(),
+      acceptedAt: (json['accepted_at'] ?? json['approved_at'])?.toString(),
+      respondedAt: (json['responded_at'] ?? json['reviewed_at'])?.toString(),
+      updatedAt: json['updated_at']?.toString(),
       variance: (json['variance'] ?? '').toString(),
       varianceAmount: json['variance_amount'] is num ? (json['variance_amount'] as num) : (num.tryParse(json['variance_amount']?.toString() ?? '') ?? 0),
       cashFrom: (json['cash_from'] ?? 'N/A').toString(),
