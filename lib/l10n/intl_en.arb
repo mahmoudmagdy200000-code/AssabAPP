@@ -3746,5 +3746,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "custodyReceivedStatus": "Received",
+  "custodyReceiptConfirmTitle": "Confirm cash receipt",
+  "custodyReceiptConfirmQuestion": "Did you actually receive the amount?",
+  "custodyReceiptConfirmAction": "Confirm Receipt",
+  "custodyReceiptVerified": "Receipt status verified.",
+  "custodyReceiptUncertainContact": "The result is uncertain. Contact the accountant or system administrator before taking another action.",
+  "custodyReceiptStatusUnavailable": "Could not refresh the status. Contact the accountant or system administrator.",
+  "custodyReceiptConfirmedBalanceRefresh": "Receipt confirmed. Review the branch balance after it refreshes.",
+  "custodyReceiptConfirmUncertain": "Receipt is not confirmed. Check the request status before trying again.",
+  "custodyReceiptConfirmFailed": "Could not safely confirm receipt. Check the request status.",
+  "custodyReceiptPendingNote": "Receipt is pending. Refresh the status, and contact the accountant or system administrator if it remains uncertain.",
+  "custodyReceiptRefreshAction": "Refresh receipt status",
+  "custodyReceiptLoading": "Confirming...",
+  "custodyResubmitSuccess": "The same request was resubmitted for review.",
+  "custodyResubmitUncertain": "Resubmission is not confirmed. Refresh the status before trying again.",
+  "custodyResubmitStatusUnavailable": "Could not verify resubmission status.",
+  "custodyResubmitLoading": "Resubmitting...",
+  "custodyApprovalRequirement": "Your custody request requires approval from one of the following individuals. Only one approval is needed to proceed."
 }

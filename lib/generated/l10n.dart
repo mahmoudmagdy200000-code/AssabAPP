@@ -8330,6 +8330,120 @@ class S {
     );
   }
 
+  String get custodyReceivedStatus =>
+      Intl.message('Received', name: 'custodyReceivedStatus', desc: '', args: []);
+
+  String get custodyReceiptConfirmTitle => Intl.message(
+    'Confirm cash receipt',
+    name: 'custodyReceiptConfirmTitle',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptConfirmQuestion => Intl.message(
+    'Did you actually receive the amount?',
+    name: 'custodyReceiptConfirmQuestion',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptConfirmAction => Intl.message(
+    'Confirm Receipt',
+    name: 'custodyReceiptConfirmAction',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptVerified => Intl.message(
+    'Receipt status verified.',
+    name: 'custodyReceiptVerified',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptUncertainContact => Intl.message(
+    'The result is uncertain. Contact the accountant or system administrator before taking another action.',
+    name: 'custodyReceiptUncertainContact',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptStatusUnavailable => Intl.message(
+    'Could not refresh the status. Contact the accountant or system administrator.',
+    name: 'custodyReceiptStatusUnavailable',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptConfirmedBalanceRefresh => Intl.message(
+    'Receipt confirmed. Review the branch balance after it refreshes.',
+    name: 'custodyReceiptConfirmedBalanceRefresh',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptConfirmUncertain => Intl.message(
+    'Receipt is not confirmed. Check the request status before trying again.',
+    name: 'custodyReceiptConfirmUncertain',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptConfirmFailed => Intl.message(
+    'Could not safely confirm receipt. Check the request status.',
+    name: 'custodyReceiptConfirmFailed',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptPendingNote => Intl.message(
+    'Receipt is pending. Refresh the status, and contact the accountant or system administrator if it remains uncertain.',
+    name: 'custodyReceiptPendingNote',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptRefreshAction => Intl.message(
+    'Refresh receipt status',
+    name: 'custodyReceiptRefreshAction',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyReceiptLoading =>
+      Intl.message('Confirming...', name: 'custodyReceiptLoading', desc: '', args: []);
+
+  String get custodyResubmitSuccess => Intl.message(
+    'The same request was resubmitted for review.',
+    name: 'custodyResubmitSuccess',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyResubmitUncertain => Intl.message(
+    'Resubmission is not confirmed. Refresh the status before trying again.',
+    name: 'custodyResubmitUncertain',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyResubmitStatusUnavailable => Intl.message(
+    'Could not verify resubmission status.',
+    name: 'custodyResubmitStatusUnavailable',
+    desc: '',
+    args: [],
+  );
+
+  String get custodyResubmitLoading =>
+      Intl.message('Resubmitting...', name: 'custodyResubmitLoading', desc: '', args: []);
+
+  String get custodyApprovalRequirement => Intl.message(
+    'Your custody request requires approval from one of the following individuals. Only one approval is needed to proceed.',
+    name: 'custodyApprovalRequirement',
+    desc: '',
+    args: [],
+  );
+
   /// `Request funds from the Store Owner to replenish your custody balance.`
   String get requestFundsFromTheStoreOwnerToReplenishYourCustody {
     return Intl.message(
