@@ -321,6 +321,7 @@ class _BrandOwnerSmartComparisonsScreenState
     BuildContext context,
     SmartComparisonEntity data,
   ) {
+    final comparisonAvailable = _hasBranchComparator(data);
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: context.customColor.border),
@@ -358,7 +359,9 @@ class _BrandOwnerSmartComparisonsScreenState
                 ),
                 5.horizontalSpace,
                 Text(
-                  data.comparedBranchName ?? '-',
+                  comparisonAvailable
+                      ? data.comparedBranchName!
+                      : S.of(context).unavailable,
                   style: AppStyles.s13W400.copyWith(
                     color: context.customColor.text1,
                   ),
@@ -529,6 +532,7 @@ class _BrandOwnerSmartComparisonsScreenState
 
   Widget _buildBranchSummary(BuildContext context, SmartComparisonEntity data) {
     final s = data.summary;
+    final comparisonAvailable = _hasBranchComparator(data);
     final profitabilityUnavailable =
         s.cogsStatus == 'unavailable' || s.totalProfitability == null;
     return Container(
@@ -575,19 +579,21 @@ class _BrandOwnerSmartComparisonsScreenState
                       S.of(context).unavailable,
             label: '${S.of(context).profitability} ${data.monthName}',
           ),
-          10.verticalSpace,
-          _buildBranchCard(
-            context,
-            branchName: data.comparedBranchName!,
-            amount: profitabilityUnavailable
-                ? S.of(context).unavailable
-                : data.chartData.comparedValue.toStringAsFixed(0),
-            percentage: profitabilityUnavailable
-                ? S.of(context).unavailable
-                : s.netProfitPercentage?.toStringAsFixed(1) ??
-                      S.of(context).unavailable,
-            label: '${S.of(context).profitability} ${data.monthName}',
-          ),
+          if (comparisonAvailable) ...[
+            10.verticalSpace,
+            _buildBranchCard(
+              context,
+              branchName: data.comparedBranchName!,
+              amount: profitabilityUnavailable
+                  ? S.of(context).unavailable
+                  : data.chartData.comparedValue.toStringAsFixed(0),
+              percentage: profitabilityUnavailable
+                  ? S.of(context).unavailable
+                  : s.netProfitPercentage?.toStringAsFixed(1) ??
+                        S.of(context).unavailable,
+              label: '${S.of(context).profitability} ${data.monthName}',
+            ),
+          ],
           10.verticalSpace,
           ButtonTextIcon(
             onTap: () {},
@@ -604,6 +610,7 @@ class _BrandOwnerSmartComparisonsScreenState
               color: context.customColor.reversedTextColor,
             ),
             borderColor: Colors.transparent,
+            isFlexible: true,
             padding: EdgeInsets.all(12.r),
             spaceBetweenTextAndIcon: 7,
             borderRadius: BorderRadius.circular(15.r),
@@ -858,14 +865,19 @@ class _BrandOwnerSmartComparisonsScreenState
   }
 
   Widget _buildBranchChart(BuildContext context, SmartComparisonEntity data) {
+    if (!_hasBranchComparator(data)) return const SizedBox.shrink();
     final chartData = data.chartData;
     return BrandOwnerCompareTwoBranchesChartWidget(
       branch1Name: data.branchName,
       branch1Value: chartData.mainValue,
-      branch2Name: data.comparedBranchName ?? data.branchName,
+      branch2Name: data.comparedBranchName!,
       branch2Value: chartData.comparedValue,
       branch1Color: const Color(0xff6B5CE7),
       branch2Color: const Color(0xff00B4A6),
     );
   }
+
+  bool _hasBranchComparator(SmartComparisonEntity data) =>
+      data.comparedBranchId?.trim().isNotEmpty == true &&
+      data.comparedBranchName?.trim().isNotEmpty == true;
 }
