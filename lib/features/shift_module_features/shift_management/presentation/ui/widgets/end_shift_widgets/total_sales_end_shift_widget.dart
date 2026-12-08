@@ -420,6 +420,8 @@ class _SalesBreakDownEndShiftWidget
                       final aggregators = context
                           .read<AggregatorCubit>()
                           .addedAggregators;
+                      final useCompactDeliveryCards =
+                          MediaQuery.sizeOf(context).width < 375;
 
                       return SizedBox(
                         height: 130.h,
@@ -431,7 +433,8 @@ class _SalesBreakDownEndShiftWidget
                                 crossAxisCount: 2,
                                 mainAxisSpacing: 4.h,
                                 crossAxisSpacing: 20.w,
-                                childAspectRatio: 1.7,
+                                childAspectRatio:
+                                    useCompactDeliveryCards ? 1.4 : 1.7,
                               ),
                           itemCount: aggregators.length,
                           itemBuilder: (context, index) {

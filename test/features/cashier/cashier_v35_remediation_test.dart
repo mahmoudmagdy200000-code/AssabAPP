@@ -21,6 +21,7 @@ import 'package:assab/features/shift_module_features/shift_management/data/model
 import 'package:assab/features/shift_module_features/shift_management/data/model/shift/end_shift_request_with_variance.dart';
 import 'package:assab/features/shift_module_features/shift_management/data/model/shift/reassign_shift/reassign_shift_params.dart';
 import 'package:assab/features/shift_module_features/shift_management/data/repository/shift_management_repository_imp.dart';
+import 'package:assab/features/shift_module_features/shift_management/domain/entity/shift/aggregator_entites.dart';
 import 'package:assab/features/shift_module_features/shift_management/domain/entity/shift/shift_entity.dart';
 import 'package:assab/features/shift_module_features/shift_management/presentation/logic/shifts/end_shift/end_shift_cubit.dart';
 import 'package:assab/features/shift_module_features/shift_management/presentation/logic/shifts/reassign_shift/reassign_shift_cubit.dart';
@@ -1019,6 +1020,92 @@ void main() {
           },
         );
       }
+    },
+  );
+
+  testWidgets(
+    'delivery-app card has no RenderFlex overflow at 320px width',
+    (tester) async {
+      const viewport = Size(320, 700);
+      await tester.binding.setSurfaceSize(viewport);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      final repository = MockShiftManagementRepository();
+      final endShiftCubit =
+          EndShiftCubit(repository, 'delivery-card-overflow', null);
+      final validationCubit = ValidationCubit(
+        requiredFields: {'totalSales', 'countedCash'},
+      );
+      final aggregatorCubit = AggregatorCubit(repository)
+        ..addAggregator(
+          const AggregatorEntity(
+            id: 'delivery-app-1',
+            name: 'Delivery App',
+            code: 'delivery',
+            logo: '',
+            description: '',
+            commissionRate: 0,
+            commissionPercentage: '0',
+            status: AggregatorStatusEntity(
+              value: true,
+              label: 'Active',
+              color: '#00AA00',
+            ),
+            integrationType: 'manual',
+            hasIntegration: false,
+            branchesCount: 1,
+            enabledBranchesCount: 1,
+            createdAt: '2026-12-07T00:00:00Z',
+            totalAmount: 123.45,
+          ),
+        );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(extensions: LightTheme.extension),
+          locale: const Locale('ar'),
+          supportedLocales: S.delegate.supportedLocales,
+          localizationsDelegates: const [
+            S.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: MediaQuery(
+            data: const MediaQueryData(size: viewport),
+            child: Scaffold(
+              body: Builder(
+                builder: (context) {
+                  AppResponsive.init(
+                    context,
+                    designWidth: viewport.width,
+                    designHeight: viewport.height,
+                  );
+                  return SingleChildScrollView(
+                    child: MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: endShiftCubit),
+                        BlocProvider.value(value: validationCubit),
+                        BlocProvider.value(value: aggregatorCubit),
+                      ],
+                      child: SalesBreakDownEndShiftWidget(
+                        totalSaleSController: TextEditingController(),
+                        totalHandoverController: TextEditingController(),
+                        madaController: TextEditingController(),
+                        countedCashController: TextEditingController(),
+                        viewUpload: false,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
     },
   );
 
