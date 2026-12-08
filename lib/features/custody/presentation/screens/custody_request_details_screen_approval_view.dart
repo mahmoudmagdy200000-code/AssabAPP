@@ -22,7 +22,7 @@ class CustodyRequestDetailsScreenApprovalView extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            'Your custody request requires approval from one of the following individuals. Only one approval is needed to proceed.',
+            context.tr.custodyApprovalRequirement,
             style: AppStyles.s14W400.copyWith(color: context.customColor.text4),
             textAlign: TextAlign.center,
           ),

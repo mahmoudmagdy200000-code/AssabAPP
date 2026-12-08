@@ -36,7 +36,7 @@ enum CustodyRequestsStatusEnum {
       case CustodyRequestsStatusEnum.rejected:
         return context.tr.rejected;
       case CustodyRequestsStatusEnum.completed:
-        return 'تم الاستلام';
+        return context.tr.custodyReceivedStatus;
     }
   }
 

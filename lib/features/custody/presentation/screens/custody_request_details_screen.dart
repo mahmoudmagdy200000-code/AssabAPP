@@ -189,14 +189,13 @@ class _CustodyRequestDetailsScreen extends StatelessWidget {
                                 requestId) ...[
                           _ResubmitRequestButton(
                             requestId: requestId,
-                            eligible: getCustodyDetailsState
-                                .details
-                                .data
-                                .canResubmit,
+                            eligible:
+                                getCustodyDetailsState.details.data.canResubmit,
                           ),
                           _ConfirmReceiptButton(
                             requestId: requestId,
-                            eligible: getCustodyDetailsState
+                            eligible:
+                                getCustodyDetailsState
                                     .details
                                     .data
                                     .canConfirmReceipt &&
@@ -223,7 +222,10 @@ class _CustodyRequestDetailsScreen extends StatelessWidget {
 }
 
 class _ResubmitRequestButton extends StatefulWidget {
-  const _ResubmitRequestButton({required this.requestId, required this.eligible});
+  const _ResubmitRequestButton({
+    required this.requestId,
+    required this.eligible,
+  });
 
   final String requestId;
   final bool eligible;
@@ -242,13 +244,16 @@ class _ResubmitRequestButtonState extends State<_ResubmitRequestButton> {
     final messenger = ScaffoldMessenger.of(context);
     try {
       try {
-        await CustodyRequestResubmitAction(getIt<Dio>()).resubmit(widget.requestId);
+        await CustodyRequestResubmitAction(
+          getIt<Dio>(),
+        ).resubmit(widget.requestId);
       } catch (_) {
         // A lost response may follow a successful state change; verify by GET.
       }
       await cubit.getRequestDetails(requestId: widget.requestId);
       final state = cubit.state;
-      final resubmitted = state is GetCustodyRequestDetailsSuccess &&
+      final resubmitted =
+          state is GetCustodyRequestDetailsSuccess &&
           state.details.data.requestId == widget.requestId &&
           state.details.data.status != CustodyRequestsStatusEnum.rejected &&
           !state.details.data.canResubmit;
@@ -256,14 +261,14 @@ class _ResubmitRequestButtonState extends State<_ResubmitRequestButton> {
         SnackBar(
           content: Text(
             resubmitted
-                ? 'تمت إعادة إرسال الطلب نفسه للمراجعة.'
-                : 'لم تتأكد إعادة الإرسال. حدّث الحالة قبل المحاولة مرة أخرى.',
+                ? context.tr.custodyResubmitSuccess
+                : context.tr.custodyResubmitUncertain,
           ),
         ),
       );
     } catch (_) {
       messenger.showSnackBar(
-        const SnackBar(content: Text('تعذر التحقق من حالة إعادة الإرسال.')),
+        SnackBar(content: Text(context.tr.custodyResubmitStatusUnavailable)),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -279,7 +284,11 @@ class _ResubmitRequestButtonState extends State<_ResubmitRequestButton> {
         width: double.infinity,
         child: OutlinedButton(
           onPressed: _busy ? null : _resubmit,
-          child: Text(_busy ? 'جارٍ إعادة الإرسال...' : context.tr.submitRequest),
+          child: Text(
+            _busy
+                ? context.tr.custodyResubmitLoading
+                : context.tr.submitRequest,
+          ),
         ),
       ),
     );
@@ -325,22 +334,16 @@ class _ConfirmReceiptButtonState extends State<_ConfirmReceiptButton> {
               CustodyRequestsStatusEnum.completed) {
         await action.resolveConfirmed(requestId);
         messenger.showSnackBar(
-          const SnackBar(content: Text('تم التحقق من استلام الطلب.')),
+          SnackBar(content: Text(context.tr.custodyReceiptVerified)),
         );
       } else {
         messenger.showSnackBar(
-          const SnackBar(
-            content: Text(
-              'النتيجة غير مؤكدة. تواصل مع المحاسب أو مسؤول النظام قبل أي إجراء آخر.',
-            ),
-          ),
+          SnackBar(content: Text(context.tr.custodyReceiptUncertainContact)),
         );
       }
     } catch (_) {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('تعذر تحديث الحالة. تواصل مع المحاسب أو مسؤول النظام.'),
-        ),
+        SnackBar(content: Text(context.tr.custodyReceiptStatusUnavailable)),
       );
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -354,16 +357,16 @@ class _ConfirmReceiptButtonState extends State<_ConfirmReceiptButton> {
       final agreed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('تأكيد استلام التغذية'),
-          content: const Text('هل استلمت المبلغ فعلياً؟'),
+          title: Text(context.tr.custodyReceiptConfirmTitle),
+          content: Text(context.tr.custodyReceiptConfirmQuestion),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('إلغاء'),
+              child: Text(context.tr.cancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('تأكيد الاستلام'),
+              child: Text(context.tr.custodyReceiptConfirmAction),
             ),
           ],
         ),
@@ -399,17 +402,15 @@ class _ConfirmReceiptButtonState extends State<_ConfirmReceiptButton> {
         SnackBar(
           content: Text(
             confirmed
-                ? 'تم تأكيد الاستلام. راجع رصيد الفرع بعد تحديثه.'
-                : 'لم تتأكد نتيجة الاستلام. راجع حالة الطلب قبل أي محاولة أخرى.',
+                ? context.tr.custodyReceiptConfirmedBalanceRefresh
+                : context.tr.custodyReceiptConfirmUncertain,
           ),
         ),
       );
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('تعذر تأكيد الاستلام بأمان. راجع حالة الطلب.'),
-          ),
+          SnackBar(content: Text(context.tr.custodyReceiptConfirmFailed)),
         );
       }
     } finally {
@@ -431,12 +432,10 @@ class _ConfirmReceiptButtonState extends State<_ConfirmReceiptButton> {
       return Column(
         children: [
           if (!_busy && unresolved) ...[
-            const Text(
-              'الاستلام معلّق. حدّث الحالة، وإن بقيت غير مؤكدة تواصل مع المحاسب أو مسؤول النظام.',
-            ),
+            Text(context.tr.custodyReceiptPendingNote),
             TextButton(
               onPressed: !action.hasCurrentActor ? null : _reconcile,
-              child: const Text('تحديث حالة الاستلام'),
+              child: Text(context.tr.custodyReceiptRefreshAction),
             ),
           ],
           if (widget.eligible || (!_busy && unresolved))
@@ -448,7 +447,11 @@ class _ConfirmReceiptButtonState extends State<_ConfirmReceiptButton> {
                       !action.hasCurrentActor
                   ? null
                   : _confirm,
-              child: Text(_busy ? 'جارٍ التأكيد...' : 'تأكيد استلام التغذية'),
+              child: Text(
+                _busy
+                    ? context.tr.custodyReceiptLoading
+                    : context.tr.custodyReceiptConfirmTitle,
+              ),
             ),
         ],
       );

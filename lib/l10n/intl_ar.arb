@@ -3752,5 +3752,23 @@
         "type": "int"
       }
     }
-  }
+  },
+  "custodyReceivedStatus": "تم الاستلام",
+  "custodyReceiptConfirmTitle": "تأكيد استلام التغذية",
+  "custodyReceiptConfirmQuestion": "هل استلمت المبلغ فعلياً؟",
+  "custodyReceiptConfirmAction": "تأكيد الاستلام",
+  "custodyReceiptVerified": "تم التحقق من استلام الطلب.",
+  "custodyReceiptUncertainContact": "النتيجة غير مؤكدة. تواصل مع المحاسب أو مسؤول النظام قبل أي إجراء آخر.",
+  "custodyReceiptStatusUnavailable": "تعذر تحديث الحالة. تواصل مع المحاسب أو مسؤول النظام.",
+  "custodyReceiptConfirmedBalanceRefresh": "تم تأكيد الاستلام. راجع رصيد الفرع بعد تحديثه.",
+  "custodyReceiptConfirmUncertain": "لم تتأكد نتيجة الاستلام. راجع حالة الطلب قبل أي محاولة أخرى.",
+  "custodyReceiptConfirmFailed": "تعذر تأكيد الاستلام بأمان. راجع حالة الطلب.",
+  "custodyReceiptPendingNote": "الاستلام معلّق. حدّث الحالة، وإن بقيت غير مؤكدة تواصل مع المحاسب أو مسؤول النظام.",
+  "custodyReceiptRefreshAction": "تحديث حالة الاستلام",
+  "custodyReceiptLoading": "جارٍ التأكيد...",
+  "custodyResubmitSuccess": "تمت إعادة إرسال الطلب نفسه للمراجعة.",
+  "custodyResubmitUncertain": "لم تتأكد إعادة الإرسال. حدّث الحالة قبل المحاولة مرة أخرى.",
+  "custodyResubmitStatusUnavailable": "تعذر التحقق من حالة إعادة الإرسال.",
+  "custodyResubmitLoading": "جارٍ إعادة الإرسال...",
+  "custodyApprovalRequirement": "يتطلب طلب العهدة موافقة أحد الأشخاص التاليين. تكفي موافقة واحدة للمتابعة."
 }
