@@ -2804,6 +2804,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "followupUploadInvoiceOrDeliveryNote": MessageLookupByLibrary.simpleMessage(
       "Upload Invoice or Delivery Note",
     ),
+    "followupVarianceWithoutResponsibilityBreakdown":
+        MessageLookupByLibrary.simpleMessage(
+          "No responsibility breakdown was recorded for this variance.",
+        ),
     "followupVerySafe": MessageLookupByLibrary.simpleMessage("Very Safe"),
     "followupViewDetails": MessageLookupByLibrary.simpleMessage("View details"),
     "followupViewDetailsOrManageBranchAggregators":

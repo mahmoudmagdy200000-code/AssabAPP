@@ -69,9 +69,16 @@ class _VarianceDetailsBottomSheetWidgetState
           final data = state.data;
 
           if (data == null) {
+            if (widget.varianceAmount.abs() > 0.001) {
+              return _UnassignedVarianceSummaryWidget(
+                handoverAmount: widget.handoverAmount,
+                varianceAmount: widget.varianceAmount,
+              );
+            }
+
             return Center(
               child: Text(
-                S.current.followupNoVarianceDetailsAvailable,
+                context.tr.followupNoVarianceDetailsAvailable,
                 style: AppStyles.s14W400.copyWith(
                   color: context.customColor.text1,
                 ),
@@ -196,6 +203,97 @@ class _VarianceDetailsBottomSheetWidgetState
 
         return const SizedBox.expand();
       },
+    );
+  }
+}
+
+class _UnassignedVarianceSummaryWidget extends StatelessWidget {
+  const _UnassignedVarianceSummaryWidget({
+    required this.handoverAmount,
+    required this.varianceAmount,
+  });
+
+  final double handoverAmount;
+  final num varianceAmount;
+
+  @override
+  Widget build(BuildContext context) {
+    final isOver = varianceAmount > 0;
+    final varianceTypeLabel = isOver ? context.tr.over : context.tr.short;
+    final varianceTypeAsset = isOver ? AppAssets.over : AppAssets.short;
+
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr.varianceDetails,
+                    style: AppStyles.s20W600.copyWith(
+                      color: context.theme.primaryColor,
+                    ),
+                  ),
+                  20.verticalSpace,
+                  Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: context.customColor.border),
+                      borderRadius: BorderRadius.circular(20.r),
+                    ),
+                    padding: EdgeInsets.all(16.r),
+                    child: Column(
+                      children: [
+                        Text(
+                          context.tr.varianceBreakdown,
+                          style: AppStyles.s14W500.copyWith(
+                            color: context.customColor.text1,
+                          ),
+                        ),
+                        14.verticalSpace,
+                        const CustomDivider(),
+                        14.verticalSpace,
+                        ShiftRowTitleAndAmount(
+                          amount: CurrencyNormalizer.formatSar(handoverAmount),
+                          title: context.tr.cashHandover,
+                        ),
+                        14.verticalSpace,
+                        const CustomDivider(),
+                        14.verticalSpace,
+                        ShiftRowTitleAndAmount(
+                          amount: CurrencyNormalizer.formatSar(varianceAmount),
+                          title: context.tr.varianceAmount,
+                        ),
+                        14.verticalSpace,
+                        const CustomDivider(),
+                        14.verticalSpace,
+                        ShiftRowTitleAndAmount(
+                          title: context.tr.varianceType,
+                          showCurrencySymbol: false,
+                          widget: VarianceTypeWidget(
+                            label: varianceTypeLabel,
+                            assetName: varianceTypeAsset,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  16.verticalSpace,
+                  Text(
+                    context.tr.followupVarianceWithoutResponsibilityBreakdown,
+                    style: AppStyles.s14W400.copyWith(
+                      color: context.customColor.text1,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
