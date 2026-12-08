@@ -26027,6 +26027,16 @@ class S {
     );
   }
 
+  /// `No responsibility breakdown was recorded for this variance.`
+  String get followupVarianceWithoutResponsibilityBreakdown {
+    return Intl.message(
+      'No responsibility breakdown was recorded for this variance.',
+      name: 'followupVarianceWithoutResponsibilityBreakdown',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Comparison saved successfully`
   String get followupComparisonSavedSuccessfully {
     return Intl.message(

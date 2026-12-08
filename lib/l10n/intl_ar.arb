@@ -3523,6 +3523,7 @@
   "followupFast": "سريع",
   "followupSlow": "بطيء",
   "followupNoVarianceDetailsAvailable": "لا توجد تفاصيل للفروقات",
+  "followupVarianceWithoutResponsibilityBreakdown": "لم يتم تسجيل توزيع المسؤولية لهذا التباين.",
   "followupComparisonSavedSuccessfully": "تم حفظ المقارنة بنجاح",
   "followupInvalidEmailOrPhone": "البريد الإلكتروني أو الهاتف غير صالح",
   "followupRequestClarificationFromBranchManager": "طلب توضيح من مدير الفرع",

@@ -31,6 +31,16 @@ const _recordedVariancePayload = <String, dynamic>{
   },
 };
 
+const _unassignedVariancePayload = <String, dynamic>{
+  'success': true,
+  'message': 'Variance details retrieved successfully',
+  'data': {
+    'has_variance': true,
+    'variance_recorded': false,
+    'variance': null,
+  },
+};
+
 class _UnusedRemoteDataSource implements ShiftManagementRemoteDataSource {
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -48,9 +58,9 @@ class _TestVarianceCubit extends VarianceCubit {
   }
 }
 
-Widget _wrap(VarianceCubit cubit) => MaterialApp(
+Widget _wrap(VarianceCubit cubit, {Locale locale = const Locale('en')}) => MaterialApp(
   theme: ThemeData(extensions: LightTheme.extension),
-  locale: const Locale('en'),
+  locale: locale,
   localizationsDelegates: const [
     S.delegate,
     GlobalMaterialLocalizations.delegate,
@@ -93,14 +103,39 @@ void main() {
     },
   );
 
-  testWidgets('null variance payload renders the existing empty state', (
-    tester,
-  ) async {
+  testWidgets(
+    'authorized nonzero variance without responsibility rows still shows the financial summary',
+    (tester) async {
+      final response = VarianceResponseModel.fromJson(_unassignedVariancePayload);
+      expect(response.data.hasVariance, isTrue);
+      expect(response.data.varianceRecorded, isFalse);
+      expect(response.data.variance, isNull);
+      final cubit = _TestVarianceCubit(response.data.variance?.toEntity());
+
+      await tester.pumpWidget(_wrap(cubit));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Variance Breakdown'), findsOneWidget);
+      expect(find.text('Cash Handover'), findsOneWidget);
+      expect(find.text('Variance Amount'), findsOneWidget);
+      expect(find.textContaining('10.00'), findsOneWidget);
+      expect(
+        find.text('No responsibility breakdown was recorded for this variance.'),
+        findsOneWidget,
+      );
+      expect(find.text('No variance details available'), findsNothing);
+    },
+  );
+
+  testWidgets('unassigned variance summary is localized in Arabic', (tester) async {
     final cubit = _TestVarianceCubit(null);
 
-    await tester.pumpWidget(_wrap(cubit));
+    await tester.pumpWidget(_wrap(cubit, locale: const Locale('ar')));
     await tester.pumpAndSettle();
 
-    expect(find.text('No variance details available'), findsOneWidget);
+    expect(find.text('انهيار التباين'), findsOneWidget);
+    expect(find.text('التسليم النقدي'), findsOneWidget);
+    expect(find.text('مبلغ التباين'), findsOneWidget);
+    expect(find.text('لم يتم تسجيل توزيع المسؤولية لهذا التباين.'), findsOneWidget);
   });
 }

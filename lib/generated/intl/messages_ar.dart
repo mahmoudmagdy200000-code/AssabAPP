@@ -2755,6 +2755,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "followupUploadInvoiceOrDeliveryNote": MessageLookupByLibrary.simpleMessage(
       "إرفاق الفاتورة أو إشعار التسليم",
     ),
+    "followupVarianceWithoutResponsibilityBreakdown":
+        MessageLookupByLibrary.simpleMessage(
+          "لم يتم تسجيل توزيع المسؤولية لهذا التباين.",
+        ),
     "followupVerySafe": MessageLookupByLibrary.simpleMessage("آمن جدًا"),
     "followupViewDetails": MessageLookupByLibrary.simpleMessage("عرض التفاصيل"),
     "followupViewDetailsOrManageBranchAggregators":
