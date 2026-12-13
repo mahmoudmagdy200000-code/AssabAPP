@@ -129,6 +129,7 @@ class _ReceiveGoodsInProgressViewState
                         itemBuilder: (context, index) {
                           return ReceiveGoodsItemListWidget(
                             order: dateGroup.orders[index],
+                            onTransferVarianceClosed: () => _getOrders(),
                           );
                         },
                       ),

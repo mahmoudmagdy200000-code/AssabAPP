@@ -30,6 +30,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class _TestTokenStorage extends TokenStorageService {
   String? _token;
+  int _generation = 0;
 
   _TestTokenStorage({String? initialToken})
       : _token = initialToken,
@@ -37,6 +38,20 @@ class _TestTokenStorage extends TokenStorageService {
 
   @override
   Future<void> saveAccessToken(String token) async => _token = token;
+
+  @override
+  int get sessionGeneration => _generation;
+
+  @override
+  Future<void> startAuthenticatedSession({
+    required String token,
+    String? refreshToken,
+    required String principalType,
+    required String principalId,
+  }) async {
+    _generation++;
+    _token = token;
+  }
 
   @override
   Future<void> saveRefreshToken(String token) async {}
@@ -48,7 +63,10 @@ class _TestTokenStorage extends TokenStorageService {
   Future<String?> getRefreshToken() async => null;
 
   @override
-  Future<void> clearTokens() async => _token = null;
+  Future<void> clearTokens() async {
+    _generation++;
+    _token = null;
+  }
 
   @override
   Future<void> deleteAll() async => _token = null;

@@ -38,7 +38,7 @@ PurchaseBranchData _$PurchaseBranchDataFromJson(Map<String, dynamic> json) =>
       quality: json['quality'] as String?,
       expiryDate: json['expiry_date'] as String?,
       coolingStatus: json['cooling_status'] as bool? ?? false,
-      lastUpdate: json['last_update'] as String,
+      lastUpdate: json['last_update'] as String?,
       distance: PurchaseBranchDataDistance.fromJson(
         json['distance'] as Map<String, dynamic>,
       ),

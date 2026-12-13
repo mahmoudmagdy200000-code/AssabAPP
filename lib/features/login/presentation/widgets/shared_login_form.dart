@@ -115,6 +115,7 @@ class _SharedLoginFormState extends State<SharedLoginForm> {
     await Future.wait([
       getIt<TokenStorageService>().startAuthenticatedSession(
         token: entity.token,
+        refreshToken: entity.refreshToken,
         principalType: strategy.userType.value,
         principalId: entity.id,
       ),

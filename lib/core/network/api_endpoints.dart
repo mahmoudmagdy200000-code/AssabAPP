@@ -124,6 +124,7 @@ class ApiEndpoint {
   static const String branchManagerResetPasswordFirstLogin =
       '$branchManager$auth/reset-password-first-login';
   static const String branchManagerLogin = '$branchManager$auth/login';
+  static const String authRefresh = 'auth/refresh';
   static const String branchManagerForgotPassword =
       '$branchManager$auth/forgot-password';
   static const String branchManagerVerifyOtp = '$branchManager$auth/verify-otp';

@@ -16335,21 +16335,21 @@ class S {
     );
   }
 
-  /// `Photo optional`
+  /// `Optional while drafting; attach before submitting.`
   String get photoOptional {
     return Intl.message(
-      'Photo optional',
+      'Optional while drafting; attach before submitting.',
       name: 'photoOptional',
       desc: '',
       args: [],
     );
   }
 
-  /// `Photo required (if value >20 SAR)`
-  String get photoRequiredIfValueGreaterThan20Sar {
+  /// `Required before submission, regardless of value.`
+  String get wasteDamagePhotoRequiredBeforeSubmission {
     return Intl.message(
-      'Photo required (if value >20 SAR)',
-      name: 'photoRequiredIfValueGreaterThan20Sar',
+      'Required before submission, regardless of value.',
+      name: 'wasteDamagePhotoRequiredBeforeSubmission',
       desc: '',
       args: [],
     );

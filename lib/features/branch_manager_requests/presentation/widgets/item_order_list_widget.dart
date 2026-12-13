@@ -10,6 +10,7 @@ import '../../../../core/cubits/paging_cubit/paging_cubit.dart';
 import '../../../../core/cubits/validation/validation_cubit.dart';
 import '../../../../core/di/dependency_injection.dart';
 import '../../../../core/services/navigation/navigation_service.dart';
+import '../../../../core/strategies/purchase_source_strategy.dart';
 import '../../../../core/strategies/requests_order_status_strategy.dart';
 import '../../../../core/strategies/requests_order_type_strategy.dart';
 import '../../../../core/styles/app_styles.dart';
@@ -128,6 +129,9 @@ class ItemOrderListWidget extends StatelessWidget {
             BranchOrderTypeStrategy(
               order.status,
               orderId: order.id,
+              isInternalTransfer:
+                  order.orderType is BranchPurchaseSourceStrategy,
+              onTransferVarianceClosed: () => _getOrders(context),
             ).buildButtons(context),
           ],
         ),

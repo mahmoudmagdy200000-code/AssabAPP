@@ -194,9 +194,11 @@ class ChooseBranchListViewWidget extends StatelessWidget {
                 _buildStoreDetailRow(
                   context: context,
                   label: context.tr.lastUpdate,
-                  value: DateFormatter.timeAgo(
-                    DateTime.tryParse(branch.lastUpdate),
-                  ),
+                  value: branch.lastUpdate == null
+                      ? context.tr.unavailable
+                      : DateFormatter.timeAgo(
+                          DateTime.tryParse(branch.lastUpdate!),
+                        ),
                 ),
                 12.verticalSpace,
                 _buildStoreDetailRow(

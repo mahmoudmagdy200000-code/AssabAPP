@@ -154,6 +154,7 @@ class DeliveryDetails {
 
 class GoodsInspectionItem {
   final String itemId;
+  final String purchaseOrderItemId;
   final String productName;
   final String? itemLogo;
   final int qtyOrdered;
@@ -162,6 +163,7 @@ class GoodsInspectionItem {
 
   GoodsInspectionItem({
     required this.itemId,
+    required this.purchaseOrderItemId,
     required this.productName,
     required this.itemLogo,
     required this.qtyOrdered,
@@ -172,6 +174,9 @@ class GoodsInspectionItem {
   factory GoodsInspectionItem.fromJson(Map<String, dynamic> json) {
     return GoodsInspectionItem(
       itemId: json['item_id'] as String,
+      purchaseOrderItemId:
+          (json['purchase_order_item_id'] as String?) ??
+          (json['item_id'] as String),
       productName: json['product_name'] as String,
       itemLogo: json['item_logo'] as String?,
       qtyOrdered: (json['qty_ordered'] as num).toInt(),

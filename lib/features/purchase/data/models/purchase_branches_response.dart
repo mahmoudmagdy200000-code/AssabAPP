@@ -57,7 +57,7 @@ class PurchaseBranchData {
   final bool coolingStatus;
 
   @JsonKey(name: 'last_update')
-  final String lastUpdate;
+  final String? lastUpdate;
 
   final PurchaseBranchDataDistance distance;
 
@@ -81,7 +81,7 @@ class PurchaseBranchData {
     this.quality,
     this.expiryDate,
     required this.coolingStatus,
-    required this.lastUpdate,
+    this.lastUpdate,
     required this.distance,
     this.responseRate,
     this.rating,

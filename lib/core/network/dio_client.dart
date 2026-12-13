@@ -30,7 +30,7 @@ class DioClient {
     dio.interceptors.addAll([
       ...DioLoggerInterceptor.createInterceptors(),
       ServerTimeInterceptor(),
-      AuthInterceptor(),
+      AuthInterceptor(client: dio),
       CancelTokenInterceptor(),
       IdempotencyInterceptor(),
     ]);

@@ -4426,10 +4426,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "pg": MessageLookupByLibrary.simpleMessage("Pg"),
     "phone": MessageLookupByLibrary.simpleMessage("Phone"),
     "phoneNotValid": MessageLookupByLibrary.simpleMessage("Phone Not Valid"),
-    "photoOptional": MessageLookupByLibrary.simpleMessage("Photo optional"),
-    "photoRequiredIfValueGreaterThan20Sar":
+    "photoOptional": MessageLookupByLibrary.simpleMessage(
+      "Optional while drafting; attach before submitting.",
+    ),
+    "wasteDamagePhotoRequiredBeforeSubmission":
         MessageLookupByLibrary.simpleMessage(
-          "Photo required (if value >20 SAR)",
+          "Required before submission, regardless of value.",
         ),
     "photos": MessageLookupByLibrary.simpleMessage("Photos"),
     "photosOrNotesAdded": MessageLookupByLibrary.simpleMessage(

@@ -18,19 +18,31 @@ class LoginResponseModel {
 class LoginData {
   final UserResponse user;
   final String token;
+  final String? refreshToken;
   @JsonKey(name: 'requires_password_reset')
   final bool? requiresPasswordReset;
 
   LoginData({
     required this.user,
     required this.token,
+    this.refreshToken,
     this.requiresPasswordReset,
   });
 
-  factory LoginData.fromJson(Map<String, dynamic> json) =>
-      _$LoginDataFromJson(json);
+  factory LoginData.fromJson(Map<String, dynamic> json) => LoginData(
+    user: UserResponse.fromJson(json['user'] as Map<String, dynamic>),
+    token: (json['accessToken'] ?? json['token'] ?? '').toString(),
+    refreshToken: json['refreshToken']?.toString(),
+    requiresPasswordReset: json['requires_password_reset'] as bool?,
+  );
 
-  Map<String, dynamic> toJson() => _$LoginDataToJson(this);
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'user': user.toJson(),
+    'accessToken': token,
+    if (refreshToken != null) 'refreshToken': refreshToken,
+    if (requiresPasswordReset != null)
+      'requires_password_reset': requiresPasswordReset,
+  };
 }
 
 @JsonSerializable()

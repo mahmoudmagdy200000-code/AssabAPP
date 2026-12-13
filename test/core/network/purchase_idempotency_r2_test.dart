@@ -43,9 +43,14 @@ class _InMemoryAdapter implements HttpClientAdapter {
 class _FakeTokenStorage implements TokenStorageService {
   String? _access;
   String? _refresh;
+  int _generation = 0;
+
+  @override
+  int get sessionGeneration => _generation;
 
   @override
   Future<void> clearTokens() async {
+    _generation++;
     _access = null;
     _refresh = null;
     IdempotencyScopeManager.resetAll();
@@ -71,14 +76,17 @@ class _FakeTokenStorage implements TokenStorageService {
   @override
   Future<void> startAuthenticatedSession({
     required String token,
+    String? refreshToken,
     required String principalType,
     required String principalId,
   }) async {
+    _generation++;
     IdempotencyScopeManager.startSession(
       principalType: principalType,
       principalId: principalId,
     );
     _access = token;
+    _refresh = refreshToken;
   }
 
   @override

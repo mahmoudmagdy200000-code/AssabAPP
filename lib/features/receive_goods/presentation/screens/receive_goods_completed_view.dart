@@ -137,7 +137,12 @@ class _ReceiveGoodsCompletedViewState extends State<ReceiveGoodsCompletedView> {
                   itemCount: orders.length,
                   padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
-                    return ReceiveGoodsItemListWidget(order: orders[index]);
+                    return ReceiveGoodsItemListWidget(
+                      order: orders[index],
+                      onTransferVarianceClosed: () => context
+                          .read<GetReceivingOrdersCubit>()
+                          .getReceivingOrdersCompleted(),
+                    );
                   },
                 );
               },

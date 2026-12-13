@@ -86,6 +86,7 @@ class _ActiveAccountFormState extends State<ActiveAccountForm> {
     final strategy = UserTypeService.selectedUserTypeStrategy;
     await getIt<TokenStorageService>().startAuthenticatedSession(
       token: loginData.token,
+      refreshToken: loginData.refreshToken,
       principalType: strategy?.userType.value ?? 'unknown',
       principalId: loginData.user.id,
     );

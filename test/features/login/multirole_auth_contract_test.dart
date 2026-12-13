@@ -38,8 +38,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 class _InMemoryTokenStorage extends TokenStorageService {
   String? _access;
   String? _refresh;
+  int _generation = 0;
 
   _InMemoryTokenStorage() : super(const FlutterSecureStorage());
+
+  @override
+  int get sessionGeneration => _generation;
 
   @override
   Future<void> saveAccessToken(String token) async => _access = token;
@@ -55,8 +59,16 @@ class _InMemoryTokenStorage extends TokenStorageService {
 
   @override
   Future<void> clearTokens() async {
+    _generation++;
     _access = null;
     _refresh = null;
+  }
+
+  @override
+  Future<bool> clearTokensIfSessionGeneration(int expectedGeneration) async {
+    if (_generation != expectedGeneration) return false;
+    await clearTokens();
+    return _generation == expectedGeneration + 1;
   }
 
   @override

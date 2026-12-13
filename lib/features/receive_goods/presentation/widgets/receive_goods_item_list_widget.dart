@@ -1,5 +1,6 @@
 import 'package:assab/core/extensions/build_context_extensions.dart';
 import 'package:assab/core/extensions/number_extensions.dart';
+import 'package:assab/core/strategies/purchase_source_strategy.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/strategies/requests_order_type_strategy.dart';
@@ -9,8 +10,13 @@ import '../../data/models/receive_goods_in_progress_orders_response.dart';
 
 class ReceiveGoodsItemListWidget extends StatelessWidget {
   final ReceiveGoodsOrder order;
+  final VoidCallback? onTransferVarianceClosed;
 
-  const ReceiveGoodsItemListWidget({super.key, required this.order});
+  const ReceiveGoodsItemListWidget({
+    super.key,
+    required this.order,
+    this.onTransferVarianceClosed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +54,8 @@ class ReceiveGoodsItemListWidget extends StatelessWidget {
           BranchOrderTypeStrategy(
             order.status,
             orderId: order.orderId,
+            isInternalTransfer: order.orderType is BranchPurchaseSourceStrategy,
+            onTransferVarianceClosed: onTransferVarianceClosed,
           ).buildButtons(context),
         ],
       ),

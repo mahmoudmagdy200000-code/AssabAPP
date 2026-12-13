@@ -188,8 +188,15 @@ abstract class RequestsOrderTypeStrategy {
 
 class BranchOrderTypeStrategy extends RequestsOrderTypeStrategy {
   final String orderId;
+  final bool isInternalTransfer;
+  final VoidCallback? onTransferVarianceClosed;
 
-  BranchOrderTypeStrategy(super.statusStrategy, {required this.orderId});
+  BranchOrderTypeStrategy(
+    super.statusStrategy, {
+    required this.orderId,
+    this.isInternalTransfer = false,
+    this.onTransferVarianceClosed,
+  });
 
   @override
   Widget onOrderBranchToBranchApproveDetails(BuildContext context) {
@@ -237,7 +244,10 @@ class BranchOrderTypeStrategy extends RequestsOrderTypeStrategy {
                   create: (context) => getIt<StartReceiveOrderCubit>(),
                 ),
               ],
-              child: ReceiveOrderScreen(orderId: orderId),
+              child: ReceiveOrderScreen(
+                orderId: orderId,
+                isInternalTransfer: true,
+              ),
             ),
           ),
         );
@@ -249,45 +259,13 @@ class BranchOrderTypeStrategy extends RequestsOrderTypeStrategy {
 
   @override
   Widget onPartialOrFullyApproved(BuildContext context) {
-    return BlocProvider(
-      create: (context) => getIt<StartReceiveOrderCubit>(),
-      child: Builder(
-        builder: (c) {
-          return BlocConsumer<StartReceiveOrderCubit, StartReceiveOrderState>(
-            listener: (c, state) {
-              if (state is StartReceiveOrderSuccess) {
-                AppBottomSheet.customPageRoute(
-                  context,
-                  (context) => const ReceiveOrderSuccessScreen(),
-                );
-              } else if (state is StartReceiveOrderFailure) {
-                AppDialog.showErrorDialog(
-                  context: context,
-                  failure: state.failure,
-                );
-              }
-            },
-            builder: (c, state) {
-              if (state is StartReceiveOrderLoading) {
-                return const AppButtonLoading();
-              }
-
-              return RowReceiveAndReviewOrderButtons(
-                onReceiveTap: () {
-                  c.read<StartReceiveOrderCubit>().startReceivingBranchOrder(
-                    orderId: orderId,
-                  );
-                },
-              );
-            },
-          );
-        },
-      ),
-    );
+    return onDelivered(context);
   }
 
   @override
   Widget onVariance(BuildContext context) {
+    if (!isInternalTransfer) return const SizedBox.shrink();
+
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
     return BlocProvider(
       create: (context) => getIt<StartReceiveOrderCubit>(),
@@ -296,11 +274,17 @@ class BranchOrderTypeStrategy extends RequestsOrderTypeStrategy {
           return BlocConsumer<StartReceiveOrderCubit, StartReceiveOrderState>(
             listener: (c, state) {
               if (state is StartReceiveOrderSuccess) {
+                // Re-read the active list/details from the server so a stale
+                // open-variance action cannot remain visible after closure.
+                onTransferVarianceClosed?.call();
                 AppBottomSheet.customPageRoute(
                   context,
                   (context) => const ReceiveOrderSuccessScreen(),
                 );
               } else if (state is StartReceiveOrderFailure) {
+                // A lost response is an unknown outcome; refresh actual state
+                // before presenting the error so callers do not blindly retry.
+                onTransferVarianceClosed?.call();
                 AppDialog.showErrorDialog(
                   context: context,
                   failure: state.failure,
@@ -316,6 +300,7 @@ class BranchOrderTypeStrategy extends RequestsOrderTypeStrategy {
                 child: AppButton(
                   text: isAr ? 'إقفال فرق التحويل' : 'Close Transfer Variance',
                   onClick: () => _showCloseVarianceDialog(c, isAr),
+                  enabled: true,
                 ),
               );
             },
@@ -397,16 +382,21 @@ class BranchOrderTypeStrategy extends RequestsOrderTypeStrategy {
             ElevatedButton(
               onPressed: () {
                 Navigator.of(dialogCtx).pop();
-                cubitContext
-                    .read<StartReceiveOrderCubit>()
-                    .closeTransferVariance(
-                      orderId: orderId,
-                      resolution: selectedResolution,
-                      reason: reasonCtrl.text.trim(),
-                      evidencePath: evidenceCtrl.text.trim(),
-                      idempotencyKey:
-                          'flutter-close-$orderId-${DateTime.now().millisecondsSinceEpoch}',
-                    );
+                final cubit = cubitContext.read<StartReceiveOrderCubit>();
+                final reason = reasonCtrl.text.trim();
+                final evidencePath = evidenceCtrl.text.trim();
+                cubit.closeTransferVariance(
+                  orderId: orderId,
+                  resolution: selectedResolution,
+                  reason: reason,
+                  evidencePath: evidencePath,
+                  idempotencyKey: cubit.transferVarianceIntentKey(
+                    orderId: orderId,
+                    resolution: selectedResolution,
+                    reason: reason,
+                    evidencePath: evidencePath,
+                  ),
+                );
               },
               child: Text(isAr ? 'تأكيد الإقفال' : 'Confirm Closure'),
             ),

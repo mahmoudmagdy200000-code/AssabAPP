@@ -25,6 +25,7 @@ import '../../../../core/enums/variance_required_actions_enum.dart';
 import '../../../../core/widgets/app_svg.dart';
 import '../../data/models/receive_goods_local_item_model.dart';
 import '../../data/models/receive_order_inspection_response.dart';
+import '../../data/models/receive_internal_transfer_request.dart';
 import '../../data/models/receive_order_supplier_request.dart';
 import '../../domain/utils/receive_goods_deduction_helper.dart';
 import '../cubit/start_receive_order/start_receive_order_cubit.dart';
@@ -33,8 +34,13 @@ import 'receive_order_success_screen.dart';
 
 class ReceiveOrderSummaryView extends StatelessWidget {
   final String orderId;
+  final bool isInternalTransfer;
 
-  const ReceiveOrderSummaryView({super.key, required this.orderId});
+  const ReceiveOrderSummaryView({
+    super.key,
+    required this.orderId,
+    this.isInternalTransfer = false,
+  });
 
   ReceiveOrderSupplierRequest _request(BuildContext context) {
     final validationCubit = context.read<ValidationCubit>();
@@ -155,6 +161,28 @@ class ReceiveOrderSummaryView extends StatelessWidget {
   }
 
   void _receive(BuildContext context) {
+    if (isInternalTransfer) {
+      final items =
+          context.read<ValidationCubit>().getListValue<ReceiveGoodsLocalItemModel>(
+            'receiveGoodsItems',
+          ) ??
+          [];
+      context.read<StartReceiveOrderCubit>().startReceivingBranchOrder(
+        orderId: orderId,
+        request: ReceiveInternalTransferRequest(
+          items: items
+              .map(
+                (item) => ReceiveInternalTransferItem(
+                  purchaseOrderItemId: item.purchaseOrderItemId ?? item.itemId,
+                  quantityReceived: item.qtyReceived,
+                ),
+              )
+              .toList(),
+        ),
+      );
+      return;
+    }
+
     context.read<StartReceiveOrderCubit>().startReceivingSupplierOrder(
       orderId: orderId,
       request: _request(context),

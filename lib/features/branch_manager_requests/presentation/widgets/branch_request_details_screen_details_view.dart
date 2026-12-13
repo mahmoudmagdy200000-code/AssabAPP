@@ -112,6 +112,12 @@ class BranchRequestDetailsScreenDetailsView extends StatelessWidget {
                   BranchOrderTypeStrategy(
                     orderDetails.data.requestSummary.status,
                     orderId: orderDetails.data.requestSummary.id,
+                    isInternalTransfer: isBranchOrderTypeStrategy,
+                    onTransferVarianceClosed: () => context
+                        .read<GetOrderDetailsCubit>()
+                        .getBranchOrdersDetails(
+                          id: orderDetails.data.requestSummary.id,
+                        ),
                   ).buildButtonsDetails(context),
                 ],
               ],

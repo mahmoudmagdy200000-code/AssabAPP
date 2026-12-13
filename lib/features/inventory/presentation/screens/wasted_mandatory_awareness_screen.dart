@@ -565,7 +565,7 @@ class WastedMandatoryAwarenessScreen extends StatelessWidget {
                                                   child: Text(
                                                     context
                                                         .tr
-                                                        .photoRequiredIfValueGreaterThan20Sar,
+                                                        .wasteDamagePhotoRequiredBeforeSubmission,
                                                     style: AppStyles.s13W400
                                                         .copyWith(
                                                           color: context

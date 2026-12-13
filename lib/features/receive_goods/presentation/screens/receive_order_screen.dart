@@ -21,8 +21,13 @@ import 'receive_order_summary_view.dart';
 
 class ReceiveOrderScreen extends StatefulWidget {
   final String orderId;
+  final bool isInternalTransfer;
 
-  const ReceiveOrderScreen({super.key, required this.orderId});
+  const ReceiveOrderScreen({
+    super.key,
+    required this.orderId,
+    this.isInternalTransfer = false,
+  });
 
   @override
   State<ReceiveOrderScreen> createState() => _ReceiveOrderScreenState();
@@ -48,7 +53,10 @@ class _ReceiveOrderScreenState extends State<ReceiveOrderScreen> {
           create: (context) => getIt<ChooseItemCubit>(),
           child: const ReceiveOrderDocumentTypeView(),
         ),
-        () => ReceiveOrderSummaryView(orderId: widget.orderId),
+        () => ReceiveOrderSummaryView(
+          orderId: widget.orderId,
+          isInternalTransfer: widget.isInternalTransfer,
+        ),
       ],
       [context.tr.inspection, context.tr.documentType, context.tr.summary],
     );

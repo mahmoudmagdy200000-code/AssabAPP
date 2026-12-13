@@ -40,7 +40,18 @@ class AuthService {
     }
   }
 
-  static Future<void> logout({bool revokeRemote = true}) async {
+  static Future<void> logout({
+    bool revokeRemote = true,
+    int? expectedSessionGeneration,
+  }) async {
+    final tokenStorage = getIt.isRegistered<TokenStorageService>()
+        ? getIt<TokenStorageService>()
+        : null;
+    if (expectedSessionGeneration != null &&
+        tokenStorage?.sessionGeneration != expectedSessionGeneration) {
+      return;
+    }
+
     final activeUserType =
         UserTypeService.selectedUserType ?? UserTypeService.getSavedUserType();
     final logoutEndpoint = logoutEndpointForRole(activeUserType);
@@ -69,6 +80,11 @@ class AuthService {
       }
     }
 
+    if (expectedSessionGeneration != null &&
+        tokenStorage?.sessionGeneration != expectedSessionGeneration) {
+      return;
+    }
+
     if (getIt.isRegistered<RealtimeService>()) {
       try {
         await getIt<RealtimeService>().disconnect();
@@ -80,8 +96,28 @@ class AuthService {
       }
     }
 
-    if (getIt.isRegistered<TokenStorageService>()) {
-      await getIt<TokenStorageService>().clearTokens();
+    if (expectedSessionGeneration != null &&
+        tokenStorage?.sessionGeneration != expectedSessionGeneration) {
+      return;
+    }
+
+    if (tokenStorage != null) {
+      if (expectedSessionGeneration == null) {
+        await tokenStorage.clearTokens();
+      } else {
+        final cleared = await tokenStorage.clearTokensIfSessionGeneration(
+          expectedSessionGeneration,
+        );
+        if (!cleared) return;
+      }
+    }
+
+    final cleanupGeneration = expectedSessionGeneration == null
+        ? tokenStorage?.sessionGeneration
+        : expectedSessionGeneration + 1;
+    if (cleanupGeneration != null &&
+        tokenStorage?.sessionGeneration != cleanupGeneration) {
+      return;
     }
 
     IdempotencyScopeManager.resetAll();
@@ -94,7 +130,15 @@ class AuthService {
       ]);
     }
 
+    if (cleanupGeneration != null &&
+        tokenStorage?.sessionGeneration != cleanupGeneration) {
+      return;
+    }
+
     await UserTypeService.clearUserType();
-    _isLoggedInVal = false;
+    if (cleanupGeneration == null ||
+        tokenStorage?.sessionGeneration == cleanupGeneration) {
+      _isLoggedInVal = false;
+    }
   }
 }

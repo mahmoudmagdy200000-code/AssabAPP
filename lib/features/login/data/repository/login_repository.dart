@@ -22,6 +22,7 @@ class LoginRepositoryImpl with RepositoryMixin implements LoginRepository {
       image: data.user.image,
       createdAt: data.user.createdAt,
       token: data.token,
+      refreshToken: data.refreshToken,
     );
   }
 

@@ -3,6 +3,7 @@ import '../../../../core/models/media_file_model.dart';
 
 class ReceiveGoodsLocalItemModel {
   final String itemId;
+  final String? purchaseOrderItemId;
   final String productName;
   final String? itemLogo;
   final int qtyOrdered;
@@ -19,6 +20,7 @@ class ReceiveGoodsLocalItemModel {
 
   ReceiveGoodsLocalItemModel({
     required this.itemId,
+    this.purchaseOrderItemId,
     required this.productName,
     required this.itemLogo,
     required this.qtyOrdered,

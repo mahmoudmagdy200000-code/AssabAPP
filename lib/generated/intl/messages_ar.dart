@@ -4349,10 +4349,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "pg": MessageLookupByLibrary.simpleMessage("ص"),
     "phone": MessageLookupByLibrary.simpleMessage("الهاتف"),
     "phoneNotValid": MessageLookupByLibrary.simpleMessage("الهاتف غير صالح"),
-    "photoOptional": MessageLookupByLibrary.simpleMessage("الصورة اختيارية"),
-    "photoRequiredIfValueGreaterThan20Sar":
+    "photoOptional": MessageLookupByLibrary.simpleMessage(
+      "اختيارية أثناء حفظ المسودة؛ أرفقها قبل الإرسال.",
+    ),
+    "wasteDamagePhotoRequiredBeforeSubmission":
         MessageLookupByLibrary.simpleMessage(
-          "الصورة مطلوبة (إذا كانت قيمتها أكبر من 20 ريال سعودي)",
+          "مطلوبة قبل الإرسال بغض النظر عن القيمة.",
         ),
     "photos": MessageLookupByLibrary.simpleMessage("صور"),
     "photosOrNotesAdded": MessageLookupByLibrary.simpleMessage(

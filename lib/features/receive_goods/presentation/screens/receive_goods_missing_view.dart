@@ -123,6 +123,9 @@ class _ReceiveGoodsMissingViewState extends State<ReceiveGoodsMissingView> {
                           itemBuilder: (context, index) {
                             return ReceiveGoodsItemListWidget(
                               order: orders[index],
+                              onTransferVarianceClosed: () => context
+                                  .read<GetReceivingOrdersCubit>()
+                                  .getReceivingOrdersMissing(),
                             );
                           },
                         ),

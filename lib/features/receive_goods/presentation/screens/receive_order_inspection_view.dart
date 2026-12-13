@@ -838,6 +838,7 @@ class _ReceiveOrderInspectionViewState
 
       return ReceiveGoodsLocalItemModel(
         itemId: item.itemId,
+        purchaseOrderItemId: item.purchaseOrderItemId,
         productName: item.productName,
         itemLogo: item.itemLogo,
         qtyOrdered: item.qtyOrdered,

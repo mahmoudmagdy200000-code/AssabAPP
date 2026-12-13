@@ -27,7 +27,7 @@ class WastedDamageItemData {
   final double quantityOrdered;
   final double? quantityReceived;
   final double unitPrice;
-  final DateTime closedAt;
+  final DateTime? closedAt;
   final double availableInStock;
   final double pricePerUnit;
   final DateTime? expirationDate;
@@ -73,12 +73,12 @@ class WastedDamageItemData {
           ? null
           : double.parse(json['quantity_received'] as String),
       unitPrice: double.parse(json['unit_price'] as String),
-      closedAt: DateTime.parse(json['closed_at'] as String),
+      closedAt: DateTime.tryParse(json['closed_at']?.toString() ?? ''),
       availableInStock: (json['available_in_stock'] as num).toDouble(),
       pricePerUnit: (json['price_per_unit'] as num).toDouble(),
-      expirationDate: json['expiration_date'] == null
-          ? null
-          : DateTime.parse(json['expiration_date'] as String),
+      expirationDate: DateTime.tryParse(
+        json['expiration_date']?.toString() ?? '',
+      ),
       storageLocation: json['storage_location'] as String,
     );
   }

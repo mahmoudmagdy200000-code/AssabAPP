@@ -6,6 +6,7 @@ class LoginEntity {
   final String? image;
   final String createdAt;
   final String token;
+  final String? refreshToken;
 
   const LoginEntity({
     required this.id,
@@ -15,5 +16,6 @@ class LoginEntity {
     this.image,
     required this.createdAt,
     required this.token,
+    this.refreshToken,
   });
 }

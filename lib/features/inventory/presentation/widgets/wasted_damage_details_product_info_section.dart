@@ -69,8 +69,9 @@ class WastedDamageDetailsProductInfoSection extends StatelessWidget {
             context: context,
             title: context.tr.expirationDate,
             value: data.expirationDate != null
-                ? DateFormatter.formatDateMDY(data.expirationDate) ?? '-'
-                : '-',
+                ? DateFormatter.formatDateMDY(data.expirationDate) ??
+                      context.tr.unavailable
+                : context.tr.unavailable,
           ),
           8.verticalSpace,
           const CustomDivider(),

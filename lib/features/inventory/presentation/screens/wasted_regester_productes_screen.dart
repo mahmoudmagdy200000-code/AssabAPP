@@ -11,6 +11,7 @@ import 'package:assab/core/widgets/app_button.dart';
 import 'package:assab/core/widgets/app_button_loading.dart';
 import 'package:assab/core/widgets/app_svg.dart';
 import 'package:assab/core/widgets/button_text_icon.dart';
+import 'package:assab/core/utils/app_snack_bar.dart';
 import 'package:assab/features/inventory/presentation/screens/inventory_success_screen.dart';
 import 'package:assab/features/purchase/presentation/widgets/purchase_app_bar.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +29,7 @@ import '../../data/models/wasted_damage_items_response.dart';
 import '../../domain/strategies/cause_of_damage_strategy.dart';
 import '../../domain/strategies/inventory_user_type.dart';
 import '../../domain/strategies/wasted_problem_type_strategy.dart';
+import '../../domain/validation/waste_damage_submission_evidence_validator.dart';
 import '../cubit/create_waste_damage/create_waste_damage_cubit.dart';
 import '../cubit/create_waste_damage/create_waste_damage_state.dart';
 import '../cubit/get_wasted_damage_items/get_wasted_damage_items_cubit.dart';
@@ -189,6 +191,14 @@ class WastedRegesterProductesScreen extends StatelessWidget {
   /// Submit the waste/damage report.
   void _submitReport(BuildContext context) {
     final request = _buildRequest(context);
+    if (!WasteDamageSubmissionEvidenceValidator.isReady(request.items)) {
+      AppSnackBar.showError(
+        context,
+        context.tr.wasteDamagePhotoRequiredBeforeSubmission,
+      );
+      return;
+    }
+
     context.read<CreateWasteDamageCubit>().createWasteDamageReport(
       request: request,
     );
@@ -413,7 +423,7 @@ class WastedRegesterProductesScreen extends StatelessWidget {
                         builder: (context, isValid) {
                           return AppButton(
                             onClick: () => _submitReport(context),
-                            text: context.tr.saveReportToDraft,
+                            text: context.tr.submitRequest,
                             padding: EdgeInsets.symmetric(vertical: 18.r),
                             enabled: isValid,
                             background: context.customColor.dark,

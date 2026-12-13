@@ -6,6 +6,7 @@ import '../data_sources/receive_goods_remote_data_source.dart';
 import '../models/receive_goods_in_progress_orders_response.dart';
 import '../models/receive_order_inspection_response.dart';
 import '../models/receive_order_supplier_request.dart';
+import '../models/receive_internal_transfer_request.dart';
 
 @LazySingleton()
 class ReceiveGoodsRepository with RepositoryMixin {
@@ -52,19 +53,13 @@ class ReceiveGoodsRepository with RepositoryMixin {
 
   FutureApiResult<void> startReceivingBranchOrder({
     required String orderId,
-    List<Map<String, dynamic>>? items,
-    String? idempotencyKey,
+    required ReceiveInternalTransferRequest request,
   }) => execute(() async {
-    final body = <String, dynamic>{
-      if (items != null) 'items': items,
-      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
-    };
     return _receiveGoodsRemoteDataSource.startReceivingBranchOrder(
       orderId: orderId,
-      body: body.isEmpty ? null : body,
+      body: request.toJson(),
     );
   });
-
   FutureApiResult<void> closeTransferVariance({
     required String orderId,
     required String resolution,
